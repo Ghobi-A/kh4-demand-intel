@@ -1,5 +1,7 @@
 # Research review of PR #26
 
+PR #27 was integrated into #26, and the combined changes have merged into main. Current tracked evaluation artifacts still include source record identifiers and some permalinks. Earlier commits also pre-date display-name sanitisation.
+
 Review basis: `main` at `15598b4a16a30ad0dba6050421b8adae265294f2` and PR #26 at
 `c80400d75634a5b103176f433bd810936c33990b`, inspected through Git. This follow-up
 branch includes the PR's existing work; it does not merge PR #26 into main.
@@ -10,7 +12,7 @@ approval. Follow-up draft PR: https://github.com/Ghobi-A/kh4-demand-intel/pull/2
 
 ## Review decision
 
-**Corrections required before merge.** PR #26 substantially improves the project,
+**Decision at the time of review.** PR #26 substantially improves the project,
 but its queue inclusion-probability claim is invalid, and its original folds have
 a cross-discussion near-duplicate. The fixes and sensitivity below address those
 issues without manufacturing labels, changing the inference model or increasing

@@ -1,32 +1,19 @@
-# Behavioural Demand Intelligence, Forecasting & Marketing Science
+# Kingdom Hearts IV community intent and demand analytics
 
-**Behavioural demand intelligence, Bayesian forecasting and marketing-science
-decision support built on public Kingdom Hearts IV community signals, plus a
-separately labelled synthetic Marketing Mix Modelling experiment.**
+Can public discussion help a games team find comments worth reviewing, and does a learned model rank those comments better than simple rules?
 
-**Dashboard deployment (currently redirects anonymous visitors to sign-in):** https://kh4-demand-intel.streamlit.app
+| Model | Original discussion groups | Near-duplicate-linked groups |
+| --- | ---: | ---: |
+| Regex rules | 0.616 | 0.634 |
+| Word and character SVM | 0.653 | 0.598 |
 
-![Dashboard Overview tab: status of each component, what the data is, and the findings ranked by how far they can be trusted](docs/images/dashboard_overview.png)
+The numbers are development-sample average precision. The ordering reverses when discussions linked by repeated wording stay together. The paired 95% interval for the linked SVM-minus-rules difference spans zero (−0.157 to +0.088). The grouping also changes fold composition. The small, single-annotator sample was stratified partly by rule predictions, so neither model has established superiority.
 
-**Model status: Development / preliminary evaluation** — the labelled
-audit corpus is still undergoing expansion and re-audit, so all
-supervised-model results are preliminary development benchmarks, not
-final held-out performance.
+**Sentiment and intent answer different questions.** Enthusiasm for lore can require no action, while a frustrated comment can surface an onboarding barrier. The [applied case study](docs/APPLIED_DECISION_SCIENCE.md) turns that distinction into a review-budget decision and proposed first-party experiments.
 
-**Key finding:** sentiment is not behavioural intent. Positive comments
-can still be low-action lore discussion, while negative or fatigued
-comments can reveal demand risk, confusion barriers, or reactivation
-opportunities.
+The [research review](docs/RESEARCH_REVIEW.md) explains the evaluation and its limits. Forecasting is a secondary demonstration on a stratified extract. The marketing mix experiment uses synthetic data. Run the dashboard locally using the setup below.
 
-**Unofficial portfolio project. Not affiliated with Square Enix, Disney,
-or the Kingdom Hearts franchise. Data sourced from public community
-discussion.**
-
----
-
-The follow-up [research review of PR #26](docs/RESEARCH_REVIEW.md) documents
-corrected sampling claims, a cross-video near-duplicate sensitivity, reproducible
-checks and deployment blockers. Results remain development-preliminary.
+Independent portfolio research. No affiliation with Square Enix or Disney.
 
 ## Technical highlights
 
