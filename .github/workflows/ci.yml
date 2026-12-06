@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/research-grade-review]
   pull_request:
-    branches: [main]
+    branches: [main, claude/kh4-demand-intel-audit-wkjyal]
 
 jobs:
   lint-and-test:
