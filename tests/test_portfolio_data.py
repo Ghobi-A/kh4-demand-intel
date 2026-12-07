@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
-SIGNALS_PATH = Path("data/demo/signals_scored_portfolio.csv")
-VIDEO_SCORES_PATH = Path("data/demo/video_scores_portfolio.csv")
+SIGNALS_PATH = Path("data/demo/signals_scored_demo.csv")
+VIDEO_SCORES_PATH = Path("data/demo/video_scores_demo.csv")
 
 TAXONOMY_CLASSES = {
     "high_intent",
@@ -52,7 +52,7 @@ def test_portfolio_signals_are_dashboard_ready() -> None:
     signals_df = pd.read_csv(SIGNALS_PATH)
     observed_classes = set(signals_df["intent_label"].dropna().astype(str))
 
-    assert len(signals_df) >= 300
+    assert len(signals_df) >= 24
     assert signals_df["parent_id"].nunique() >= 10
     assert observed_classes.issubset(TAXONOMY_CLASSES)
     assert EXPECTED_OBSERVED_CLASSES.issubset(observed_classes)

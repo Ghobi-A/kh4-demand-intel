@@ -24,7 +24,7 @@ Distinguish explicit requests from passing references, count an entity once per 
 
 ## Operational and marketing demonstrations
 
-The [forecasting reports](../reports/demo_forecasting/forecast_report.md) document a demonstration on a stratified extract. The [synthetic marketing mix report](../reports/mmm/mmm_report.md) illustrates modelling and scenario design with simulated data. The separate [Spark benchmark](https://github.com/Ghobi-A/Big-Data) covers processing trade-offs.
+The [forecasting reports](../reports/demo_forecasting/forecast_report.md) document a demonstration on a stratified extract. The [synthetic marketing mix report](../reports/mmm/mmm_report.md) illustrates modelling and scenario design with simulated data.
 
 ## Exploratory franchise mentions
 

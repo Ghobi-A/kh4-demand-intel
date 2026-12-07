@@ -47,7 +47,7 @@ def test_star_wars_world_is_general_discussion() -> None:
 
 
 def test_world_speculation_is_general_discussion() -> None:
-    label, _ = classify_intent("I hope Kingdom Hearts 4 has Star Wars and Marvel worlds")
+    label, _ = classify_intent("I hope the new game includes a world set on a fictional space station")
     assert label == "general_discussion"
 
 

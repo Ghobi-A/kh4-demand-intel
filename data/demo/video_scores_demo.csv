@@ -1,5 +1,13 @@
 parent_id,total_signals,mean_demand_score,total_risk_score,total_activation_score,dominant_intent,positive_share,negative_share
-demo_news_wait,4,-0.955113036237533,4,0,expectation_decay,0.0,0.75
-demo_pc_release,2,2.6684849517106657,0,2,new_customer_interest,0.5,0.0
-demo_story_access,3,-0.84934790933514,2,0,confusion_barrier,0.0,0.3333333333333333
-demo_trailer_reveal,3,3.4108078826954107,0,2,general_discussion,1.0,0.0
+synthetic-group-01,3,3.4507030964362038,1,2,high_intent,1.0,0.0
+synthetic-group-02,3,0.16617718161056935,1,2,nostalgia_reactivation,0.0,1.0
+synthetic-group-03,3,0.8228008993790672,1,2,new_customer_interest,0.0,0.0
+synthetic-group-04,3,2.5324563558035966,2,0,frustrated_demand,1.0,0.0
+synthetic-group-05,3,0.8831662260217588,2,1,content_drought_fatigue,0.0,1.0
+synthetic-group-06,3,0.23783995790599666,2,1,confusion_barrier,0.0,0.0
+synthetic-group-07,3,0.6525211384930626,2,1,expectation_decay,1.0,0.0
+synthetic-group-08,3,-0.14801365606765535,1,0,general_discussion,0.0,1.0
+synthetic-group-09,3,2.8890436075464856,1,2,high_intent,0.0,0.0
+synthetic-group-10,3,2.6381576029350344,1,2,nostalgia_reactivation,1.0,0.0
+synthetic-group-11,3,-0.34024787319045685,1,2,new_customer_interest,0.0,1.0
+synthetic-group-12,3,1.6106783197904349,2,0,frustrated_demand,0.0,0.0

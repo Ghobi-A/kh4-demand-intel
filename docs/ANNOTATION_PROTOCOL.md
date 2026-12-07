@@ -142,9 +142,7 @@ no class with κ < 0.60 that has not been through a guide revision.
   1 h calibration meeting.
 - People: two annotators familiar with the franchise and the guide, and one adjudicator.
 - Data: the canonical scored signal set (`data/processed/signals_scored.csv`), which is
-  not in the repository. Without it, the queue can only be drawn from the 304-row demo
-  extract, and most strata cannot be filled (see
-  `reports/annotation/annotation_queue_manifest.json`).
+  private. The prior demo queue had substantial coverage shortfalls.
 - Compute: negligible (seconds on a laptop CPU).
 
 ## After a round

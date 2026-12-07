@@ -13,7 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from src.intent import classify_intent
-from src.ml.data import is_actionable
+from src.ml.data import DEFAULT_AUDIT_PATH, is_actionable
 from src.ml.persistence import DEFAULT_ARTIFACT_DIR, load_hierarchical_model
 
 _MODEL_CACHE: dict[str, tuple] = {}
@@ -24,11 +24,8 @@ def ensure_live_model(artifact_dir: Path = DEFAULT_ARTIFACT_DIR) -> tuple[Path |
     """A usable trained model directory for interactive inference.
 
     Trained artefacts are git-ignored, so a deployed checkout has none and
-    would silently fall back to the rule baseline. If no compatible artefact
-    exists, the same logistic model ``python -m src.ml.train`` builds is
-    trained once per process from the committed labelled corpus (about a
-    second) into a temporary directory. Returns ``(None, info)`` when that is
-    impossible, and the caller falls back to rules and says so.
+    may have none. With an authorised local corpus, train once per process
+    into a temporary directory. Otherwise return the documented rule fallback.
     """
     if "dir" in _LIVE_MODEL:
         return _LIVE_MODEL["dir"], dict(_LIVE_MODEL["info"])
@@ -42,6 +39,8 @@ def ensure_live_model(artifact_dir: Path = DEFAULT_ARTIFACT_DIR) -> tuple[Path |
     metadata_path = artifact_dir / "metadata.json"
     if metadata_path.exists() and _is_compatible(json.loads(metadata_path.read_text())):
         directory, source = artifact_dir, "persisted_artifact"
+    elif not DEFAULT_AUDIT_PATH.is_file():
+        return None, {"source": "unavailable", "error": "private labelled corpus unavailable"}
     else:
         try:
             from src.ml.train import train_and_save

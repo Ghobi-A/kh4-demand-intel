@@ -9,6 +9,8 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    env:
+      KH4_AUDIT_PATH: tests/fixtures/synthetic_audit.csv
     strategy:
       fail-fast: false
       matrix:
@@ -42,8 +44,9 @@ jobs:
       - name: Run tests (excluding PyMC sampling smoke tests)
         run: pytest -v -m "not pymc_smoke" --cov=src --cov-report=term-missing
 
-      - name: Dataset validation smoke test
-        run: python -m src.ml.data validate
+      # Authored fixtures exercise these paths without reproducing the empirical analysis.
+      - name: Synthetic dataset validation smoke test
+        run: python -m src.ml.data validate --output-dir /tmp/ci-validation
 
       - name: Dataset audit and group-aware CV smoke test
         run: |
@@ -67,12 +70,12 @@ jobs:
 
       - name: Batch inference smoke test
         run: |
-          python -m src.ml.batch_inference --input data/demo/signals_scored_portfolio.csv \
+          python -m src.ml.batch_inference --input data/demo/signals_scored_demo.csv \
             --output /tmp/ci-inference/scored.csv --no-oof
           python - <<'PY'
           import json
           m = json.load(open("/tmp/ci-inference/scored.monitoring.json"))
-          assert m["rows"] == 304 and m["coverage"] > 0.4, m
+          assert m["rows"] == 36 and m["coverage"] > 0.4, m
           print("batch inference monitoring OK", m["probability_source_counts"])
           PY
 
@@ -97,12 +100,13 @@ jobs:
 
       - name: Temporal dataset smoke test (demo sample)
         run: |
-          python scripts/build_temporal_dataset.py --demo --output /tmp/ci-weekly.csv
+          python scripts/build_temporal_dataset.py --demo --input data/demo/signals_scored_demo.csv --output /tmp/ci-weekly.csv
           test -f /tmp/ci-weekly.csv
           python - <<'PY'
           import json
           meta = json.load(open("/tmp/ci-weekly.meta.json"))
           assert meta["sample_only"] is True, meta
+          assert meta["data_type"] == "synthetic_fixture", meta
           assert meta["evaluation_status"] == "demo_only", meta
           print("demo temporal build stamped correctly")
           PY
@@ -110,7 +114,7 @@ jobs:
       - name: Forecasting baseline smoke test (no Bayesian sampling)
         run: |
           python scripts/run_forecasting.py \
-            --input /tmp/ci-weekly.csv \
+            --input data/demo/weekly_demand_signals_demo.csv \
             --report-dir /tmp/ci-forecasting \
             --demo --no-bayesian --min-train 20 --max-origins 5
           test -f /tmp/ci-forecasting/model_comparison.csv

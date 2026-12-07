@@ -16,7 +16,7 @@ project, not affiliated with Square Enix or Disney.
 
 - Full processed signal set: ~4,831 rows (local; not required in the repo).
 - Manually reviewed labelled corpus: **200 rows**
-  (`reports/audits/intent_audit_corrected.csv`), sampled half for
+  (private snapshot), sampled half for
   precision slices and half for recall slices of the rule classifier.
 
 ## Composition and imbalance
@@ -86,7 +86,7 @@ Each row records `probability_source`:
 | `unavailable` | No usable probability; contributes nothing |
 
 Rows are matched to the labelled corpus by record id, falling back to normalised
-text because the portfolio extract strips identifiers for privacy. The rule
+text when a private extract lacks record IDs. The rule
 baseline's fixed 0.7/0.3 confidence indicator is never used as a probability.
 
 The committed weekly table under `data/demo/` is built from the class-stratified
@@ -103,14 +103,12 @@ above: see `docs/MMM_LAB.md`.
 
 ## Privacy
 
-The portfolio extract strips user-level metadata; usernames are not
-included in labelled data, reports, or the dashboard. Identifying keys are
-removed from inside the JSON `metadata` column as well as from top-level
-columns, and `tests/test_portfolio_data.py` enforces it. (Until October 2026
-the committed extract carried YouTube display names inside `metadata`; they
-were removed, but remain in git history.) Permalinks are
-retained only to preserve verifiable provenance and group structure of
-public comments.
+The review tree ships aggregate research outputs and independently authored
+software fixtures. Original comments, source identifiers, timestamps at the
+comment level and permalinks are withheld. The empirical audit and the
+304-row forecasting input are private. The scoring dashboard uses a separate
+synthetic fixture. Earlier public commits pre-date this work and may still
+contain restricted material. See [release review notes](RELEASE_REVIEW.md).
 
 ## Annotation reliability
 

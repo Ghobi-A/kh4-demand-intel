@@ -56,9 +56,7 @@ Group isolation and exact-duplicate checks across splits: no shared groups or du
 
 Character n-gram TF-IDF cosine ≥ 0.80: 1 pair(s), 1 crossing discussion groups. A group split cannot keep a cross-group near-duplicate apart, so such pairs can sit on both sides of a split.
 
-| record_id_a | record_id_b | group_a | group_b | label_a | label_b | similarity |
-|---|---|---|---|---|---|---|
-| UgzIsA1kRlC7XwIQDp14AaABAg | UgyEMYG859pGoQSpmGx4AaABAg | yt:ZxKqFEAARYU | yt:XO1PlvNN_7s | general_discussion | general_discussion | 0.85 |
+Individual pair identifiers are withheld.
 
 ## Annotation reliability
 
@@ -82,31 +80,3 @@ Most frequent revisions:
 | content_drought_fatigue | general_discussion | 3 |
 | nostalgia_reactivation | confusion_barrier | 3 |
 | general_discussion | nostalgia_reactivation | 3 |
-
-## Groups
-
-| parent_id | source | rows | classes | actionable_share |
-|---|---|---|---|---|
-| yt:G5_3qdf19BU | youtube | 23 | 5 | 0.35 |
-| yt:gNVWtjbGWdw | youtube | 23 | 4 | 0.35 |
-| yt:nS1DfiJAtEk | youtube | 21 | 4 | 0.43 |
-| yt:zux8BX6EuxI | youtube | 19 | 2 | 0.05 |
-| yt:j2DSEkYFRh8 | youtube | 19 | 5 | 0.37 |
-| yt:9d8LK9840IU | youtube | 18 | 3 | 0.28 |
-| yt:-3-bVFiTTCE | youtube | 10 | 3 | 0.4 |
-| yt:Xt_hGLer2gk | youtube | 9 | 2 | 0.11 |
-| yt:6g5otBrymgI | youtube | 9 | 4 | 0.33 |
-| yt:eFfZqeXbioU | youtube | 9 | 4 | 0.56 |
-| yt:78pm-aBw_Ck | youtube | 7 | 1 | 0.0 |
-| yt:sz5gq0LgYWw | youtube | 6 | 2 | 0.33 |
-| yt:AaZjLq3cIpg | youtube | 5 | 1 | 0.0 |
-| yt:XO1PlvNN_7s | youtube | 5 | 2 | 0.2 |
-| yt:ZxKqFEAARYU | youtube | 4 | 2 | 0.5 |
-| yt:mU1zHAA9j8k | youtube | 4 | 1 | 0.0 |
-| yt:wwgOM_BiRQo | youtube | 3 | 2 | 0.33 |
-| rd:1k1ghxg | reddit | 1 | 1 | 1.0 |
-| rd:1kmwpfq | reddit | 1 | 1 | 0.0 |
-| yt:1gnE_NzfmSc | youtube | 1 | 1 | 0.0 |
-| rd:1htbrfp | reddit | 1 | 1 | 1.0 |
-| yt:bUM2sSVjCLQ | youtube | 1 | 1 | 1.0 |
-| yt:_cyFXvII1sQ | youtube | 1 | 1 | 0.0 |

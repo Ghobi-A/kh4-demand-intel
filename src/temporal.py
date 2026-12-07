@@ -70,7 +70,7 @@ EVALUATION_STATUS_FULL = "full_dataset"
 EVALUATION_STATUS_SEED_CAPPED = "seed_capped_dataset"
 
 DEMO_BANNER = (
-    "Generated from the class-stratified 304-row portfolio extract. This is a "
+    "Generated in demo mode. This is a "
     "pipeline smoke output only: the sample is not volume-representative, so "
     "its weekly volumes and any metric derived from them are not substantive "
     "results."
@@ -300,12 +300,15 @@ def build_temporal_dataset(
     output_path = Path(output_path)
 
     signals = pd.read_csv(input_path)
-    if not demo and is_known_demo_extract(input_path, signals):
+    synthetic = "data_type" in signals and signals["data_type"].eq("synthetic_fixture").any()
+    if not demo and (synthetic or is_known_demo_extract(input_path, signals)):
         raise ValueError(
-            f"{input_path} is a committed demo extract (class-stratified, not "
+            f"{input_path} is a committed demo extract (not "
             "volume-representative). Re-run with --demo; it must never be "
             "stamped as the full canonical dataset."
         )
+    if synthetic and output_path.resolve() == DEMO_OUTPUT_PATH.resolve():
+        raise ValueError("Use --output to keep the synthetic fixture separate from the historical demo.")
     source_hash = dataframe_hash(signals)
 
     probability_meta: dict = {}
@@ -365,7 +368,10 @@ def build_temporal_dataset(
         "aggregation": agg_meta,
         "coverage": coverage.to_dict(),
     }
-    if demo:
+    if synthetic:
+        meta["data_type"] = "synthetic_fixture"
+        meta["notice"] = "Synthetic fixture for software testing and reproducibility demonstrations."
+    elif demo:
         meta["notice"] = DEMO_BANNER
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -406,10 +412,10 @@ def main() -> None:
     if not Path(input_path).exists():
         # Abstain explicitly: no stand-in data is ever substituted.
         raise SystemExit(
-            f"Input not found: {input_path}. The full scored signal set is not "
-            "committed; regenerate it locally (see "
-            "`python scripts/check_full_data_readiness.py`), or pass --demo for "
-            "the stratified smoke sample."
+            f"Input not found: {input_path}. Supply an authorised signal file with --input. "
+            "For a software-only check, use --demo --input data/demo/signals_scored_demo.csv "
+            "--output /tmp/kh4-weekly-smoke.csv. The historical demo weekly aggregate "
+            "is available in data/demo/weekly_demand_signals_demo.csv."
         )
     weekly, meta = build_temporal_dataset(
         input_path=input_path,

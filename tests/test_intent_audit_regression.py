@@ -1,16 +1,7 @@
-from pathlib import Path
-
 import pandas as pd
 
 from src.intent import classify_intent
 
-
-AUDIT_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "reports"
-    / "audits"
-    / "intent_audit_corrected.csv"
-)
 
 # Precision floors are derived from the manually audited corpus.
 # high_intent and nostalgia_reactivation intentionally use lower
@@ -24,12 +15,8 @@ PRECISION_FLOORS = {
 }
 
 
-def _load_audit() -> pd.DataFrame:
-    return pd.read_csv(AUDIT_PATH)
-
-
-def test_precision_slices_meet_precision_floors() -> None:
-    audit = _load_audit()
+def test_precision_slices_meet_precision_floors(empirical_audit_path) -> None:
+    audit = pd.read_csv(empirical_audit_path)
     target_classes = [
         "high_intent",
         "nostalgia_reactivation",
@@ -56,9 +43,9 @@ def test_precision_slices_meet_precision_floors() -> None:
         )
 
 
-def test_recall_slice_false_positive_contamination() -> None:
+def test_recall_slice_false_positive_contamination(empirical_audit_path) -> None:
     """Measure false-positive contamination of recall slice, not classical recall."""
-    audit = _load_audit()
+    audit = pd.read_csv(empirical_audit_path)
     recall_slice = audit[audit["sample_type"] == "recall"]
 
     predictions = recall_slice["text"].apply(lambda text: classify_intent(str(text))[0])

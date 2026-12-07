@@ -13,6 +13,8 @@ The numbers are development-sample average precision. The ordering reverses when
 
 The [research review](docs/RESEARCH_REVIEW.md) explains the evaluation and its limits. Forecasting is a secondary demonstration on a stratified extract. The marketing mix experiment uses synthetic data. Run the dashboard locally using the setup below.
 
+The [release review notes](docs/RELEASE_REVIEW.md) describe what can be reproduced from this checkout and what requires authorised private inputs. Historical commits pre-date this sanitisation and remain accessible through the public repository.
+
 Independent portfolio research. No affiliation with Square Enix or Disney.
 
 ## Technical highlights
@@ -63,8 +65,7 @@ Start here:
 - [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md): the question, the evidence, what was
   executed and what is only proposed.
 - [`reports/ml/evaluation_report.md`](reports/ml/evaluation_report.md): the inspectable
-  model comparison (paired uncertainty, design weighting, review-budget ranking, every
-  error with its text).
+  model comparison (paired uncertainty, design weighting, review-budget ranking, aggregate error counts).
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the system diagram, with observed,
   derived, model and synthetic data kept visually apart.
 - [`docs/ANNOTATION_PROTOCOL.md`](docs/ANNOTATION_PROTOCOL.md): how the corpus should
@@ -74,22 +75,20 @@ Start here:
 
 ## What the evaluation actually found
 
-Ordered from most to least defensible. All numbers regenerate from the files cited.
+The retained reports record the historical results. The underlying empirical inputs are private.
 
 **1. Sentiment is not behavioural intent.** In the human-labelled corpus, 98 of 134
 VADER-positive comments (73%) are non-actionable discussion, while 17 of 41 negative
 comments (41%) carry an actionable signal such as frustrated demand or a confusion
 barrier. (200 rows sampled around rule behaviour; one annotator.)
 
-**2. Every model beats random review, but no learned model can be separated from the
-regex rules.** Under group-aware 5-fold cross-validation (every row scored by a model
+**2. The rules and learned models have higher original-fold point estimates than the majority baseline. Paired comparisons with the rules remain inconclusive.** Under group-aware 5-fold cross-validation (every row scored by a model
 that never saw its discussion group; calibration and threshold fitted on inner
 validation folds), the word+char SVM reaches Stage 1 PR-AUC 0.65 (group-bootstrap 95%:
 0.56–0.75) against a base rate of 0.30, and the rule baseline 0.62 (0.52–0.72). Paired
 group-bootstrap differences between the rules and each of logistic, linear SVM,
 word+char SVM and a frozen MiniLM encoder all have intervals spanning zero. The
-labelled sample was drawn *stratified on the rule's own predictions*, which inflates the
-rule's apparent accuracy. A design-weighted sensitivity analysis puts actionable
+labelled sample was drawn *stratified on the rule's own predictions*, which may favour the rules. The magnitude of that bias is unknown. A design-weighted sensitivity analysis puts actionable
 prevalence at about 0.15 rather than 0.30, and ranks the rules fifth, still without a
 supported difference. Intent-level results are weak: `high_intent` F1 is 0 out of fold
 for every TF-IDF model, and two classes have no labels at all
@@ -105,8 +104,8 @@ discipline: no model was tuned to reverse the ordering, the Bayesian model is no
 promoted for being evaluated less, and the report declines to recommend any model
 (`reports/demo_forecasting/matched_origin_sensitivity.json`).
 
-The Bayesian model converges cleanly (R-hat about 1.005, zero divergences, bulk ESS in the
-thousands), so its loss is not a sampling failure. Its posterior predictive check
+The Bayesian run had favourable sampler diagnostics (R-hat about 1.005, zero divergences, bulk ESS in the
+thousands), for this demonstration. Its posterior predictive check
 reproduces the share of empty weeks but only about half the observed variability, so it
 understates spikes. The weekly proxy is sparse (about 64% empty weeks in the sample) with
 no seasonal signal, and the event calendar post-dates the observed window, so event
@@ -140,7 +139,7 @@ layer and a Streamlit dashboard.
 
 - ~4,831 processed Reddit + YouTube signals (local pipeline output).
 - A **200-row manually corrected audit corpus**
-  (`reports/audits/intent_audit_corrected.csv`) used as development
+  (private input) used as development
   labelled data. Real discussion-group IDs (YouTube video IDs, Reddit
   submission IDs) are recovered deterministically from permalinks —
   23 groups in total.
@@ -203,16 +202,15 @@ Budget-reallocation scenario simulator
 The supervised layer (`src/ml/`) is fully separable from the heuristic
 scoring layer (`src/score.py`), and the project distinguishes
 classification, probability estimation, ranking, and decision-support
-scoring. `demand_score` remains an explainable heuristic, not a
-forecast.
+scoring. The weights in `src/score.py` are subjective exploratory heuristics.
 
 ## 5. Rule baseline
 
 The ordered regex classifier (`src/intent.py`) is retained as the
 interpretable baseline, exposed through the common classifier interface
 (`src/ml/models.py`). Its fixed 0.7/0.3 outputs are surfaced as a
-`rule_confidence_indicator` — never as probabilities. Regression tests
-enforce precision floors on the audited corpus: `high_intent` 0.55,
+`rule_confidence_indicator` — never as probabilities. Opt-in empirical regression tests
+enforce precision floors on the authorised audit corpus: `high_intent` 0.55,
 `nostalgia_reactivation` 0.65, `new_customer_interest` 0.70
 (`tests/test_intent_audit_regression.py`).
 
@@ -242,7 +240,7 @@ Full rationale: `docs/EXPERIMENT_DESIGN.md`.
 
 ## 8. Preliminary results
 
-Two complementary views, both `development_preliminary`:
+Three complementary views, both `development_preliminary`:
 
 - **Group-aware cross-validation** (`python -m src.ml.group_cv` →
   `reports/ml/group_cv_report.md`): every row gets an out-of-fold prediction,
@@ -254,7 +252,7 @@ Two complementary views, both `development_preliminary`:
   group-bootstrap differences, with a model called better only when the 95% interval
   excludes zero; a design-weighted sensitivity analysis for the rule-stratified sample;
   review-budget ranking (P@k, R@k, Lift@k for k = 10, 20, 30, 60); confusion matrices;
-  and every error with its text (`reports/ml/model_comparison/errors.csv`).
+  and aggregate error counts.
 - **Repeated group holdout** (`python -m src.ml.benchmark`), below.
 
 > **Preliminary development benchmark** — 200 rows, 23 groups, 5 seeds.
@@ -279,14 +277,7 @@ Lift@10% of 0.16 instead of 1.0.
 
 ## 10. Error analysis
 
-`python -m src.ml.error_analysis` exports false positives, false
-negatives, most-confident errors, multiclass errors, and rule-vs-model
-disagreements (`reports/ml/tables/`), with Markdown summaries
-(`reports/ml/error_analysis.md`, `reports/ml/rule_model_comparison.md`).
-Qualitative error categories are a human-review template, never
-auto-assigned. An active-learning queue
-(`python -m src.ml.active_learning`) prioritises the most informative
-rows for the next annotation pass.
+The evaluation report retains aggregate error counts. Authorised reviewers can use `python -m src.ml.error_analysis` and `python -m src.ml.active_learning` in a private workspace to generate row-level diagnostics and queues.
 
 ## 11. Dashboard
 
@@ -295,30 +286,12 @@ pip install -e .[ml,app]
 streamlit run app.py
 ```
 
-Tabs: **Overview** (status, data provenance, the most defensible findings with
-their uncertainty, blocked work and links to evidence, all read from generated
-artefacts), **Demand Intelligence** (the 304-row class-stratified extract, with
-a banner saying so), **Model
-Performance**, **Model Comparison**, **Error Analysis**, **Drift**,
-**Events** (shown only when the local full-pipeline event outputs exist),
-**Forecasting**, **Forecast Monitoring**, **Marketing Science Lab**,
-**Scenario Planner**, and **Live Inference**. The app shows the current model
-status, renders generated report artefacts rather than fitting Bayesian models
-at page load, and degrades gracefully when report files are absent.
-
-Two things make a fresh or deployed checkout fully interactive without any
-git-ignored file:
-
-- **Scenarios** run against small *thinned* posterior samples
-  (`reports/**/posterior_thinned*.npz`, at most 1,000 draws) that every
-  forecasting and MMM run writes, stamped with its run ID. A stamp that does
-  not match the run's `run_metadata.json` is refused as stale. Full samples
-  (`--save-posterior`) stay local and take precedence when present.
-- **Live Inference** uses the persisted model if one exists; otherwise it trains
-  the same two-stage logistic model `python -m src.ml.train` builds, once per
-  server process, from the committed labelled corpus (about a second), and the
-  tab says which happened.
-
+The dashboard presents retained empirical NLP summaries, a synthetic scoring
+fixture, the stored demo forecast and the synthetic marketing mix experiment.
+The scenario planner uses run-stamped thinned posterior samples. Live Inference
+discloses its regex fallback in a clean checkout and uses a supervised model
+when an authorised local corpus or compatible model is supplied. The Events
+tab requires local event outputs.
 
 ## 12. Temporal foundations and demand proxies
 
@@ -440,7 +413,7 @@ python scripts/check_full_data_readiness.py
 ```
 
 The committed results under `reports/demo_forecasting/` come from the
-class-stratified 304-row portfolio extract, which is **not volume-representative**.
+private class-stratified 304-row portfolio extract, which is **not volume-representative**.
 They are stamped `sample_only = true`, `volume_representative = false` and
 `evaluation_status = demo_only`, and exist only to show the pipeline runs. A
 committed demo extract passed without `--demo` is refused (matched by path and
@@ -460,12 +433,11 @@ python -m src.enrich_timestamps --input data/processed/signals_clean.csv --outpu
 
 ### Ingesting YouTube comments
 
-Comment data is not committed (see `.gitignore`); regenerate it from the
-video seed list. Requires `YOUTUBE_API_KEY` in `.env`.
+Use an authorised seed list and store the fetched comments in a private workspace. Requires `YOUTUBE_API_KEY` in `.env`.
 
 ```bash
 cp data/raw/youtube/video_seed_list.example.csv data/raw/youtube/video_seed_list.csv
-# edit the seed list to taste; only the video_id column is required
+# populate the private seed list with authorised video_id values
 
 python -m src.scraper_youtube --seed-list --max-results 100
 ```
@@ -494,6 +466,11 @@ python scripts/run_pipeline.py    # preprocess → sentiment → intent → scor
 
 ### Model reproducibility
 
+Use the following empirical commands in a private workspace. Restore the exact
+authorised audit snapshot with `KH4_AUDIT_PATH` set to its path. Generated
+reports may contain private records. See the [release review notes](docs/RELEASE_REVIEW.md)
+for clean-checkout software checks.
+
 ```bash
 pip install -e .[ml,dev]
 
@@ -511,7 +488,7 @@ python -m src.ml.annotation_queue build        # stratified, blind expansion que
 python -m src.ml.adjudication agreement --a A.csv --b B.csv   # kappa + adjudication queue
 python -m src.ml.model_comparison --with-embedding            # paired comparison report
 python -m src.ml.batch_inference --input signals.csv --output scored.csv  # + monitoring
-pytest                                         # full test suite
+pytest                                         # includes opt-in private audit tests here
 ```
 
 Every run records run ID, git commit, dataset hash, annotation version,
@@ -558,8 +535,7 @@ seeds, split/group counts, frozen threshold, and
 
 ## 19. Roadmap
 
-1. Re-audit existing labels via `reports/annotation/review_queue.csv`
-   using `docs/ANNOTATION_GUIDE.md`.
+1. Re-audit existing labels using a private review queue and `docs/ANNOTATION_GUIDE.md`.
 2. Expand the labelled corpus with the stratified, blind queue
    (`python -m src.ml.annotation_queue build`, rebuilt on the canonical pool),
    with a double-annotated overlap for inter-annotator agreement; QC with
@@ -571,7 +547,3 @@ seeds, split/group counts, frozen threshold, and
 5. Populate the gated CV metrics in `reports/portfolio_summary.md`.
 6. Evaluate the optional embedding/transformer models on the expanded
    corpus.
-
----
-
-**Author:** Ghobikan Aravindan

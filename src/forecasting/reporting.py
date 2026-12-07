@@ -85,7 +85,9 @@ def write_forecast_report(
         "# Behavioural demand forecasting report",
         "",
     ]
-    if demo or metadata.get("sample_only"):
+    if metadata.get("data_type") == "synthetic_fixture":
+        lines += ["> **Synthetic fixture for software testing and reproducibility demonstrations.**", ""]
+    elif demo or metadata.get("sample_only"):
         lines += [DEMO_BANNER, ""]
 
     lines += [

@@ -122,7 +122,7 @@ Mean over fold seeds. Support is the full corpus count. Two classes have no labe
 
 ## Error analysis (reference seed)
 
-Full error table: `reports/ml/model_comparison/errors.csv` (every Stage 1 error with text, group, rule label, probability and an empty `error_category` column for human review).
+Individual error records are withheld.
 
 | Model | False positives | False negatives |
 |---|---|---|
@@ -133,32 +133,6 @@ Full error table: `reports/ml/model_comparison/errors.csv` (every Stage 1 error 
 | char_word_svm | 31 | 21 |
 
 **Errors every supervised model makes** (13 rows): these are where more labelled data or a label re-audit, not a different classifier, is needed.
-
-### Most confident false positives (`rules`)
-
-| P(actionable) | True | Rule | All supervised wrong | Words | Text |
-|---|---|---|---|---|---|
-| 0.89 | general_discussion | confusion_barrier | no | 34 | Maybe it'll be an opportunity to simplify the lore, which is needed. I don't think KH is too complicated, but it's needlessly complex and c… |
-| 0.89 | general_discussion | high_intent | yes | 24 | All the remasters and remakes had their difficulty nerfed big time. There is nothing like just buying an actual ps2 and playing the origina… |
-| 0.89 | general_discussion | high_intent | no | 39 | Played a little bit of kingdom hearts 1 when I was young in the PS2. Bought it all for Xbox, but have 2 kids. Thinking about jumping back i… |
-| 0.80 | general_discussion | nostalgia_reactivation | no | 28 | Kingdom Hearts 2 always be my favorite game in the Kingdom Hearts games. Kingdom Hearts is so special to me been in the fandom since I was … |
-| 0.80 | general_discussion | frustrated_demand | yes | 21 | This game’s lore was way too complicated for my 12 year old brain to be irrationally obsessed with. What the hell. |
-| 0.80 | general_discussion | frustrated_demand | no | 26 | Bluett in regard to KH2’s release: “This anticipation however was also tinged with a certain frustration at the long wait.” *Me looking at … |
-| 0.80 | general_discussion | expectation_decay | yes | 61 | I hope dark road finale really gives us xehanort true reasoning for throwing the words into darkness , I'm not buying that reasoning in kh3… |
-| 0.80 | general_discussion | high_intent | yes | 60 | I was in 7th grade when I first started seeing videos of people playing KH2FM. I was such an unhinged kid that I saved up my allowance, bou… |
-
-### Most confident false negatives (`rules`)
-
-| P(actionable) | True | Rule | All supervised wrong | Words | Text |
-|---|---|---|---|---|---|
-| 0.06 | confusion_barrier | general_discussion | no | 41 | Currently going through 1.5FM and was looking on consensus what to play in what order. Havent played 1 and 2 since launch, Chain of Memorie… |
-| 0.06 | high_intent | general_discussion | yes | 19 | 23:40 “the two upcoming games in the series that we 100% know are coming out in the future” 😅 |
-| 0.15 | frustrated_demand | general_discussion | no | 81 | It's crazy that we're getting all the 7 Remake Project being completed in between KH3 and KH4. Starting to get to me ngl. Starting to hate … |
-| 0.15 | frustrated_demand | general_discussion | yes | 19 | How many Kingdom Hearts fans died while waiting for KH3? How many have died since the KH4 trailer dropped? |
-| 0.15 | frustrated_demand | general_discussion | no | 57 | I don't mind the huge hiatus-like gaps, so long as the game is good. KH3 was fine. Better than fine for me, but even that gap was too long … |
-| 0.15 | frustrated_demand | general_discussion | no | 69 | Been a huge fan of the series since 2006 and been following this channel since 2013 (when 1.5 released on PS3). Always been someone with an… |
-| 0.15 | frustrated_demand | general_discussion | yes | 7 | Kingdom Hearts 4: 1,000 Days of Silence |
-| 0.15 | nostalgia_reactivation | general_discussion | yes | 15 | I’m 40. I remember being a teenager when KH1 came out. I am ancient. 😂 |
 
 ## What these results do and do not support
 

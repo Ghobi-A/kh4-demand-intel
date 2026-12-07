@@ -24,13 +24,7 @@
     "threshold": 0.8,
     "original_groups": 23,
     "effective_groups": 22,
-    "cross_group_pairs": [
-      {
-        "record_a": "UgzIsA1kRlC7XwIQDp14AaABAg",
-        "record_b": "UgyEMYG859pGoQSpmGx4AaABAg",
-        "similarity": 0.8499005645094531
-      }
-    ]
+    "cross_group_pair_count": 1
   },
   "execution_mode": "refit",
   "oof_sha256": "e80f7c477e219b308b868648ad9f6bb8d49b13005dc14845ac0f1a3e063fc6c4",

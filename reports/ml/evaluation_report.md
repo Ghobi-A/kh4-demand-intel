@@ -141,7 +141,7 @@ Mean over fold seeds. Support is the full corpus count. Two classes have no labe
 
 ## Error analysis (reference seed)
 
-Full error table: `reports/ml/model_comparison/errors.csv` (every Stage 1 error with text, group, rule label, probability and an empty `error_category` column for human review).
+Individual error records are withheld.
 
 | Model | False positives | False negatives |
 |---|---|---|
@@ -153,32 +153,6 @@ Full error table: `reports/ml/model_comparison/errors.csv` (every Stage 1 error 
 | embedding | 84 | 16 |
 
 **Errors every supervised model makes** (25 rows): these are where more labelled data or a label re-audit, not a different classifier, is needed.
-
-### Most confident false positives (`char_word_svm`)
-
-| P(actionable) | True | Rule | All supervised wrong | Words | Text |
-|---|---|---|---|---|---|
-| 0.95 | general_discussion | frustrated_demand | no | 182 | I personally don't think the fact that we haven't had a KH4 re-reveal yet means the game won't be out in 2026. I have a feeling they'll kee… |
-| 0.84 | general_discussion | general_discussion | yes | 133 | I think it's laughable that you didn't mention the reason behind all this is : FF Versus XIII. I don't know why KH fans are still so ignora… |
-| 0.81 | general_discussion | general_discussion | yes | 37 | This game series is truly one of the best! I can't wait for KH4. I've played this game ever since it was available long ago on the PS2. The… |
-| 0.80 | general_discussion | general_discussion | yes | 189 | not gonna lie i didnt even think this was on the table for "mysteries" but i swear to god i hope they NEVER show us the explanation for kin… |
-| 0.74 | general_discussion | expectation_decay | yes | 61 | I hope dark road finale really gives us xehanort true reasoning for throwing the words into darkness , I'm not buying that reasoning in kh3… |
-| 0.74 | general_discussion | general_discussion | yes | 264 | Potential Spoilers: Look this is cool and all, but I am soooooo hype for Kingdom Hearts getting Star Wars. If they do that really well, and… |
-| 0.67 | general_discussion | general_discussion | no | 74 | I wonder if darkness and light were invited into the world by Sora's arrival Like did his presence cause that heartless to appear? Since th… |
-| 0.63 | general_discussion | frustrated_demand | yes | 21 | This game’s lore was way too complicated for my 12 year old brain to be irrationally obsessed with. What the hell. |
-
-### Most confident false negatives (`char_word_svm`)
-
-| P(actionable) | True | Rule | All supervised wrong | Words | Text |
-|---|---|---|---|---|---|
-| 0.02 | frustrated_demand | general_discussion | yes | 7 | Kingdom Hearts 4: 1,000 Days of Silence |
-| 0.06 | frustrated_demand | frustrated_demand | yes | 6 | See you in another 4 years. |
-| 0.07 | new_customer_interest | new_customer_interest | yes | 41 | After 20 years of Kingdom Hearts, this is the best game, but I’ve never played it. I also wanna say: I hope more worlds will come to Kingdo… |
-| 0.13 | nostalgia_reactivation | general_discussion | no | 2 | Sheesh nostalgia |
-| 0.16 | high_intent | general_discussion | yes | 19 | fun fact the guy driving yozora at the end is 100% luxord's human form, which is a total brainfuck |
-| 0.23 | nostalgia_reactivation | general_discussion | no | 15 | I loved your old KH video back then, this new one is just amazing. GOATED |
-| 0.31 | high_intent | general_discussion | yes | 19 | 23:40 “the two upcoming games in the series that we 100% know are coming out in the future” 😅 |
-| 0.34 | nostalgia_reactivation | general_discussion | no | 17 | 2:35:23 remember when Star Wars thought it was cool enough to pull off a Goofy Death Sequence? |
 
 ## What these results do and do not support
 

@@ -52,10 +52,10 @@ def test_check_leakage_detects_shared_group(fixture_frame):
     assert problems and any("shared" in p.lower() for p in problems)
 
 
-def test_real_audit_split_has_no_leakage():
+def test_real_audit_split_has_no_leakage(empirical_audit_path):
     from src.ml.data import load_labelled_data
 
-    df = load_labelled_data()
+    df = load_labelled_data(empirical_audit_path)
     for seed in [42, 43, 44]:
         split = group_split(df, seed=seed)
         assert check_leakage(split) == []

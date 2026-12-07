@@ -1,0 +1,85 @@
+id,text,source,parent_id,sample_type,intent_label,corrected_label,annotator_id
+r1,I will buy this day one for sure variant 1,youtube,synthetic-group-00,fixture,general_discussion,high_intent,fixture
+r2,already pre ordered the deluxe edition variant 2,youtube,synthetic-group-01,fixture,general_discussion,high_intent,fixture
+r3,taking time off work to play at launch variant 3,reddit,synthetic-group-02,fixture,general_discussion,high_intent,fixture
+r4,getting it on release day no question variant 4,youtube,synthetic-group-03,fixture,general_discussion,high_intent,fixture
+r5,I will buy this day one for sure variant 5,youtube,synthetic-group-00,fixture,general_discussion,high_intent,fixture
+r6,already pre ordered the deluxe edition variant 6,reddit,synthetic-group-01,fixture,general_discussion,high_intent,fixture
+r7,taking time off work to play at launch variant 7,youtube,synthetic-group-02,fixture,general_discussion,high_intent,fixture
+r8,getting it on release day no question variant 8,youtube,synthetic-group-03,fixture,general_discussion,high_intent,fixture
+r9,I will buy this day one for sure variant 9,reddit,synthetic-group-00,fixture,general_discussion,high_intent,fixture
+r10,already pre ordered the deluxe edition variant 10,youtube,synthetic-group-01,fixture,general_discussion,high_intent,fixture
+r11,taking time off work to play at launch variant 11,youtube,synthetic-group-02,fixture,general_discussion,high_intent,fixture
+r12,getting it on release day no question variant 12,reddit,synthetic-group-03,fixture,general_discussion,high_intent,fixture
+r13,still waiting for any news at all variant 13,youtube,synthetic-group-04,fixture,general_discussion,frustrated_demand,fixture
+r14,no trailer no updates nothing again variant 14,youtube,synthetic-group-05,fixture,general_discussion,frustrated_demand,fixture
+r15,years of silence is getting ridiculous variant 15,reddit,synthetic-group-06,fixture,general_discussion,frustrated_demand,fixture
+r16,give us something please square variant 16,youtube,synthetic-group-07,fixture,general_discussion,frustrated_demand,fixture
+r17,still waiting for any news at all variant 17,youtube,synthetic-group-04,fixture,general_discussion,frustrated_demand,fixture
+r18,no trailer no updates nothing again variant 18,reddit,synthetic-group-05,fixture,general_discussion,frustrated_demand,fixture
+r19,years of silence is getting ridiculous variant 19,youtube,synthetic-group-06,fixture,general_discussion,frustrated_demand,fixture
+r20,give us something please square variant 20,youtube,synthetic-group-07,fixture,general_discussion,frustrated_demand,fixture
+r21,still waiting for any news at all variant 21,reddit,synthetic-group-04,fixture,general_discussion,frustrated_demand,fixture
+r22,no trailer no updates nothing again variant 22,youtube,synthetic-group-05,fixture,general_discussion,frustrated_demand,fixture
+r23,years of silence is getting ridiculous variant 23,youtube,synthetic-group-06,fixture,general_discussion,frustrated_demand,fixture
+r24,give us something please square variant 24,reddit,synthetic-group-07,fixture,general_discussion,frustrated_demand,fixture
+r25,the timeline makes no sense to me variant 25,youtube,synthetic-group-08,fixture,general_discussion,confusion_barrier,fixture
+r26,what order do i play these games variant 26,youtube,synthetic-group-09,fixture,general_discussion,confusion_barrier,fixture
+r27,too convoluted to follow honestly variant 27,reddit,synthetic-group-10,fixture,general_discussion,confusion_barrier,fixture
+r28,completely lost about the story variant 28,youtube,synthetic-group-11,fixture,general_discussion,confusion_barrier,fixture
+r29,the timeline makes no sense to me variant 29,youtube,synthetic-group-08,fixture,general_discussion,confusion_barrier,fixture
+r30,what order do i play these games variant 30,reddit,synthetic-group-09,fixture,general_discussion,confusion_barrier,fixture
+r31,too convoluted to follow honestly variant 31,youtube,synthetic-group-10,fixture,general_discussion,confusion_barrier,fixture
+r32,completely lost about the story variant 32,youtube,synthetic-group-11,fixture,general_discussion,confusion_barrier,fixture
+r33,the timeline makes no sense to me variant 33,reddit,synthetic-group-08,fixture,general_discussion,confusion_barrier,fixture
+r34,what order do i play these games variant 34,youtube,synthetic-group-09,fixture,general_discussion,confusion_barrier,fixture
+r35,too convoluted to follow honestly variant 35,youtube,synthetic-group-10,fixture,general_discussion,confusion_barrier,fixture
+r36,completely lost about the story variant 36,reddit,synthetic-group-11,fixture,general_discussion,confusion_barrier,fixture
+r37,grew up with these games as a kid variant 37,youtube,synthetic-group-12,fixture,general_discussion,nostalgia_reactivation,fixture
+r38,this series was my whole childhood variant 38,youtube,synthetic-group-13,fixture,general_discussion,nostalgia_reactivation,fixture
+r39,remember playing this every summer variant 39,reddit,synthetic-group-14,fixture,general_discussion,nostalgia_reactivation,fixture
+r40,brings me back to simpler times variant 40,youtube,synthetic-group-15,fixture,general_discussion,nostalgia_reactivation,fixture
+r41,grew up with these games as a kid variant 41,youtube,synthetic-group-12,fixture,general_discussion,nostalgia_reactivation,fixture
+r42,this series was my whole childhood variant 42,reddit,synthetic-group-13,fixture,general_discussion,nostalgia_reactivation,fixture
+r43,remember playing this every summer variant 43,youtube,synthetic-group-14,fixture,general_discussion,nostalgia_reactivation,fixture
+r44,brings me back to simpler times variant 44,youtube,synthetic-group-15,fixture,general_discussion,nostalgia_reactivation,fixture
+r45,grew up with these games as a kid variant 45,reddit,synthetic-group-12,fixture,general_discussion,nostalgia_reactivation,fixture
+r46,this series was my whole childhood variant 46,youtube,synthetic-group-13,fixture,general_discussion,nostalgia_reactivation,fixture
+r47,remember playing this every summer variant 47,youtube,synthetic-group-14,fixture,general_discussion,nostalgia_reactivation,fixture
+r48,brings me back to simpler times variant 48,reddit,synthetic-group-15,fixture,general_discussion,nostalgia_reactivation,fixture
+r49,the music in this scene is nice variant 49,youtube,synthetic-group-16,fixture,general_discussion,general_discussion,fixture
+r50,interesting theory about the character variant 50,youtube,synthetic-group-17,fixture,general_discussion,general_discussion,fixture
+r51,that boss design looks detailed variant 51,reddit,synthetic-group-18,fixture,general_discussion,general_discussion,fixture
+r52,the art style reminds me of the film variant 52,youtube,synthetic-group-19,fixture,general_discussion,general_discussion,fixture
+r53,cool video thanks for sharing variant 53,youtube,synthetic-group-20,fixture,general_discussion,general_discussion,fixture
+r54,the voice acting sounds different here variant 54,reddit,synthetic-group-21,fixture,general_discussion,general_discussion,fixture
+r55,nice breakdown of the trailer shots variant 55,youtube,synthetic-group-22,fixture,general_discussion,general_discussion,fixture
+r56,this channel always has good edits variant 56,youtube,synthetic-group-23,fixture,general_discussion,general_discussion,fixture
+r57,the lighting in that shot is pretty variant 57,reddit,synthetic-group-24,fixture,general_discussion,general_discussion,fixture
+r58,fun discussion in the comments today variant 58,youtube,synthetic-group-25,fixture,general_discussion,general_discussion,fixture
+r59,that cameo surprised everyone i think variant 59,youtube,synthetic-group-26,fixture,general_discussion,general_discussion,fixture
+r60,the soundtrack version here is orchestral variant 60,reddit,synthetic-group-27,fixture,general_discussion,general_discussion,fixture
+r61,the music in this scene is nice variant 61,youtube,synthetic-group-16,fixture,general_discussion,general_discussion,fixture
+r62,interesting theory about the character variant 62,youtube,synthetic-group-17,fixture,general_discussion,general_discussion,fixture
+r63,that boss design looks detailed variant 63,reddit,synthetic-group-18,fixture,general_discussion,general_discussion,fixture
+r64,the art style reminds me of the film variant 64,youtube,synthetic-group-19,fixture,general_discussion,general_discussion,fixture
+r65,cool video thanks for sharing variant 65,youtube,synthetic-group-20,fixture,general_discussion,general_discussion,fixture
+r66,the voice acting sounds different here variant 66,reddit,synthetic-group-21,fixture,general_discussion,general_discussion,fixture
+r67,nice breakdown of the trailer shots variant 67,youtube,synthetic-group-22,fixture,general_discussion,general_discussion,fixture
+r68,this channel always has good edits variant 68,youtube,synthetic-group-23,fixture,general_discussion,general_discussion,fixture
+r69,the lighting in that shot is pretty variant 69,reddit,synthetic-group-24,fixture,general_discussion,general_discussion,fixture
+r70,fun discussion in the comments today variant 70,youtube,synthetic-group-25,fixture,general_discussion,general_discussion,fixture
+r71,that cameo surprised everyone i think variant 71,youtube,synthetic-group-26,fixture,general_discussion,general_discussion,fixture
+r72,the soundtrack version here is orchestral variant 72,reddit,synthetic-group-27,fixture,general_discussion,general_discussion,fixture
+r73,the music in this scene is nice variant 73,youtube,synthetic-group-16,fixture,general_discussion,general_discussion,fixture
+r74,interesting theory about the character variant 74,youtube,synthetic-group-17,fixture,general_discussion,general_discussion,fixture
+r75,that boss design looks detailed variant 75,reddit,synthetic-group-18,fixture,general_discussion,general_discussion,fixture
+r76,the art style reminds me of the film variant 76,youtube,synthetic-group-19,fixture,general_discussion,general_discussion,fixture
+r77,cool video thanks for sharing variant 77,youtube,synthetic-group-20,fixture,general_discussion,general_discussion,fixture
+r78,the voice acting sounds different here variant 78,reddit,synthetic-group-21,fixture,general_discussion,general_discussion,fixture
+r79,nice breakdown of the trailer shots variant 79,youtube,synthetic-group-22,fixture,general_discussion,general_discussion,fixture
+r80,this channel always has good edits variant 80,youtube,synthetic-group-23,fixture,general_discussion,general_discussion,fixture
+r81,the lighting in that shot is pretty variant 81,reddit,synthetic-group-24,fixture,general_discussion,general_discussion,fixture
+r82,fun discussion in the comments today variant 82,youtube,synthetic-group-25,fixture,general_discussion,general_discussion,fixture
+r83,that cameo surprised everyone i think variant 83,youtube,synthetic-group-26,fixture,general_discussion,general_discussion,fixture
+r84,the soundtrack version here is orchestral variant 84,reddit,synthetic-group-27,fixture,general_discussion,general_discussion,fixture

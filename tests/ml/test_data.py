@@ -26,16 +26,16 @@ def test_unknown_label_raises():
 
 
 def test_derive_group_id_youtube_and_reddit():
-    yt = derive_group_id("https://www.youtube.com/watch?v=G5_3qdf19BU&lc=Ugz123", "youtube")
-    assert yt == "yt:G5_3qdf19BU"
-    rd = derive_group_id("https://reddit.com/r/JRPG/comments/1kmwpfq/title/msf9rc2/", "reddit")
-    assert rd == "rd:1kmwpfq"
+    yt = derive_group_id("https://www.youtube.com/watch?v=ExampleVid1&lc=synthetic_comment", "youtube")
+    assert yt == "yt:ExampleVid1"
+    rd = derive_group_id("https://reddit.com/r/example/comments/testthread/title/testreply/", "reddit")
+    assert rd == "rd:testthread"
     assert derive_group_id(None, "youtube") is None
     assert derive_group_id("https://example.com/nothing", "youtube") is None
 
 
-def test_load_real_audit_corpus_has_canonical_schema():
-    df = load_labelled_data()
+def test_load_real_audit_corpus_has_canonical_schema(empirical_audit_path):
+    df = load_labelled_data(empirical_audit_path)
     assert len(df) == 200
     assert df["record_id"].is_unique
     assert df["parent_id"].notna().all()

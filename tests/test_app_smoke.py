@@ -27,10 +27,16 @@ def test_dashboard_renders_every_tab_without_exceptions() -> None:
     assert "Sentiment is not behavioural intent" in overview_text
 
 
-def test_live_inference_uses_a_trained_model_not_the_rule_fallback(tmp_path) -> None:
-    """Regression: a deployed checkout has no artefacts and silently used rules."""
+def test_live_inference_can_train_from_explicit_fixture(tmp_path, monkeypatch) -> None:
+    """Test software training with authored synthetic examples."""
     from src.ml import inference
 
+    from src.ml.train import train_and_save
+
+    fixture = Path("tests/fixtures/synthetic_audit.csv")
+    monkeypatch.setattr(inference, "DEFAULT_AUDIT_PATH", fixture)
+    monkeypatch.setattr("src.ml.train.train_and_save",
+                        lambda **kwargs: train_and_save(input_path=fixture, **kwargs))
     inference._LIVE_MODEL.clear()
     model_dir, info = inference.ensure_live_model(artifact_dir=tmp_path / "absent")
     try:
@@ -43,16 +49,21 @@ def test_live_inference_uses_a_trained_model_not_the_rule_fallback(tmp_path) -> 
         inference._LIVE_MODEL.clear()
 
 
-def test_live_inference_banner_states_the_supervised_method() -> None:
+def test_live_inference_banner_states_the_public_fallback(monkeypatch, tmp_path) -> None:
     from streamlit.testing.v1 import AppTest
 
+    from src.ml import inference
+
+    ensure_live_model = inference.ensure_live_model
+    monkeypatch.setattr(inference, "DEFAULT_AUDIT_PATH", tmp_path / "absent.csv")
+    monkeypatch.setattr(inference, "ensure_live_model",
+                        lambda: ensure_live_model(artifact_dir=tmp_path / "absent-artifacts"))
+    inference._LIVE_MODEL.clear()
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=180).run()
-    banners = [str(s.value) for s in app.success]
-    assert any("Active inference method: supervised two-stage" in b for b in banners), banners
-    assert not any("rule baseline (fallback)" in str(w.value) for w in app.warning)
+    assert any("rule baseline (fallback)" in str(w.value) for w in app.warning)
 
 
-def test_comparison_and_error_filters_survive_interaction() -> None:
+def test_comparison_filters_and_aggregate_errors_survive_interaction() -> None:
     from streamlit.testing.v1 import AppTest
 
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=120).run()
@@ -61,8 +72,6 @@ def test_comparison_and_error_filters_survive_interaction() -> None:
     app.selectbox(key="paired_reference").select("char_word_svm")
     app.selectbox(key="paired_metric").select("weighted_pr_auc")
     app.select_slider(key="review_budget").set_value(60)
-    app.selectbox(key="error_model").select("char_word_svm")
-    app.selectbox(key="error_kind").select("false_negative")
     app.run()
     assert not app.exception
     assert not [e.value for e in app.error if "could not be rendered" in str(e.value)]

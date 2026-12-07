@@ -38,7 +38,7 @@ KEY_INTENTS = {
 KEY_SENTIMENTS = {"positive", "neutral", "negative"}
 
 
-def test_demo_data_is_committed_and_representative() -> None:
+def test_demo_fixture_covers_chart_categories() -> None:
     signals = pd.read_csv(SIGNALS_DEMO_PATH)
     video_scores = pd.read_csv(VIDEO_DEMO_PATH)
 
