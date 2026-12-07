@@ -4,12 +4,21 @@
   "output": "data\\processed\\weekly_demand_signals.csv",
   "generated_freq": "W-MON",
   "sample_only": false,
-  "volume_representative": true,
+  "volume_representative": false,
   "evaluation_status": "full_dataset",
   "youtube_collection": {
     "manifest_path": "reports\\tables\\youtube_fetch_manifest.csv",
-    "manifest_found": false
+    "manifest_found": true,
+    "videos": 27,
+    "rows_fetched": 27410,
+    "failed_videos": 0,
+    "max_results_per_video": 20000,
+    "cap_hit_videos": 0,
+    "cap_unknown_videos": 22,
+    "seed_capped": false,
+    "collection_cutoff": "2026-12-07T15:46:25.343954+00:00"
   },
+  "final_period_complete": false,
   "primary_target": "actionable_probability_mass",
   "primary_target_available": false,
   "primary_target_definition": "Sum of calibrated P(actionable) over comments observed in the period. An expected actionable-signal volume (behavioural demand proxy), not expected purchases or sales.",

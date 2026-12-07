@@ -245,6 +245,40 @@ def test_seed_capped_youtube_manifest_marks_volume_as_not_representative(
     assert meta["youtube_collection"]["cap_hit_videos"] == 1
 
 
+def test_unrecorded_youtube_cap_is_not_volume_representative(tmp_path, monkeypatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    signals = _signals()
+    input_path = tmp_path / "data" / "processed" / "signals.csv"
+    input_path.parent.mkdir(parents=True)
+    signals.to_csv(input_path, index=False)
+
+    manifest_path = tmp_path / "reports" / "tables" / "youtube_fetch_manifest.csv"
+    manifest_path.parent.mkdir(parents=True)
+    pd.DataFrame(
+        {
+            "video_id": ["vid1", "vid2"],
+            "status": ["ok", "ok"],
+            "rows_fetched": [500, 17],
+            "max_results": [None, 20000],
+            "fetched_at": ["2026-04-27T00:00:00+00:00", "2099-01-01T00:00:00+00:00"],
+        }
+    ).to_csv(manifest_path, index=False)
+
+    monkeypatch.setattr(
+        "src.temporal.build_probabilities", lambda df, **kwargs: (df, {"oof_rows": 0})
+    )
+
+    _, meta = build_temporal_dataset(
+        input_path=input_path, output_path=tmp_path / "data" / "processed" / "weekly.csv"
+    )
+
+    assert meta["volume_representative"] is False
+    assert meta["youtube_collection"]["cap_unknown_videos"] == 1
+    assert meta["youtube_collection"]["seed_capped"] is False
+    assert meta["youtube_collection"]["collection_cutoff"].startswith("2099-01-01")
+    assert meta["final_period_complete"] is True
+
+
 def test_demo_extract_cannot_be_stamped_as_full_dataset(tmp_path) -> None:
     """Regression: the stratified extract built without --demo used to be
     stamped full_dataset / volume_representative = true."""
