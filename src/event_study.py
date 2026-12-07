@@ -121,7 +121,8 @@ def bootstrap_differences(
 
     Comments are resampled within each video (stratified), so each video's
     volume is held fixed. With two and three videos the intervals reflect
-    comment-level noise only; they say nothing about which videos were chosen.
+    comment-level noise only and understate uncertainty, because comments are
+    clustered within videos. Treat the video-level ranges as primary.
     """
     rng = np.random.default_rng(seed)
     rows = []
@@ -319,6 +320,8 @@ def plot_charts(
                     fmt="o", color="#444")
         ax.axhline(0, color="grey", lw=0.8)
         ax.set_title(f"D23 minus June: {title}" + (" (pp)" if scale == 100 else ""))
+        ax.set_xlabel("Comment-level 95% CI: understates uncertainty (clustered in 5 videos)",
+                      fontsize=8)
         ax.grid(alpha=0.3)
     fig.tight_layout()
     paths.append(out_dir / "differences.png")
