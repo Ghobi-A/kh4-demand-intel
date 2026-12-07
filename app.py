@@ -119,11 +119,14 @@ def validate_columns(
 def render_header() -> None:
     """Render title and project framing."""
     st.title("Kingdom Hearts IV Demand Intelligence")
-    st.write(
-        "Behavioural-intent NLP, demand-proxy forecasting and a synthetic "
-        "marketing-mix experiment built on public Reddit and YouTube discussion "
-        "of Kingdom Hearts IV. Start with the Overview tab: it shows what each "
-        "result is based on and how far it can be trusted."
+    st.info(
+        "**Dashboard data** — This release uses authored synthetic fixtures and retained "
+        "aggregate statistics. The original comment corpus is excluded from the release."
+    )
+    st.caption(
+        "Empirical NLP findings summarise the private development sample. Forecasting uses "
+        "retained weekly discussion aggregates. The scoring fixture and marketing-mix "
+        "simulation are synthetic demonstrations."
     )
     with st.expander("About this project", expanded=False):
         st.markdown(
@@ -1101,7 +1104,7 @@ def render_overview_tab() -> None:
     st.subheader("What the data is")
     sources = ", ".join(f"{k} {v}" for k, v in data["source_distribution"].items())
     st.markdown(
-        f"- **Observed behavioural data:** public YouTube and Reddit comments about "
+        f"- **Empirical NLP aggregates:** drawn from public YouTube and Reddit discussions about "
         f"KH4. The human-labelled corpus has **{data['labelled_rows']} rows across "
         f"{data['labelled_groups']} discussion groups** ({sources}); classes with no "
         f"labelled rows: {', '.join(f'`{c}`' for c in data['empty_classes']) or 'none'}.\n"

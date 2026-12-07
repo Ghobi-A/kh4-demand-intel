@@ -21,6 +21,9 @@ def test_dashboard_renders_every_tab_without_exceptions() -> None:
     # Events is hidden in a checkout without the local event outputs.
     assert len(labels) == 11 and "Events" not in labels, labels
     assert app.tabs[0].label == "Overview"
+    notice = app.info[0].value
+    assert "authored synthetic fixtures and retained aggregate statistics" in notice
+    assert "original comment corpus is excluded" in notice
     overview_text = " ".join(str(m.value) for m in app.tabs[0].markdown)
     assert "Most defensible findings" in " ".join(str(h.value) for h in app.subheader)
     assert "Not Square Enix data" in " ".join(str(c.value) for c in app.caption)

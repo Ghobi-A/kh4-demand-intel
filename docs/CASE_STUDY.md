@@ -1,22 +1,17 @@
 # Case study: how far can 200 labels take a behavioural demand-intelligence system?
 
-**Question.** Can public Kingdom Hearts IV discussion be turned into a reliable signal of
-*behavioural intent* (purchase intent, frustration, confusion and similar), and is a
-learned model measurably better than a hand-written rule baseline at finding it?
+This technical case study records the executed comment-ranking evaluation. The
+[applied case study](APPLIED_DECISION_SCIENCE.md) describes the untested forecasting
+and recommendation hypotheses.
 
-**Short answer.** Not yet, and the evaluation design is what shows it. Under leakage-safe
-group cross-validation, every supervised model beats random review (PR-AUC 0.49–0.65
-against a 0.30 base rate). **None can be separated from the regex rule baseline**, and
-the labelled sample is stratified on that baseline's own predictions, which inflates its
-apparent accuracy. The binding constraint is the labels, not the model family. The
-annotation protocol in [`ANNOTATION_PROTOCOL.md`](ANNOTATION_PROTOCOL.md) is the next
-step.
-
-Everything below is labelled **Executed** (produced in this repository, with the command
-given) or **Proposed** (designed, not yet run). No label, sales figure or result is
-invented, and discussion volume is never treated as sales.
-
----
+The word-and-character SVM had average precision of 0.653 versus 0.616 for regex
+rules on the original discussion-group splits. Linking near-duplicate discussions
+before splitting reversed the ordering (0.598 versus 0.634). The linked paired
+95% interval for SVM minus rules spans zero (−0.157 to +0.088). The linked protocol
+changed both repeated-content separation and fold composition. These development
+results establish sensitivity to the split and leave the choice between the
+models uncertain. The sample was stratified on rule predictions, so the
+comparisons apply to the observed development sample. [Original evaluation](../reports/ml/evaluation_report.md) · [Linked-group evaluation](../reports/ml/leakage_sensitivity/report.md)
 
 ## 1. Data
 
@@ -47,13 +42,13 @@ predicted. The inclusion probabilities were never recorded. Consequences, all
   design-weighted estimate, using population rule-label shares from
   `reports/figures/intent_distribution.png`, puts it at **0.15**.
 
-The training queue records strata and allocation fractions. Capped and targeted
+The private training queue recorded strata and allocation fractions. Capped and targeted
 rows have unknown inclusion probabilities and cannot support population weighting.
-A representative frozen evaluation sample remains separate, proposed work.
+A representative frozen evaluation sample remains proposed work.
 
 ## 2. Evaluation protocol (executed)
 
-`python -m src.ml.model_comparison --with-embedding` →
+Original command with the private corpus — `python -m src.ml.model_comparison --with-embedding` →
 [`reports/ml/evaluation_report.md`](../reports/ml/evaluation_report.md)
 
 - 5-fold **group** cross-validation, so whole videos and threads are held out, repeated
@@ -87,7 +82,7 @@ revision) with a class-balanced logistic head.
 Exploratory paired intervals (pointwise, without multiplicity correction) suggest:
 
 - The rule baseline beats the majority baseline (the only pairing tested against
-  majority). Every model's PR-AUC interval lies above the base rate, both on the sample
+  majority). Each non-majority model's PR-AUC interval lies above the base rate on the original splits, both on the sample
   (0.30) and design-weighted (0.15).
 - word+char SVM > logistic, and word+char SVM > word-only SVM, on PR-AUC (both on the
   sample and design-weighted) and on Brier.
@@ -105,20 +100,11 @@ What they **do not support**:
 
 **Errors** (aggregate counts in the [evaluation report](../reports/ml/evaluation_report.md)):
 
-- Length is a confounder. The word+char SVM's false positives have a median of 28 words
-  against 16 for false negatives, and its false-positive rate is 52% on comments over 25
-  words against 9% on comments of 8 words or fewer (`reports/ml/group_cv_report.md`).
-- The most confident false positives are long, engaged general discussion. The most
-  confident false negatives are terse or sarcastic frustration ("See you in another 4
-  years.").
-- All four supervised models make the same mistake on 25 rows. Some of those look like
-  possible label errors (for example, a lore remark labelled `high_intent`). They are
-  candidates for adjudication, not relabelling.
-
-**Fixed while measuring:** ranking metrics broke ties by row order, and this corpus is
-ordered by sampling stratum. The majority baseline's committed Lift@10% was therefore
-0.16 instead of its definitional 1.0. Ties are now broken in expectation; only the
-rules and majority numbers moved.
+- On the original splits at the reference seed, the word-and-character SVM's
+  false-positive rate was 52% for comments over 25 words and 9% for comments of
+  eight words or fewer. [Length slices](../reports/ml/model_comparison/group_cv/error_slices_char_word_svm.csv)
+- All four supervised models made the same mistake on 25 rows. These are
+  candidates for adjudication. [Aggregate errors](../reports/ml/evaluation_report.md#error-analysis-reference-seed)
 
 ## 4. Forecasting and monitoring (executed, demo data only)
 
@@ -129,20 +115,12 @@ recommended. Monitoring flags persistent bias, and interval coverage is reported
 model. A full-data run is **blocked** on the missing canonical data
 (`scripts/check_full_data_readiness.py` exits 2 and lists the inputs).
 
-## 5. Operational paths (verified)
+## 5. Operational paths
 
-| Requirement | Status before this review | Now |
-|---|---|---|
-| Ingestion with provenance | Existed (fetch manifest, UTC timestamps) | Unchanged |
-| Preprocessing | Existed (empty, deleted and duplicate-ID removal; URL strip) | Gap noted: no text-level dedupe at ingestion |
-| Calibrated probabilities | Existed (fixed in the previous PR) | Unchanged |
-| Group-aware evaluation | Existed (holdout + group CV) | **Added** paired bootstrap, design weighting, review-budget ranking, compact-transformer baseline, inspectable errors |
-| Annotation workflow | Queue + validator existed | **Added** group cap, allocation fractions, double annotation, blind adjudication, protocol; corrected unknown inclusion probabilities and frozen-group exclusion in the follow-up review |
-| Batch inference | **Missing** (pipeline labelled with rules only) | **Added** `src.ml.batch_inference` with provenance and monitoring (coverage, PSI, intent mix). On the demo extract with OOF off, the monitor correctly flags 47% coverage (labelled rows excluded, never scored in-sample; this fixed a leak where `--no-oof` scored them in-sample) and a PSI of 1.15, because every remaining row is rule-predicted actionable |
-| Forecast monitoring | Existed (bias, coverage, reliability) | Unchanged |
-| Reproducibility | Run metadata and hashes existed | Verified: benchmark, group CV and model comparison regenerate byte-identically |
-| CI | Existed | **Added** model-comparison, batch-inference and adjudication tests and smoke steps |
-| Dashboard | Overview-first; deploy-ready | **Previously verified in a clean deployment environment**. The current review tree explains its live-inference fallback and uses a synthetic scoring fixture. The live URL is **not publicly reachable**: anonymous requests are redirected to Streamlit sign-in (owner setting) |
+The repository includes group-aware evaluation, batch inference with probability
+provenance, and forecasting bias and interval monitoring. The retained reports
+support inspection from a clean checkout. The private corpus and prediction
+exports are required to reproduce the original analyses. [Architecture](ARCHITECTURE.md) · [Release review](RELEASE_REVIEW.md)
 
 ## 6. Limitations of these results
 
@@ -182,17 +160,6 @@ model. A full-data run is **blocked** on the missing canonical data
 5. **Full-data forecasting** with the sensitivity analysis, once the canonical signals
    are rebuilt.
 
-## 8. Resources
-
-| Item | Requirement | Measured / estimated |
-|---|---|---|
-| Classical models + group CV + paired bootstrap | 4-CPU container | **Measured**: ~30 s classical, ~80 s with the encoder |
-| Compact transformer baseline | CPU torch (≈0.8 GB installed) + MiniLM weights (88 MB download) | **Measured**: 1.7 s to encode 200 comments; no GPU needed |
-| Fine-tuned transformer (proposed) | CPU feasible at this size; GPU advisable above ~5k labels | Estimate |
-| Bayesian forecast (demo) and MMM | PyMC, 4 chains | **Measured**: a few minutes each on 4 CPUs |
-| Full-data forecasting | Canonical signal set + YouTube API key | **Unavailable** in this environment |
-| Annotation round (300 items, double) | 2 annotators + 1 adjudicator | Estimate: ~2.5 h per annotator + ~1 h adjudication + 1 h calibration |
-
 ## Reproduce
 
 See [release review notes](RELEASE_REVIEW.md) for clean-checkout commands and private input requirements.
@@ -203,8 +170,5 @@ See [`RESEARCH_REVIEW.md`](RESEARCH_REVIEW.md) for the reviewed PR scope, correc
 statistical claims, current validation, data search and remaining blockers. No
 final held-out result or commercial deployment claim is justified.
 
-The follow-up linked-group sensitivity reverses the leading point ordering:
-rules PR-AUC 0.634, word+char SVM 0.598, paired difference interval −0.157
-to +0.088. This is evidence of fragility under a changed split, not evidence
-that the rules win in the population. Original-fold MiniLM remains a historical
-baseline pending a linked-fold refit.
+The MiniLM result uses the original folds. A linked-fold refit remains
+outstanding.

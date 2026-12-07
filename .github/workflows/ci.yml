@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, codex/research-grade-review]
+    branches: [main, codex/research-grade-review, release/pass-1-sanitisation]
   pull_request:
     branches: [main, claude/kh4-demand-intel-audit-wkjyal]
 
