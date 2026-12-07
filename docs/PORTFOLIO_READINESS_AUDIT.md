@@ -2,7 +2,7 @@
 
 This audit records earlier checks and configuration. See the [release review notes](RELEASE_REVIEW.md) for the current tree and reproduction boundaries.
 
-Date: 2026-10-17 · Baseline audited: `main` at `ca7fca9` (after the merged forecasting/MMM work)
+Date: 2026-10-17 · Baseline audited: `main` after the merged forecasting/MMM work
 · Branch with fixes: `claude/kh4-demand-intel-audit-wkjyal`
 
 This audit is evidence-first. Every finding below is marked **Verified** (reproduced
@@ -37,7 +37,7 @@ All five are fixed on this branch, with regression tests.
 
 | ID | Sev | Status | Finding | Evidence | Fix on this branch |
 |---|---|---|---|---|---|
-| F1 | P0 | Verified, fixed | **Usernames in a public artefact.** `data/demo/signals_scored_portfolio.csv` had YouTube `author_display_name` handles nested in the JSON `metadata` column (296 of 304 rows). The dashboard's "Top 25" tables showed that column. This contradicts `docs/DATA_CARD.md` ("usernames are not included"). The cause: `_strip_identifying_columns` dropped top-level columns only. | `git grep -c author_display_name` on `ca7fca9` → 296 | `scripts/build_portfolio_dataset.py` strips identifying keys inside `metadata`. The committed extract is scrubbed (only those keys changed). The dashboard hides `metadata`/identifier columns. Tests: `tests/test_portfolio_data.py`. **History still contains the handles; rewriting history is the owner's decision.** |
+| F1 | P0 | Verified, fixed | **Identifiers in a public artefact.** A demo extract carried commenter display names inside a nested metadata field, contradicting the data card. The identifier-stripping step only removed top-level columns. | Verified by repository search | Identifying keys are now stripped inside nested metadata, the dashboard hides metadata and identifier columns, and the current tree contains no record-level corpus. Tests: `tests/test_portfolio_data.py`. **Earlier commits pre-date sanitisation.** |
 | F2 | P0 | Verified, documented | **The forecast evidence is a demo sample, and the headline ranking is fragile.** All committed forecast results come from the 304-row class-stratified extract (`evaluation_status = demo_only`). The matched-origin comparison behind "naive 0.82 vs Bayesian 0.94 WAPE" is 6 forecasts over 3 origins. Origin 208 (naive's last value 22.3 happened to sit near the next actual, 26.1) produces the whole gap. Dropping it makes Bayesian the leader. On all 99 origins, every baseline has WAPE ≈ 0.99–1.02. The README presented this as "what the evaluation actually found" without the demo caveat. | `reports/demo_forecasting/matched_origin_sensitivity.json`, `matched_origin_per_origin.csv` (`python -m src.forecasting.sensitivity`) | New `src/forecasting/sensitivity.py` runs per-origin and leave-one-origin-out checks and is wired into every forecasting run and report. The README section is rewritten as a demo finding about model-selection discipline. |
 | F3 | P1 | Verified, fixed | **Logistic Stage 1 probabilities were uncalibrated.** `train_stage1` skipped Platt scaling when a model emits probabilities, contrary to README §4 and the model card. With `class_weight="balanced"`, out-of-fold P(actionable) averaged 0.46 against a 0.30 base rate, 172 of 200 rows fell in 0.4–0.6, and Brier (0.217) was no better than predicting the base rate (0.21). The demand proxy `actionable_probability_mass` sums these, so it was inflated. | `reports/ml/group_cv/` before/after: Brier 0.22 → 0.18, ECE 0.21 → 0.07, mean p 0.46 → 0.32. Demo proxy total 143.8 → 119.2. | Probability outputs are now Platt-scaled on validation (`ExperimentConfig.calibrate_probability_outputs`, default true; false restores the old behaviour). Stale uncalibrated artefacts are rejected and retrained. The decision used calibration metrics only, before any forecast was re-run. Ranking metrics, thresholded F1 and the forecasting conclusions are unchanged. |
 | F4 | P1 | Verified, fixed | **A demo extract could be stamped as the full dataset.** `build_temporal_dataset.py --input data/demo/signals_scored_portfolio.csv` without `--demo` wrote `sample_only=false`, `volume_representative=true`, `evaluation_status=full_dataset`, and the forecasting runner would then write to `reports/forecasting/`. | Reproduced at `ca7fca9` | `src.temporal.is_known_demo_extract` (path plus content hash, so a renamed copy is also caught) refuses this. Tests in `tests/test_temporal.py`. |
@@ -68,7 +68,7 @@ All five are fixed on this branch, with regression tests.
 
 | Area | Before | After |
 |---|---|---|
-| Usernames in public extract | 296 rows | 0 (test-enforced) |
+| Identifiers in current tree | present before fix | 0 (test-enforced) |
 | Logistic OOF calibration (ECE / Brier / mean p vs 0.30) | 0.21 / 0.22 / 0.46 | 0.07 / 0.18 / 0.32 |
 | MMM scenario total-spend change | +267,293 | 0 (budget-neutral) |
 | MMM scenario P(increase) | 96% (artefact) | 46% |
