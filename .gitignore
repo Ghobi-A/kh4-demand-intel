@@ -26,6 +26,7 @@ data/processed/*
 # Weekly aggregates carry no comment text, so they are safe to commit.
 !data/processed/weekly_demand_signals.csv
 !data/processed/weekly_demand_signals.meta.json
+data/private/
 models/
 
 # OS
