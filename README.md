@@ -110,4 +110,4 @@ python -m pip install -e '.[ml,app]'
 streamlit run app.py
 ```
 
-The hosted Streamlit deployment requires sign-in. The local dashboard displays the retained aggregate reports and labels its authored synthetic fixtures. Live Inference discloses its rule fallback when a compatible local model and authorised corpus are both unavailable. The [architecture diagram](docs/ARCHITECTURE.md) explains the components. The [release review notes](docs/RELEASE_REVIEW.md) cover private inputs, software checks, the API, and historical repository exposure.
+The [hosted dashboard](https://kh4-demand-intel.streamlit.app/) is public; free Streamlit apps sleep when idle, so the first load can take about 30 seconds. The local dashboard displays the retained aggregate reports and labels its authored synthetic fixtures. Live Inference discloses its rule fallback when a compatible local model and authorised corpus are both unavailable. The [architecture diagram](docs/ARCHITECTURE.md) explains the components. The [release review notes](docs/RELEASE_REVIEW.md) cover private inputs, software checks, the API, and historical repository exposure.
