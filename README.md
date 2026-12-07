@@ -55,6 +55,54 @@ These are differences between two events across five chosen videos. They do not 
 
 The weights in `src/score.py` are subjective exploratory heuristics. The dashboard’s scoring fixture is synthetic and serves software demonstration.
 
+## Technical highlights
+
+Each item can be reproduced from this checkout unless it is marked otherwise.
+
+- Real timestamp recovery and weekly temporal aggregation, with provenance metadata (`src/timestamps.py`, `src/temporal.py`). The canonical weekly table covers 22,159 public comments from 2021-09-13 to 2026-12-07.
+- Retrospective matched-window event study (2 hours to 28 days) with video-level comparison, survivorship and leave-one-video-out checks (`src/event_study.py`).
+- Rolling-origin (walk-forward) forecasting with explicit temporal-leakage tests (`src/forecasting/`). The stored run is a demo.
+- Bayesian forecasting in PyMC, with bias, interval-calibration and reliability monitoring (CI runs a PyMC smoke test).
+- Event features gated on what was knowable at each forecast origin (`src/events.py`).
+- Synthetic Bayesian marketing mix model with adstock, saturation, ground-truth recovery checks and posterior scenarios (`src/mmm/`).
+- Streamlit dashboard and an optional thin FastAPI service, both reading generated aggregates.
+- CI-tested modular Python on Python 3.10–3.12.
+- Supervised behavioural-intent NLP with group-aware cross-validation and calibrated actionable probabilities (`src/ml/`). The code is here, but retraining or re-evaluating **requires the private labelled corpus**. The stored reports are aggregates.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    classDef observed fill:#dbeafe,stroke:#1d4ed8,color:#0b1d4d
+    classDef proxy fill:#dcfce7,stroke:#15803d,color:#0b3d1d
+    classDef model fill:#fef3c7,stroke:#b45309,color:#4a2a00
+    classDef synthetic fill:#e5e7eb,stroke:#4b5563,color:#1f2937,stroke-dasharray: 5 3
+
+    SRC["YouTube / Reddit public comments<br/>+ fetch manifest (private raw)"]:::observed
+    PIPE["Preprocess, VADER sentiment,<br/>regex intent rules"]:::observed
+    WEEK["Weekly aggregates<br/>(committed)"]:::proxy
+    ES["Matched-window event study<br/>+ Google Trends (committed aggregates)"]:::proxy
+    NLP["Supervised intent NLP<br/>(private labelled corpus)"]:::model
+    FC["Rolling-origin and Bayesian<br/>forecasting, monitoring"]:::model
+    MMM["Synthetic MMM and scenarios"]:::synthetic
+    UI["Streamlit dashboard, FastAPI"]:::model
+
+    SRC --> PIPE --> WEEK --> FC --> UI
+    PIPE --> ES --> UI
+    PIPE --> NLP --> UI
+    MMM --> UI
+```
+
+Blue nodes are observed public data, green nodes are derived aggregates, amber nodes are model outputs and grey nodes are synthetic. The full diagram is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Dashboard
+
+The first screen states whether each panel shows empirical aggregates, model output, heuristic scores or synthetic data. The demand, activation and risk scores are labelled as heuristic: subjective weights, not validated. Both screenshots were rendered from a clean checkout containing only committed aggregates.
+
+![Dashboard first screen: what each panel shows](docs/images/dashboard_overview.png)
+
+![Events tab: weekly volume and matched windows by video](docs/images/dashboard_events.png)
+
 ## Run locally
 
 ```bash

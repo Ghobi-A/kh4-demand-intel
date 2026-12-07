@@ -490,6 +490,7 @@ def render_drift_tab() -> None:
 EVENT_STUDY_DIR = Path("reports/event_study")
 WEEKLY_PATH = Path("data/processed/weekly_demand_signals.csv")
 WINDOW_ORDER = ["2h", "24h", "7d", "28d"]
+WINDOW_HOURS = {"2h": 2, "24h": 24, "7d": 168, "28d": 672}
 EVENT_SHORT = {
     "KH4 Nintendo Direct trailer": "June Direct",
     "D23 2026 Showcase KH4 trailer": "D23",
@@ -551,8 +552,14 @@ def render_events_tab() -> None:
     metric = st.selectbox(
         "Metric", ["actionable_rate", "mean_compound", "comments"], key="event_metric"
     )
-    pivot = videos.pivot_table(index="window", columns="video_label", values=metric)
-    st.line_chart(pivot.reindex(WINDOW_ORDER))
+    videos["hours_since_publication"] = videos["window"].map(WINDOW_HOURS)
+    videos["window"] = pd.Categorical(videos["window"], WINDOW_ORDER, ordered=True)
+    metrics["window"] = pd.Categorical(metrics["window"], WINDOW_ORDER, ordered=True)
+    pivot = videos.pivot_table(
+        index="hours_since_publication", columns="video_label", values=metric, observed=True
+    )
+    st.caption("x-axis: window length in hours (2 h, 24 h, 7 days = 168 h, 28 days = 672 h).")
+    st.line_chart(pivot.sort_index())
     st.dataframe(
         videos[["event", "video_label", "window", "comments", "mean_compound",
                 "actionable_rate"]].sort_values(["event", "video_label", "window"]),
