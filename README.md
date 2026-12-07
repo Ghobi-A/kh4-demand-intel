@@ -1,13 +1,13 @@
 # Beyond Search Volume: Evaluating the Incremental Predictive Value of Community Behavioural Signals in Gaming Demand Intelligence
 
-**The strongest result is a reversal in model ordering.** On a development sample of Kingdom Hearts IV discussions, the word-and-character SVM had higher average precision than regex rules for ranking actionable comments on the original discussion-group splits. The order reversed when discussions connected by near-duplicate text were kept together before splitting. [Original evaluation](reports/ml/evaluation_report.md) · [Linked-group evaluation](reports/ml/leakage_sensitivity/report.md)
+**The strongest result is that model rankings are unstable at this sample size.** On a development sample of 200 labelled Kingdom Hearts IV comments, the word-and-character SVM had higher average precision than regex rules for ranking actionable comments on the original discussion-group splits. Regrouping a single near-duplicate pair of discussions (23 → 22 splitting units) before splitting flipped that ordering. [Original evaluation](reports/ml/evaluation_report.md) · [Linked-group evaluation](reports/ml/leakage_sensitivity/report.md)
 
 | Stage 1 average precision | Original discussion groups | Near-duplicate-linked groups |
 | --- | ---: | ---: |
 | Word-and-character SVM | 0.653 | 0.598 |
 | Regex rules | 0.616 | 0.634 |
 
-On the linked splits, the paired SVM-minus-rules 95% interval was −0.157 to +0.088. The reversal shows sensitivity to evaluation design. Linking changed both the separation of repeated wording and the composition of the folds, so the change cannot be attributed entirely to leakage. The interval spans zero, leaving neither model with an established advantage. [Paired differences](reports/ml/leakage_sensitivity/paired_differences.csv) · [Research review](docs/RESEARCH_REVIEW.md)
+On the linked splits, the paired SVM-minus-rules 95% interval was −0.157 to +0.088. With 200 labels, evaluation design choices move results as much as model choice does. Linking changed both the separation of repeated wording and the composition of the folds, so the change cannot be attributed entirely to leakage. The interval spans zero, leaving neither model with an established advantage. [Paired differences](reports/ml/leakage_sensitivity/paired_differences.csv) · [Research review](docs/RESEARCH_REVIEW.md)
 
 **Research question.** Does the meaning of community discussion add predictive value beyond search interest, social attention and known events? Could those signals also improve first-party forecasts or help rank titles with little interaction history? This independent project has evaluated how to identify actionable discussion. The incremental forecasting and recommendation hypotheses remain untested.
 
@@ -33,7 +33,7 @@ Compare both feature sets on the same future target, forecast origins and horizo
 
 ## 4. First-party forecasting and recommendation cold start
 
-In a June 2024 Google Cloud article, Tatsuo Yoshida of Square Enix and Arjun Gill describe **Single Gamer View**, a customer data platform that brings game, player and marketing data into BigQuery using Pub/Sub and Dataflow. They discuss Google Trends as an external aggregate source for marketing analytics and describe a separate personalised demo recommendation workflow. The public account gives context for the proposed tests below. It provides no evidence that community intent improves either task. [Yoshida and Gill, Google Cloud, 24 June 2024](https://cloud.google.com/blog/products/data-analytics/square-enix-builds-a-customer-data-platform-with-google-cloud)
+Publishers increasingly run first-party customer data platforms that combine game, player and marketing data, and some already use Google Trends as an external aggregate input for marketing analytics. The hypotheses below ask whether community intent adds anything beyond that kind of baseline. This project provides no evidence that it does.
 
 - **H2 · Untested.** Community-intent features improve first-party wishlist or preorder forecasts beyond existing internal and external predictors. The comparison requires permissioned, time-stamped outcome and predictor data unavailable to this project.
 - **H3 · Untested.** Aggregate item-level community features improve recommendation ranking for new or sparsely observed titles beyond suitable first-party baselines. The comparison requires permissioned catalogue, exposure and interaction data unavailable to this project.

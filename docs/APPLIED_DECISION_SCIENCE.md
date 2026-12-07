@@ -15,7 +15,7 @@ Tone alone is a weak definition of usefulness for a review queue. In this sample
 
 ## Public industry context
 
-Square Enix’s public Single Gamer View write-up describes bringing game telemetry, website, sales and marketing data into BigQuery through Pub/Sub and Dataflow. It discusses Google Trends and Supermetrics in the context of marketing analytics. In a separate recommendation example, BigQuery ML recommends game demos using player milestones and similar-player information, with feedback on whether and how long a recommended demo was played. These examples motivate testing new aggregate features against strong first-party baselines. This independent case study uses public materials and has no affiliation with Square Enix or access to its internal data. [Tatsuo Yoshida and Arjun Gill, Google Cloud, 24 June 2024](https://cloud.google.com/blog/products/data-analytics/square-enix-builds-a-customer-data-platform-with-google-cloud)
+Publishers have publicly described first-party customer data platforms that bring game telemetry, website, sales and marketing data into a cloud warehouse, use Google Trends as an external aggregate input for marketing analytics, and run recommendation workflows with player-level feedback. These examples motivate testing new aggregate features against strong first-party baselines. This independent case study uses public materials, has no affiliation with any publisher and no access to internal data.
 
 ## Proposed predictive tests
 
