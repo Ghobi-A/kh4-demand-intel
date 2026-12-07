@@ -250,7 +250,7 @@ def test_demo_extract_cannot_be_stamped_as_full_dataset(tmp_path) -> None:
     stamped full_dataset / volume_representative = true."""
     with pytest.raises(ValueError, match="demo extract"):
         build_temporal_dataset(
-            input_path="data/demo/signals_scored_portfolio.csv",
+            input_path="data/demo/signals_scored_demo.csv",
             output_path=tmp_path / "weekly.csv",
             demo=False,
         )
@@ -259,7 +259,7 @@ def test_demo_extract_cannot_be_stamped_as_full_dataset(tmp_path) -> None:
 
 def test_copied_demo_extract_is_caught_by_content_hash(tmp_path) -> None:
     copy = tmp_path / "renamed_signals.csv"
-    copy.write_bytes(open("data/demo/signals_scored_portfolio.csv", "rb").read())
+    copy.write_bytes(open("data/demo/signals_scored_demo.csv", "rb").read())
     with pytest.raises(ValueError, match="demo extract"):
         build_temporal_dataset(
             input_path=copy, output_path=tmp_path / "weekly.csv", demo=False

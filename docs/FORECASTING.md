@@ -218,7 +218,7 @@ which model is selected; it limits how strongly the selection can be read.
 - The labelled intent corpus is small, so the calibrated probabilities behind the proxy are development-preliminary.
 - Event coefficients are associations, not causal effects.
 - Uncertainty grows with horizon; long-range forecasts on this history are weak.
-- The committed demo results come from a class-stratified sample and are not volume-representative.
+- The committed demo results come from a private class-stratified sample and are not volume-representative.
 
 ## Reproducing
 
@@ -230,9 +230,9 @@ python scripts/run_forecasting.py --save-posterior
 # Every run also writes posterior_thinned_<target>.npz (<=1,000 draws, stamped
 # with the run ID) for the deployed scenario planner and API.
 
-# Smoke run over the committed sample (not a substantive result)
-python scripts/build_temporal_dataset.py --demo
-python scripts/run_forecasting.py --demo
+# Baseline smoke run from the retained weekly aggregate
+python scripts/run_forecasting.py --demo --no-bayesian \
+  --input data/demo/weekly_demand_signals_demo.csv --report-dir /tmp/kh4-forecast-smoke
 ```
 
 Each run records run ID, git commit, input hash, targets, likelihoods, complexity

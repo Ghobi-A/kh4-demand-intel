@@ -42,7 +42,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, brier_score_loss, confusion_matrix
 
 from src.ml import EVALUATION_STATUS_DEVELOPMENT
-from src.ml.data import TAXONOMY, dataset_hash, load_labelled_data
+from src.ml.data import DEFAULT_AUDIT_PATH, TAXONOMY, dataset_hash, load_labelled_data
 from src.ml.group_cv import run_group_cv
 from src.ml.ranking import expected_positives_in_top_k
 
@@ -588,7 +588,7 @@ def run_comparison(
         expected = oof["record_id"].map(truth[actual])
         if not oof[column].eq(expected).all():
             raise ValueError(f"OOF {column} does not match the labelled corpus")
-    raw = pd.read_csv("reports/audits/intent_audit_corrected.csv")
+    raw = pd.read_csv(DEFAULT_AUDIT_PATH)
     weights = design_weights(labelled, raw)
     oof["weight"] = oof["record_id"].astype(str).map(dict(zip(labelled["record_id"].astype(str), weights)))
 

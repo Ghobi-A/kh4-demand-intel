@@ -22,9 +22,7 @@ data/raw/*
 !data/raw/youtube/
 data/raw/youtube/*
 !data/raw/youtube/video_seed_list.example.csv
-!data/raw/youtube/video_seed_list.csv
 data/processed/*
-!data/processed/signals_scored.csv
 # Weekly aggregates carry no comment text, so they are safe to commit.
 !data/processed/weekly_demand_signals.csv
 !data/processed/weekly_demand_signals.meta.json
@@ -51,3 +49,16 @@ htmlcov/
 # ...except the small run-stamped thinned copies (src/posterior_store.py), which
 # let the deployed dashboard and API run scenarios against the committed run.
 !reports/**/posterior_thinned*.npz
+
+# Restricted source data and row-level analytical exports
+reports/annotation/
+reports/audits/
+reports/inference/
+reports/ml/tables/
+reports/ml/**/errors.csv
+reports/ml/**/oof_predictions.csv
+reports/ml/**/per_group_*.csv
+reports/splits/train.csv
+reports/splits/validation.csv
+reports/splits/test.csv
+data/demo/*_portfolio.csv

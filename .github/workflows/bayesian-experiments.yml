@@ -35,23 +35,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .[ml,dev,forecast]
 
-      - name: Build the demo temporal dataset
-        run: python scripts/build_temporal_dataset.py --demo
-
       - name: Full Bayesian forecasting run (demo sample)
+        env:
+          DRAWS: ${{ inputs.draws }}
+          TUNE: ${{ inputs.tune }}
+          CHAINS: ${{ inputs.chains }}
         run: |
-          python scripts/run_forecasting.py --demo \
-            --draws ${{ inputs.draws }} \
-            --tune ${{ inputs.tune }} \
-            --chains ${{ inputs.chains }} \
+          python scripts/run_forecasting.py --demo --input data/demo/weekly_demand_signals_demo.csv \
+            --draws "$DRAWS" \
+            --tune "$TUNE" \
+            --chains "$CHAINS" \
             --save-posterior
 
       - name: Full synthetic MMM run
+        env:
+          DRAWS: ${{ inputs.draws }}
+          TUNE: ${{ inputs.tune }}
+          CHAINS: ${{ inputs.chains }}
         run: |
           python scripts/run_mmm.py \
-            --draws ${{ inputs.draws }} \
-            --tune ${{ inputs.tune }} \
-            --chains ${{ inputs.chains }} \
+            --draws "$DRAWS" \
+            --tune "$TUNE" \
+            --chains "$CHAINS" \
             --save-posterior
 
       - name: Upload generated reports

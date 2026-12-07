@@ -17,12 +17,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_AUDIT_PATH = Path("reports/audits/intent_audit_corrected.csv")
+DEFAULT_AUDIT_PATH = Path(os.environ.get("KH4_AUDIT_PATH", "reports/audits/intent_audit_corrected.csv"))
 DEFAULT_REPORT_DIR = Path("reports/data_quality")
 
 GENERAL_LABEL = "general_discussion"
@@ -100,6 +101,8 @@ def load_labelled_data(path: Path = DEFAULT_AUDIT_PATH) -> pd.DataFrame:
     is derived from permalinks where the platform ID is recoverable and
     ``group_id_source`` records the provenance of each group ID.
     """
+    if not path.is_file():
+        raise FileNotFoundError("Labelled input is private. Supply an authorised corpus via KH4_AUDIT_PATH or --input where supported.")
     raw = pd.read_csv(path)
 
     canonical = pd.DataFrame()

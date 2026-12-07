@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from src.ml.data import DEFAULT_AUDIT_PATH
+
 
 @dataclass
 class SplitConfig:
@@ -24,7 +26,7 @@ class ThresholdConfig:
 @dataclass
 class ExperimentConfig:
     experiment_name: str = "tfidf_group_holdout"
-    input_path: str = "reports/audits/intent_audit_corrected.csv"
+    input_path: str = str(DEFAULT_AUDIT_PATH)
     output_dir: str = "reports/ml"
     models: list[str] = field(
         default_factory=lambda: ["majority", "rules", "logistic", "linear_svm", "char_word_svm"]

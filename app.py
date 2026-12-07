@@ -11,8 +11,8 @@ import streamlit as st
 
 ML_REPORT_DIR = Path("reports/ml")
 ARTIFACT_METADATA_PATH = Path("artifacts/hierarchical/metadata.json")
-DEFAULT_SIGNALS_PATH = "data/demo/signals_scored_portfolio.csv"
-DEFAULT_VIDEO_SCORES_PATH = "data/demo/video_scores_portfolio.csv"
+DEFAULT_SIGNALS_PATH = "data/demo/signals_scored_demo.csv"
+DEFAULT_VIDEO_SCORES_PATH = "data/demo/video_scores_demo.csv"
 SIGNALS_PATH = Path(os.getenv("SIGNALS_PATH", DEFAULT_SIGNALS_PATH))
 VIDEO_SCORES_PATH = Path(os.getenv("VIDEO_SCORES_PATH", DEFAULT_VIDEO_SCORES_PATH))
 REQUIRED_SIGNAL_COLUMNS = {
@@ -69,7 +69,7 @@ def require_files() -> bool:
 
     st.warning(
         "Dashboard data files are missing, so charts cannot be rendered yet. "
-        "Committed demo data should exist for clean deployment; full local "
+        "Synthetic demo data should exist for clean deployment; full local "
         "pipeline outputs can be supplied with environment variables."
     )
     st.markdown(
@@ -77,8 +77,8 @@ def require_files() -> bool:
         + "\n".join(f"- `{path}`" for path in missing_paths)
     )
     st.info(
-        "By default the app loads `data/demo/signals_scored_portfolio.csv` and "
-        "`data/demo/video_scores_portfolio.csv`. To use full local data, set "
+        "By default the app loads `data/demo/signals_scored_demo.csv` and "
+        "`data/demo/video_scores_demo.csv`. To use full local data, set "
         "`SIGNALS_PATH` and `VIDEO_SCORES_PATH` before running Streamlit. "
         "If `data/processed/signals_intent.csv` already exists, regenerate "
         "local scored outputs with: `python -m src.score`."
@@ -119,11 +119,14 @@ def validate_columns(
 def render_header() -> None:
     """Render title and project framing."""
     st.title("Kingdom Hearts IV Demand Intelligence")
-    st.write(
-        "Behavioural-intent NLP, demand-proxy forecasting and a synthetic "
-        "marketing-mix experiment built on public Reddit and YouTube discussion "
-        "of Kingdom Hearts IV. Start with the Overview tab: it shows what each "
-        "result is based on and how far it can be trusted."
+    st.info(
+        "**Dashboard data** — This release uses authored synthetic fixtures and retained "
+        "aggregate statistics. The original comment corpus is excluded from the release."
+    )
+    st.caption(
+        "Empirical NLP findings summarise the private development sample. Forecasting uses "
+        "retained weekly discussion aggregates. The scoring fixture and marketing-mix "
+        "simulation are synthetic demonstrations."
     )
     with st.expander("About this project", expanded=False):
         st.markdown(
@@ -218,15 +221,13 @@ def render_charts(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> N
     st.bar_chart(top_videos.set_index("parent_id")["mean_demand_score"])
 
 
-#: Columns never shown in row-level tables. ``metadata`` is raw scraper JSON;
-#: the committed extract is sanitised, but a locally supplied SIGNALS_PATH may
-#: not be, so it is hidden here as a second line of defence.
-HIDDEN_TABLE_COLUMNS = {"metadata", "author", "username", "user", "permalink", "id"}
-
-
 def display_columns(df: pd.DataFrame) -> pd.DataFrame:
-    """Drop raw-metadata and identifier columns before showing rows."""
-    return df.drop(columns=[c for c in df.columns if c in HIDDEN_TABLE_COLUMNS])
+    """Limit the dashboard to scoring fields, plus authored demo text."""
+    columns = ["source", "intent_label", "sentiment_label", "engagement",
+               "demand_score", "risk_score", "activation_score"]
+    if SIGNALS_PATH == Path(DEFAULT_SIGNALS_PATH):
+        columns.append("text")
+    return df[[column for column in columns if column in df.columns]]
 
 
 def render_tables(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> None:
@@ -301,12 +302,10 @@ def render_demand_tab(signals_df: pd.DataFrame, video_scores_df: pd.DataFrame) -
         st.warning("No rows match the selected filters. Clear filters to see results.")
         return
 
-    st.info(
-        "This tab shows the 304-row portfolio extract, sampled up to 60 rows per "
-        "**rule-predicted** intent class. Intent shares, sentiment shares and counts "
-        "below describe that stratified sample, not the full signal set, and "
-        "`intent_label` is the rule baseline's label, not a human label."
-    )
+    if SIGNALS_PATH == Path(DEFAULT_SIGNALS_PATH):
+        st.info("Synthetic dashboard fixture for software demonstration only. All rows and group IDs are invented.")
+    else:
+        st.info("Locally supplied signals. Shares and counts describe the selected input.")
     render_kpis(filtered_df)
     render_charts(filtered_df, video_scores_df)
     render_tables(filtered_df, video_scores_df)
@@ -442,38 +441,11 @@ def render_model_comparison_tab() -> None:
 
 def render_error_analysis_tab() -> None:
     st.header("Error analysis")
-    paired_errors = ML_REPORT_DIR / "model_comparison" / "errors.csv"
-    if paired_errors.exists():
-        errors = load_csv(paired_errors)
-        st.caption("Group-held-out errors at the reference seed. Labels are from one human annotator; disagreement may reveal a label problem and requires review.")
-        col1, col2, col3 = st.columns(3)
-        model = col1.selectbox("Error model", sorted(errors["model"].unique()), key="error_model")
-        kind = col2.selectbox("Error type", ["All", "false_positive", "false_negative"], key="error_kind")
-        source = col3.selectbox("Error source", ["All"] + sorted(errors["source"].unique()), key="error_source")
-        selected = errors[errors["model"] == model]
-        if kind != "All":
-            selected = selected[selected["error_type"] == kind]
-        if source != "All":
-            selected = selected[selected["source"] == source]
-        st.dataframe(selected[["error_type", "source", "corrected_label", "pred_label", "p_actionable", "words", "text"]],
-                     hide_index=True, width="stretch")
-        st.info("Use errors to request blind human adjudication. Do not automatically overwrite labels or interpret missing Reddit errors as evidence of good Reddit performance.")
-        return
-    tables_dir = ML_REPORT_DIR / "tables"
-    shown = False
-    for filename, title in [
-        ("false_positives.csv", "Stage 1 false positives"),
-        ("false_negatives.csv", "Stage 1 false negatives"),
-        ("most_confident_errors.csv", "Most confident errors"),
-    ]:
-        path = tables_dir / filename
-        if path.exists():
-            frame = pd.read_csv(path)
-            st.subheader(f"{title} ({len(frame)})")
-            st.dataframe(frame, width="stretch")
-            shown = True
-    if not shown:
-        st.info("No error exports yet. Run `python -m src.ml.error_analysis`.")
+    st.info("Individual error records are withheld. The evaluation report retains aggregate error counts.")
+    _show_markdown_report(
+        ML_REPORT_DIR / "evaluation_report.md",
+        "No aggregate evaluation report available.",
+    )
 
 
 def render_drift_tab() -> None:
@@ -554,7 +526,7 @@ def inference_method(model_dir, model_info: dict) -> tuple[str, str]:
             "indicator is not a probability.",
         )
     origin = (
-        "trained when this app started from the committed 200-row labelled corpus"
+        "trained from the configured local labelled corpus"
         if model_info.get("source") == "trained_this_session"
         else "loaded from the persisted training artefact"
     )
@@ -571,8 +543,7 @@ def render_live_inference_tab() -> None:
     st.header("Live inference")
     st.caption(f"Model status: {model_status()}")
     st.warning(
-        "Development model trained on a limited manually labelled portfolio "
-        "dataset. Outputs are illustrative, not production predictions."
+        "Illustrative inference. A supervised model requires a compatible local model artefact or authorised labelled corpus."
     )
     from src.ml.inference import ensure_live_model
 
@@ -651,7 +622,9 @@ def _forecast_artefacts():
 
 def _render_provenance_banner(metadata: dict) -> None:
     """Say plainly whether these results describe the full dataset or a sample."""
-    if metadata.get("sample_only"):
+    if metadata.get("data_type") == "synthetic_fixture":
+        st.info("Synthetic fixture for software testing and reproducibility demonstrations.")
+    elif metadata.get("sample_only"):
         st.error(
             "**Demo smoke run — not a substantive result.** These figures come "
             "from the class-stratified portfolio extract, which is not "
@@ -1013,7 +986,6 @@ def render_scenario_planner_tab() -> None:
 # Every number here is read from a generated artefact, so the cards cannot
 # drift from the reports they summarise. Missing artefacts degrade to a note.
 
-REPO_BLOB_URL = "https://github.com/Ghobi-A/kh4-demand-intel/blob/main"
 DATA_QUALITY_DIR = Path("reports/data_quality")
 GROUP_CV_DIR = ML_REPORT_DIR / "group_cv"
 DEMO_FORECAST_DIR = Path("reports/demo_forecasting")
@@ -1084,24 +1056,9 @@ def overview_data() -> dict:
     mmm_meta = _read_json_file(MMM_DIR / "run_metadata.json")
     mmm_scenario = _read_json_file(MMM_DIR / "scenario_example.json")
 
-    sentiment = None
-    audit_path = Path("reports/audits/intent_audit_corrected.csv")
-    if audit_path.exists():
-        corpus = pd.read_csv(audit_path)
-        if {"sentiment_label", "corrected_label"}.issubset(corpus.columns):
-            general = corpus["corrected_label"] == "general_discussion"
-            positive = corpus["sentiment_label"] == "positive"
-            negative = corpus["sentiment_label"] == "negative"
-            sentiment = {
-                "positive": int(positive.sum()),
-                "positive_general": int((positive & general).sum()),
-                "negative": int(negative.sum()),
-                "negative_actionable": int((negative & ~general).sum()),
-            }
-
     revision = audit.get("annotation_revision", {})
     return {
-        "sentiment_vs_intent": sentiment,
+        "sentiment_vs_intent": labelled.get("sentiment_vs_intent"),
         "labelled_rows": labelled.get("total_rows"),
         "labelled_groups": labelled.get("unique_groups"),
         "source_distribution": labelled.get("source_distribution", {}),
@@ -1147,13 +1104,11 @@ def render_overview_tab() -> None:
     st.subheader("What the data is")
     sources = ", ".join(f"{k} {v}" for k, v in data["source_distribution"].items())
     st.markdown(
-        f"- **Observed behavioural data:** public YouTube and Reddit comments about "
+        f"- **Empirical NLP aggregates:** drawn from public YouTube and Reddit discussions about "
         f"KH4. The human-labelled corpus has **{data['labelled_rows']} rows across "
         f"{data['labelled_groups']} discussion groups** ({sources}); classes with no "
         f"labelled rows: {', '.join(f'`{c}`' for c in data['empty_classes']) or 'none'}.\n"
-        "- **Dashboard extract:** the *Demand Intelligence* tab shows a 304-row "
-        "extract sampled up to 60 rows per **rule-predicted** class. Its class mix is "
-        "a sampling artefact, not the real share of each intent.\n"
+        "- **Dashboard demo:** synthetic fixture for exercising the scoring and display path.\n"
         "- **Synthetic data:** the *Marketing Science Lab* and the synthetic mode of "
         "the *Scenario Planner* use simulated spend and sales with known ground truth.\n"
         "- Community discussion is not sales, revenue, or commercial demand."
@@ -1252,7 +1207,7 @@ def render_overview_tab() -> None:
     }
     st.markdown(
         "\n".join(
-            f"- [{name}]({REPO_BLOB_URL}/{path})"
+            f"- {name} · `{path}`"
             + ("" if Path(path).exists() else " (not generated in this deployment)")
             for name, path in links.items()
         )
@@ -1264,6 +1219,11 @@ def _render_demand_intelligence() -> None:
         signals_df = load_csv(SIGNALS_PATH)
         video_scores_df = load_csv(VIDEO_SCORES_PATH)
         if validate_columns(signals_df, video_scores_df):
+            if SIGNALS_PATH != Path(DEFAULT_SIGNALS_PATH) or VIDEO_SCORES_PATH != Path(DEFAULT_VIDEO_SCORES_PATH):
+                groups = pd.concat([signals_df["parent_id"], video_scores_df["parent_id"]]).dropna().unique()
+                labels = {group: f"Group {i}" for i, group in enumerate(groups, 1)}
+                signals_df = signals_df.assign(parent_id=signals_df["parent_id"].map(labels))
+                video_scores_df = video_scores_df.assign(parent_id=video_scores_df["parent_id"].map(labels))
             render_demand_tab(signals_df, video_scores_df)
 
 
@@ -1309,7 +1269,7 @@ def main() -> None:
 
     st.caption(
         "Unofficial portfolio project. Not affiliated with Square Enix, Disney, "
-        "or the Kingdom Hearts franchise. Data sourced from public community discussion."
+        "or the Kingdom Hearts franchise. Research summaries use public discussion. Dashboard demo rows are synthetic."
     )
 
 

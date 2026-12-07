@@ -23,3 +23,5 @@
 | nostalgia_reactivation | 1 |
 
 Full disagreement rows: `reports/ml/tables/rule_model_disagreements.csv`. These rows are the highest-value candidates for the re-audit queue.
+
+Individual records are withheld from the review tree. Export names describe the private run.

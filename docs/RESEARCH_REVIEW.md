@@ -1,14 +1,6 @@
 # Research review of PR #26
 
-PR #27 was integrated into #26, and the combined changes have merged into main. Current tracked evaluation artifacts still include source record identifiers and some permalinks. Earlier commits also pre-date display-name sanitisation.
-
-Review basis: `main` at `15598b4a16a30ad0dba6050421b8adae265294f2` and PR #26 at
-`c80400d75634a5b103176f433bd810936c33990b`, inspected through Git. This follow-up
-branch includes the PR's existing work; it does not merge PR #26 into main.
-GitHub access became available after the initial review. PR #26 is open, its
-Python 3.10/3.11/3.12 and PyMC checks pass, and it has no review comments or
-submitted reviews. This document is a code-and-evidence review, not a GitHub
-approval. Follow-up draft PR: https://github.com/Ghobi-A/kh4-demand-intel/pull/27.
+This review records the model evaluation before current-tree sanitisation. The combined changes from PRs #26 and #27 were merged into main. See [release review notes](RELEASE_REVIEW.md) for current publication and reproduction status.
 
 ## Review decision
 
@@ -110,67 +102,9 @@ then use the seed-list ingestion and pipeline commands in
 recover the exact original historical collection. Preserve the new fetch manifest
 and timestamps; check scope and volume representativeness before forecasting.
 
-## Public demo and delivery boundaries
+## Reproduction
 
-No app merge, deploy or visibility setting has been changed. An anonymous HEAD request independently confirms HTTP 303 to Streamlit
-sharing authentication. The public demo currently requires sign-in. There is no application login flow in
-`app.py`; a platform visibility restriction must be changed by the owner in
-Streamlit Community Cloud, after approval: set the app visibility to Public, then
-verify the URL in a signed-out/incognito session, including interactions. Do not
-claim anonymous accessibility based on a local dashboard test.
-
-GitHub API, Hugging Face metadata and public-demo requests now work. The pinned
-encoder weight resolves to `us.aws.cdn.hf.co`, where the proxy still returns 403.
-That exact additional domain was saved in the environment draft; the owner must
-enable it before the linked-fold encoder refit can complete. CPU torch and
-sentence-transformers installed successfully. The supported HTTPS download route
-(`HF_HUB_DISABLE_XET=1`) retains TLS verification; no signature or checksum check
-was disabled, and no incomplete model weights were used. No credentials were
-requested or fabricated. Saving a draft does not publish the environment.
-
-## Reproduction and validation
-
-Run from the repository root in Python 3.12. The environment uses `.venv` and
-writable PyTensor/Numba/Matplotlib caches under `/workspace/.cache/kh4`; see
-[`validation/development-versions.txt`](validation/development-versions.txt) for
-exact installed package versions. Installation and startup instructions are saved
-in the environment draft, left unpublished. Outputs should use fresh directories.
-
-```bash
-pip install -e '.[ml,app,dev,forecast,api]'
-ruff check src/ tests/ scripts/ app.py
-pytest -q -rs -m 'not pymc_smoke'
-
-# Verify the original six-model analysis without pretending to refit the encoder.
-python -m src.ml.model_comparison \
-  --models majority rules logistic linear_svm char_word_svm embedding \
-  --oof reports/ml/model_comparison/group_cv/oof_predictions.csv \
-  --output-dir /tmp/kh4-replay --report /tmp/kh4-replay/report.md
-
-# Refit the classical comparison with near-duplicate-connected groups held together.
-python -m src.ml.model_comparison --link-near-duplicates \
-  --output-dir /tmp/kh4-linked --report /tmp/kh4-linked/report.md
-
-# Once model-download access is available, refit the frozen encoder on linked folds.
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -e '.[embeddings]'
-export HF_HOME=/workspace/.cache/kh4/huggingface
-export HF_HUB_DISABLE_XET=1
-python -m src.ml.model_comparison --with-embedding --link-near-duplicates \
-  --output-dir /tmp/kh4-linked-all --report /tmp/kh4-linked-all/report.md
-
-python scripts/check_full_data_readiness.py --output-dir /tmp/kh4-readiness
-# Expected exit 2 until canonical data and provenance are available.
-```
-
-Current validation: 377 regression tests passed, 23 `pymc_smoke` tests deselected;
-two representative Bayesian integration tests also passed in this environment.
-Ruff, dependency consistency, package imports, original-fold classical refits,
-six-model saved-prediction replay, linked-group refit and the CI refit/replay
-byte-comparison smoke check passed. Full posterior production experiments were
-not rerun. Dataset readiness exits 2 as expected for missing canonical input.
-The full 377-test regression suite passed again after installing the optional
-CPU embedding dependencies. The separate clean app environment installs only `requirements.txt` plus pytest,
-with no full dataset, trained artefacts, PyMC or torch. Its AppTest exercises all
-11 tabs, trained live inference and comparison/error controls. It validates the
-local application, not Streamlit Cloud visibility or publication.
+The paired comparisons and linked-group sensitivity remain in the aggregate reports.
+Refitting on the original folds and replaying saved predictions require the private
+audit corpus and, for replay, the matching OOF exports. Linked-fold MiniLM refitting
+remains outstanding. See [release review notes](RELEASE_REVIEW.md) for public checks.

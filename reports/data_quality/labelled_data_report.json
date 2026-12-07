@@ -33,5 +33,11 @@
   "issues": [
     "Taxonomy classes with zero labelled rows: ['content_drought_fatigue', 'expectation_decay']"
   ],
-  "valid": true
+  "valid": true,
+  "sentiment_vs_intent": {
+    "positive": 134,
+    "positive_general": 98,
+    "negative": 41,
+    "negative_actionable": 17
+  }
 }

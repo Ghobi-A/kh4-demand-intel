@@ -4,7 +4,7 @@ This guide is for the human re-audit of the labelled corpus. It defines
 each class with positive/negative examples, boundary cases, overlap
 rules, and priority rules. **It does not retroactively change any
 existing label** — labels change only through explicit human review via
-the annotation queue (`reports/annotation/review_queue.csv`).
+a private annotation queue.
 
 The unit of annotation is a single public comment. Label the *behaviour
 expressed by the commenter*, not the topic of the comment.

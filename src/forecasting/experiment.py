@@ -502,9 +502,9 @@ def run_experiment(
     config = config or ForecastConfig()
     run_id = uuid.uuid4().hex[:12]
     report_dir = Path(report_dir or (DEMO_REPORT_DIR if demo else DEFAULT_REPORT_DIR))
-    report_dir.mkdir(parents=True, exist_ok=True)
-
     dataset = load_weekly(input_path)
+    if dataset.meta.get("data_type") == "synthetic_fixture" and report_dir.resolve() == DEMO_REPORT_DIR.resolve():
+        raise ValueError("Use --report-dir to keep synthetic fixture reports separate from the historical demo.")
     if demo and not dataset.is_sample_only:
         LOGGER.warning("--demo was passed but %s is not marked sample_only", input_path)
     if not demo and dataset.is_sample_only:
@@ -513,6 +513,7 @@ def run_experiment(
             f"{DEFAULT_REPORT_DIR}; re-run with --demo to write to {DEMO_REPORT_DIR}."
         )
 
+    report_dir.mkdir(parents=True, exist_ok=True)
     exog_builder = build_exog_builder(dataset)
     targets = dataset.available_targets(config.targets)
     if not targets:
@@ -615,6 +616,7 @@ def run_experiment(
         "git_commit": _git_commit(),
         "input_path": str(input_path),
         "input_hash": dataset.meta.get("source_dataset_hash"),
+        "data_type": dataset.meta.get("data_type"),
         "observed_period": {
             "start": dataset.meta.get("aggregation", {}).get("period_start_min"),
             "end": dataset.meta.get("aggregation", {}).get("period_start_max"),

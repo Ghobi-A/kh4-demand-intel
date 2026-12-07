@@ -21,13 +21,7 @@
     "threshold": 0.8,
     "original_groups": 23,
     "effective_groups": 22,
-    "cross_group_pairs": [
-      {
-        "record_a": "UgzIsA1kRlC7XwIQDp14AaABAg",
-        "record_b": "UgyEMYG859pGoQSpmGx4AaABAg",
-        "similarity": 0.8499005645094531
-      }
-    ]
+    "cross_group_pair_count": 1
   },
   "design": "Whole discussion groups per outer fold; calibration and Stage 1 threshold fitted on an inner group-held-out validation split of the training folds; group bootstrap over the reference seed's pooled OOF predictions.",
   "summaries": {

@@ -1,13 +1,37 @@
-text,source,parent_id,intent_label,sentiment_label,engagement,intent_weight,sentiment_weight,engagement_weight,demand_score,risk_score,activation_score
-Demo: planning a day-one purchase when KH4 arrives.,youtube_demo,demo_trailer_reveal,high_intent,positive,18,2.0,1.0,2.9444389791664403,4.7666633874998645,0,1
-Demo: replaying the older games because the new entry has me excited again.,reddit_demo,demo_trailer_reveal,nostalgia_reactivation,positive,11,1.5,1.0,2.4849066497880004,3.742453324894,0,1
-Demo: new player asking whether the series is a good starting point on PC.,reddit_demo,demo_pc_release,new_customer_interest,neutral,7,1.2,0.3,2.0794415416798357,2.123832462503951,0,1
-Demo: still waiting for a release date and any official update.,youtube_demo,demo_news_wait,frustrated_demand,negative,24,1.0,-0.5,3.2188758248682006,0.82188758248682,1,0
-Demo: fans joking they will take any small update during the drought.,reddit_demo,demo_news_wait,content_drought_fatigue,neutral,13,0.6,0.3,2.6390573296152584,1.3750303193307465,1,0
-Demo: potential player worried the story order is confusing.,youtube_demo,demo_story_access,confusion_barrier,negative,6,-1.0,-0.5,1.9459101490553132,-2.083773044716594,1,0
-Demo: former fan says they lost interest after years of silence.,reddit_demo,demo_news_wait,expectation_decay,negative,30,-1.5,-0.5,3.4339872044851463,-3.3735948817940584,1,0
-Demo: general discussion about favorite worlds and characters.,youtube_demo,demo_story_access,general_discussion,neutral,5,0.1,0.3,1.791759469228055,0.5433407575382444,0,0
-Demo: excited to introduce a friend to the franchise before KH4.,reddit_demo,demo_pc_release,new_customer_interest,positive,9,1.2,1.0,2.302585092994046,3.2131374409173805,0,1
-Demo: positive reaction to combat footage without explicit purchase language.,youtube_demo,demo_trailer_reveal,general_discussion,positive,16,0.1,1.0,2.833213344056216,1.7233069356923676,0,0
-Demo: concerned that long silence makes the launch feel risky.,reddit_demo,demo_news_wait,expectation_decay,negative,4,-1.5,-0.5,1.6094379124341003,-2.64377516497364,1,0
-Demo: wants clearer recap material before committing to the next game.,youtube_demo,demo_story_access,confusion_barrier,neutral,8,-1.0,0.3,2.1972245773362196,-1.0076114408270707,1,0
+text,source,parent_id,intent_label,sentiment_label,engagement,timestamp,intent_weight,sentiment_weight,engagement_weight,demand_score,risk_score,activation_score,data_type
+I would buy this fictional title on launch day.,youtube,synthetic-group-01,high_intent,positive,0,2020-01-06 00:00:00+00:00,2.0,1.0,0.0,3.0,0,1,synthetic_fixture
+I would revisit the series I played as a kid.,reddit,synthetic-group-02,nostalgia_reactivation,negative,1,2020-01-13 00:00:00+00:00,1.5,-0.5,0.6931471805599453,1.138629436111989,0,1,synthetic_fixture
+Which game should a newcomer start with?,youtube,synthetic-group-03,new_customer_interest,neutral,2,2020-01-20 00:00:00+00:00,1.2,0.3,1.0986122886681098,1.829583686600433,0,1,synthetic_fixture
+I am frustrated by the lack of news.,reddit,synthetic-group-04,frustrated_demand,positive,3,2020-01-27 00:00:00+00:00,1.0,1.0,1.3862943611198906,2.5545177444479563,1,0,synthetic_fixture
+I have stopped looking for updates during the wait.,youtube,synthetic-group-05,content_drought_fatigue,negative,4,2020-02-03 00:00:00+00:00,0.6,-0.5,1.6094379124341003,0.13218875824868195,1,0,synthetic_fixture
+The fictional timeline is confusing to me.,reddit,synthetic-group-06,confusion_barrier,neutral,5,2020-02-10 00:00:00+00:00,-1.0,0.3,1.791759469228055,-0.9508463256919276,1,0,synthetic_fixture
+My interest has faded after the long silence.,youtube,synthetic-group-07,expectation_decay,positive,6,2020-02-17 00:00:00+00:00,-1.5,1.0,1.9459101490553132,-0.6945910149055313,1,0,synthetic_fixture
+The example trailer uses orchestral music.,reddit,synthetic-group-08,general_discussion,negative,7,2020-02-24 00:00:00+00:00,0.1,-0.5,2.0794415416798357,-0.5663553233343869,0,0,synthetic_fixture
+I would buy this fictional title on launch day.,youtube,synthetic-group-09,high_intent,neutral,8,2020-03-02 00:00:00+00:00,2.0,0.3,2.1972245773362196,3.310723305574661,0,1,synthetic_fixture
+I would revisit the series I played as a kid.,reddit,synthetic-group-10,nostalgia_reactivation,positive,9,2020-03-09 00:00:00+00:00,1.5,1.0,2.302585092994046,3.651292546497023,0,1,synthetic_fixture
+Which game should a newcomer start with?,youtube,synthetic-group-11,new_customer_interest,negative,10,2020-03-16 00:00:00+00:00,1.2,-0.5,2.3978952727983707,1.0357053381917718,0,1,synthetic_fixture
+I am frustrated by the lack of news.,reddit,synthetic-group-12,frustrated_demand,neutral,11,2020-03-23 00:00:00+00:00,1.0,0.3,2.4849066497880004,1.94607572894488,1,0,synthetic_fixture
+I have stopped looking for updates during the wait.,youtube,synthetic-group-01,content_drought_fatigue,positive,12,2020-03-30 00:00:00+00:00,0.6,1.0,2.5649493574615367,2.4207837943876918,1,0,synthetic_fixture
+The fictional timeline is confusing to me.,reddit,synthetic-group-02,confusion_barrier,negative,13,2020-04-06 00:00:00+00:00,-1.0,-0.5,2.6390573296152584,-2.2917171988845775,1,0,synthetic_fixture
+My interest has faded after the long silence.,youtube,synthetic-group-03,expectation_decay,neutral,14,2020-04-13 00:00:00+00:00,-1.5,0.3,2.70805020110221,-1.8499320482645303,1,0,synthetic_fixture
+The example trailer uses orchestral music.,reddit,synthetic-group-04,general_discussion,positive,15,2020-04-20 00:00:00+00:00,0.1,1.0,2.772588722239781,1.7099695188927522,0,0,synthetic_fixture
+I would buy this fictional title on launch day.,youtube,synthetic-group-05,high_intent,negative,16,2020-04-27 00:00:00+00:00,2.0,-0.5,2.833213344056216,2.349964003216865,0,1,synthetic_fixture
+I would revisit the series I played as a kid.,reddit,synthetic-group-06,nostalgia_reactivation,neutral,17,2020-05-04 00:00:00+00:00,1.5,0.3,2.8903717578961645,2.840533832842619,0,1,synthetic_fixture
+Which game should a newcomer start with?,youtube,synthetic-group-07,new_customer_interest,positive,18,2020-05-11 00:00:00+00:00,1.2,1.0,2.9444389791664403,3.495553150833234,0,1,synthetic_fixture
+I am frustrated by the lack of news.,reddit,synthetic-group-08,frustrated_demand,negative,19,2020-05-18 00:00:00+00:00,1.0,-0.5,2.995732273553991,0.799573227355399,1,0,synthetic_fixture
+I have stopped looking for updates during the wait.,youtube,synthetic-group-09,content_drought_fatigue,neutral,20,2020-05-25 00:00:00+00:00,0.6,0.3,3.044522437723423,1.4480140387902158,1,0,synthetic_fixture
+The fictional timeline is confusing to me.,reddit,synthetic-group-10,confusion_barrier,positive,21,2020-06-01 00:00:00+00:00,-1.0,1.0,3.091042453358316,0.0,1,0,synthetic_fixture
+My interest has faded after the long silence.,youtube,synthetic-group-11,expectation_decay,negative,22,2020-06-08 00:00:00+00:00,-1.5,-0.5,3.1354942159291497,-3.25419768637166,1,0,synthetic_fixture
+The example trailer uses orchestral music.,reddit,synthetic-group-12,general_discussion,neutral,23,2020-06-15 00:00:00+00:00,0.1,0.3,3.1780538303479458,0.6542443064278357,0,0,synthetic_fixture
+I would buy this fictional title on launch day.,youtube,synthetic-group-01,high_intent,positive,24,2020-06-22 00:00:00+00:00,2.0,1.0,3.2188758248682006,4.93132549492092,0,1,synthetic_fixture
+I would revisit the series I played as a kid.,reddit,synthetic-group-02,nostalgia_reactivation,negative,25,2020-06-29 00:00:00+00:00,1.5,-0.5,3.258096538021482,1.6516193076042964,0,1,synthetic_fixture
+Which game should a newcomer start with?,youtube,synthetic-group-03,new_customer_interest,neutral,26,2020-07-06 00:00:00+00:00,1.2,0.3,3.295836866004329,2.4887510598012987,0,1,synthetic_fixture
+I am frustrated by the lack of news.,reddit,synthetic-group-04,frustrated_demand,positive,27,2020-07-13 00:00:00+00:00,1.0,1.0,3.332204510175204,3.3328818040700816,1,0,synthetic_fixture
+I have stopped looking for updates during the wait.,youtube,synthetic-group-05,content_drought_fatigue,negative,28,2020-07-20 00:00:00+00:00,0.6,-0.5,3.367295829986474,0.16734591659972944,1,0,synthetic_fixture
+The fictional timeline is confusing to me.,reddit,synthetic-group-06,confusion_barrier,neutral,29,2020-07-27 00:00:00+00:00,-1.0,0.3,3.4011973816621555,-1.1761676334327016,1,0,synthetic_fixture
+My interest has faded after the long silence.,youtube,synthetic-group-07,expectation_decay,positive,30,2020-08-03 00:00:00+00:00,-1.5,1.0,3.4339872044851463,-0.8433987204485146,1,0,synthetic_fixture
+The example trailer uses orchestral music.,reddit,synthetic-group-08,general_discussion,negative,31,2020-08-10 00:00:00+00:00,0.1,-0.5,3.4657359027997265,-0.6772588722239782,0,0,synthetic_fixture
+I would buy this fictional title on launch day.,youtube,synthetic-group-09,high_intent,neutral,32,2020-08-17 00:00:00+00:00,2.0,0.3,3.4965075614664802,3.9083934782745806,0,1,synthetic_fixture
+I would revisit the series I played as a kid.,reddit,synthetic-group-10,nostalgia_reactivation,positive,33,2020-08-24 00:00:00+00:00,1.5,1.0,3.5263605246161616,4.26318026230808,0,1,synthetic_fixture
+Which game should a newcomer start with?,youtube,synthetic-group-11,new_customer_interest,negative,34,2020-08-31 00:00:00+00:00,1.2,-0.5,3.5553480614894135,1.1977487286085178,0,1,synthetic_fixture
+I am frustrated by the lack of news.,reddit,synthetic-group-12,frustrated_demand,neutral,35,2020-09-07 00:00:00+00:00,1.0,0.3,3.58351893845611,2.2317149239985885,1,0,synthetic_fixture

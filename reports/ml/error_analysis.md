@@ -32,3 +32,5 @@ The categories below are provided for a human reviewer to tag error rows in the 
 - [ ] multilingual
 - [ ] short_text
 - [ ] ambiguous
+
+Individual records are withheld from the review tree. Export names describe the private run.

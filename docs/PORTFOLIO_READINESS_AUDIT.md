@@ -1,5 +1,7 @@
 # Portfolio readiness audit
 
+This audit records earlier checks and configuration. See the [release review notes](RELEASE_REVIEW.md) for the current tree and reproduction boundaries.
+
 Date: 2026-10-17 · Baseline audited: `main` at `ca7fca9` (after the merged forecasting/MMM work)
 · Branch with fixes: `claude/kh4-demand-intel-audit-wkjyal`
 

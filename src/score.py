@@ -15,6 +15,8 @@ DEFAULT_INPUT_PATH = Path("data/processed/signals_intent.csv")
 DEFAULT_OUTPUT_PATH = Path("data/processed/signals_scored.csv")
 DEFAULT_VIDEO_OUTPUT_PATH = Path("reports/tables/video_scores.csv")
 
+# Subjective exploratory heuristics. These coefficients were hand-selected
+# for demonstration and have no empirical calibration or predictive validity.
 INTENT_WEIGHTS: dict[str, float] = {
     "high_intent": 2.0,
     "nostalgia_reactivation": 1.5,
