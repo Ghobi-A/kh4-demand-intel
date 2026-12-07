@@ -18,8 +18,8 @@ def test_dashboard_renders_every_tab_without_exceptions() -> None:
     # The per-tab guard reports failures as st.error; none should fire.
     assert not [e.value for e in app.error if "could not be rendered" in str(e.value)]
     labels = [tab.label for tab in app.tabs]
-    # Events is hidden in a checkout without the local event outputs.
-    assert len(labels) == 11 and "Events" not in labels, labels
+    # Events reads the committed event-study aggregates, so it is always present.
+    assert len(labels) == 12 and "Events" in labels, labels
     assert app.tabs[0].label == "Overview"
     notice = app.info[0].value
     assert "authored synthetic fixtures and retained aggregate statistics" in notice
@@ -28,6 +28,11 @@ def test_dashboard_renders_every_tab_without_exceptions() -> None:
     assert "Most defensible findings" in " ".join(str(h.value) for h in app.subheader)
     assert "Not Square Enix data" in " ".join(str(c.value) for c in app.caption)
     assert "Sentiment is not behavioural intent" in overview_text
+    kinds = set(app.dataframe[0].value["Kind"])
+    assert {"Empirical aggregates", "Model-generated", "Heuristic", "Synthetic"} <= kinds
+    assert "heuristic: subjective weights, not validated" in " ".join(
+        str(h.value) for h in app.subheader
+    )
 
 
 def test_live_inference_can_train_from_explicit_fixture(tmp_path, monkeypatch) -> None:

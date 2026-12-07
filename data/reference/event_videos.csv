@@ -1,6 +1,6 @@
-event_name,video_id,channel,title,published_at,published_at_source,comment_count_api,view_count,retrieved_at
-KH4 Nintendo Direct trailer,kIpQz_9zQS0,Nintendo of America,KINGDOM HEARTS IV – Nintendo Direct 6.9.2026,2026-06-09T14:58:32Z,YouTube Data API videos.list snippet.publishedAt,2251,603154,2026-12-07
-KH4 Nintendo Direct trailer,j151ek2rYs0,KINGDOM HEARTS,KINGDOM HEARTS IV Teaser Trailer | June 2026,2026-06-09T14:59:12Z,YouTube Data API videos.list snippet.publishedAt,9313,1621698,2026-12-07
-D23 2026 Showcase KH4 trailer,54eFEhlnIjg,Pixar,KINGDOM HEARTS IV | D23 2026 Showcase Trailer,2026-08-15T02:55:22Z,YouTube Data API videos.list snippet.publishedAt,4824,1990294,2026-12-07
-D23 2026 Showcase KH4 trailer,5qm6_DoM1Pc,IGN,Kingdom Hearts 4 - Official Coco Extended Gameplay Trailer | D23 2026,2026-08-16T00:02:23Z,YouTube Data API videos.list snippet.publishedAt,3003,1384848,2026-12-07
-D23 2026 Showcase KH4 trailer,lybMpYeO9L8,KINGDOM HEARTS,KINGDOM HEARTS IV - Extended D23 2026 Coco Trailer,2026-08-16T03:05:30Z,YouTube Data API videos.list snippet.publishedAt,3068,1478908,2026-12-07
+event_name,video_label,official_publisher,video_id,channel,title,published_at,published_at_source,comment_count_api,view_count,retrieved_at
+KH4 Nintendo Direct trailer,June Direct: Nintendo of America upload,True,kIpQz_9zQS0,Nintendo of America,KINGDOM HEARTS IV – Nintendo Direct 6.9.2026,2026-06-09T14:58:32Z,YouTube Data API videos.list snippet.publishedAt,2251,603154,2026-12-07
+KH4 Nintendo Direct trailer,June Direct: KINGDOM HEARTS official teaser,True,j151ek2rYs0,KINGDOM HEARTS,KINGDOM HEARTS IV Teaser Trailer | June 2026,2026-06-09T14:59:12Z,YouTube Data API videos.list snippet.publishedAt,9313,1621698,2026-12-07
+D23 2026 Showcase KH4 trailer,D23: Pixar showcase upload,True,54eFEhlnIjg,Pixar,KINGDOM HEARTS IV | D23 2026 Showcase Trailer,2026-08-15T02:55:22Z,YouTube Data API videos.list snippet.publishedAt,4824,1990294,2026-12-07
+D23 2026 Showcase KH4 trailer,D23: third-party media upload of the extended trailer,False,,third-party media channel,,2026-08-16T00:02:23Z,YouTube Data API videos.list snippet.publishedAt,3003,1384848,2026-12-07
+D23 2026 Showcase KH4 trailer,D23: KINGDOM HEARTS official extended trailer,True,lybMpYeO9L8,KINGDOM HEARTS,KINGDOM HEARTS IV - Extended D23 2026 Coco Trailer,2026-08-16T03:05:30Z,YouTube Data API videos.list snippet.publishedAt,3068,1478908,2026-12-07

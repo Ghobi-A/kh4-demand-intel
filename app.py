@@ -116,6 +116,32 @@ def validate_columns(
     return False
 
 
+HEURISTIC_LABEL = "heuristic: subjective weights, not validated"
+
+PANEL_CLASSIFICATION = pd.DataFrame(
+    [
+        {"Panel": "Events: weekly volume, matched event windows, Google Trends",
+         "Kind": "Empirical aggregates",
+         "Basis": "22,159 public comments (2021-09-13 to 2026-12-07) and one Google Trends series; counts and means only"},
+        {"Panel": "Overview findings, Model Performance, Model Comparison, Error Analysis, Drift",
+         "Kind": "Model-generated",
+         "Basis": "Aggregate evaluation reports from a private 200-row labelled corpus"},
+        {"Panel": "Forecasting, Forecast Monitoring",
+         "Kind": "Model-generated (demo)",
+         "Basis": "Demo-only weekly sample; not a measured forecast"},
+        {"Panel": "Demand Intelligence: demand, activation and risk scores",
+         "Kind": "Heuristic",
+         "Basis": f"{HEURISTIC_LABEL}; shown on synthetic fixture rows"},
+        {"Panel": "Marketing Science Lab, Scenario Planner",
+         "Kind": "Synthetic",
+         "Basis": "Simulated spend and sales with known ground truth; not Square Enix data"},
+        {"Panel": "Live Inference",
+         "Kind": "Model-generated",
+         "Basis": "Local model if configured, otherwise the regex rule fallback"},
+    ]
+)
+
+
 def render_header() -> None:
     """Render title and project framing."""
     st.title("Kingdom Hearts IV Demand Intelligence")
@@ -123,6 +149,8 @@ def render_header() -> None:
         "**Dashboard data** — This release uses authored synthetic fixtures and retained "
         "aggregate statistics. The original comment corpus is excluded from the release."
     )
+    st.markdown("**What each panel shows**")
+    st.dataframe(PANEL_CLASSIFICATION, hide_index=True, width="stretch")
     st.caption(
         "Empirical NLP findings summarise the private development sample. Forecasting uses "
         "retained weekly discussion aggregates. The scoring fixture and marketing-mix "
@@ -181,8 +209,9 @@ def render_kpis(filtered_df: pd.DataFrame) -> None:
     columns[0].metric("Total signals", f"{total_signals:,}")
     columns[1].metric("Positive share", f"{positive_share(filtered_df):.1%}")
     columns[2].metric("Negative share", f"{negative_share(filtered_df):.1%}")
-    columns[3].metric("Activation signals", f"{activation_signals:,}")
-    columns[4].metric("Risk signals", f"{risk_signals:,}")
+    columns[3].metric("Activation signals (heuristic)", f"{activation_signals:,}")
+    columns[4].metric("Risk signals (heuristic)", f"{risk_signals:,}")
+    st.caption(f"Activation and risk flags are {HEURISTIC_LABEL}.")
 
 
 def render_charts(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> None:
@@ -201,7 +230,7 @@ def render_charts(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> N
         st.subheader("Intent distribution")
         st.bar_chart(intent_counts)
 
-    st.subheader("Activation vs risk summary")
+    st.subheader(f"Activation vs risk summary ({HEURISTIC_LABEL})")
     activation_risk = pd.DataFrame(
         {
             "signal_type": ["activation", "risk"],
@@ -213,7 +242,7 @@ def render_charts(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> N
     ).set_index("signal_type")
     st.bar_chart(activation_risk)
 
-    st.subheader("Overall top videos by mean demand score")
+    st.subheader(f"Overall top videos by mean demand score ({HEURISTIC_LABEL})")
     top_videos = video_scores_df.sort_values(
         "mean_demand_score",
         ascending=False,
@@ -235,6 +264,7 @@ def render_tables(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> N
     st.header("Priority tables")
     filtered_df = display_columns(filtered_df)
 
+    st.caption(f"Demand, activation and risk scores are {HEURISTIC_LABEL}.")
     st.subheader("Top 25 highest demand rows")
     st.dataframe(
         filtered_df.sort_values("demand_score", ascending=False).head(25),
@@ -258,6 +288,7 @@ def render_tables(filtered_df: pd.DataFrame, video_scores_df: pd.DataFrame) -> N
 def render_explainability() -> None:
     """Render concise scoring explanation."""
     st.header("How to read the scores")
+    st.warning(f"All scores on this tab are {HEURISTIC_LABEL}.")
     st.markdown(
         "- `demand_score` is a heuristic score calculated as "
         "`(intent_weight + sentiment_weight) * "
@@ -456,63 +487,117 @@ def render_drift_tab() -> None:
     )
 
 
-def _events_paths() -> tuple[Path, Path]:
-    return (
-        Path(os.getenv("EVENTS_SIGNALS_PATH", "data/processed/signals_events.csv")),
-        Path(os.getenv("EVENT_DELTAS_PATH", "reports/tables/event_sentiment_deltas.csv")),
-    )
+EVENT_STUDY_DIR = Path("reports/event_study")
+WEEKLY_PATH = Path("data/processed/weekly_demand_signals.csv")
+WINDOW_ORDER = ["2h", "24h", "7d", "28d"]
+WINDOW_HOURS = {"2h": 2, "24h": 24, "7d": 168, "28d": 672}
+EVENT_SHORT = {
+    "KH4 Nintendo Direct trailer": "June Direct",
+    "D23 2026 Showcase KH4 trailer": "D23",
+}
 
 
 def events_outputs_available() -> bool:
-    """True when the locally generated event-relative outputs exist."""
-    return all(path.exists() for path in _events_paths())
+    """True when the committed event-study aggregates exist."""
+    return (EVENT_STUDY_DIR / "event_window_metrics.csv").exists()
+
+
+def _weekly_complete() -> pd.DataFrame | None:
+    if not WEEKLY_PATH.exists():
+        return None
+    weekly = load_csv(WEEKLY_PATH)
+    weekly["period_start"] = pd.to_datetime(weekly["period_start"], utc=True)
+    meta_path = WEEKLY_PATH.with_suffix(".meta.json")
+    if meta_path.exists():
+        import json
+
+        if json.loads(meta_path.read_text()).get("final_period_complete") is False:
+            weekly = weekly[weekly["period_start"] < weekly["period_start"].max()]
+    return weekly
 
 
 def render_events_tab() -> None:
-    st.header("Event-relative sentiment")
-    events_signals_path, deltas_path = _events_paths()
-
-    missing = [path for path in [events_signals_path, deltas_path] if not path.exists()]
-    if missing:
-        st.info(
-            "No event-relative outputs yet. Run the full pipeline "
-            "(`python scripts/run_pipeline.py`) or `python -m src.events` to "
-            "generate:\n" + "\n".join(f"- `{path}`" for path in missing)
-        )
-        return
-
-    deltas = load_csv(deltas_path)
-    st.subheader("Sentiment by event window")
-    st.caption(
-        "Windows are defined by the nearest prior event in "
-        "`data/reference/events.csv` (e.g. pre-announcement vs post-D23); "
-        "`delta_vs_prev_window` shows the mean VADER compound shift between "
-        "consecutive windows."
+    st.header("Events: June Direct vs D23 2026")
+    st.info(
+        "**Empirical aggregates.** Counts, means and rates from public YouTube comments on "
+        "five selected trailer videos, plus one Google Trends series. A descriptive "
+        "comparison of two events, not a measure of overall KH4 demand. No comment text "
+        "or identifiers are shown."
     )
-    st.dataframe(deltas, width="stretch")
 
-    if "mean_vader_compound" in deltas.columns:
-        st.bar_chart(deltas.set_index("event_window")["mean_vader_compound"])
-
-    signals = load_csv(events_signals_path)
-    required = {"event_window", "days_since_event", "vader_compound"}
-    missing_columns = required - set(signals.columns)
-    if missing_columns:
-        st.warning(
-            f"Missing columns in `{events_signals_path}`: `{sorted(missing_columns)}`. "
-            "Regenerate with `python -m src.events`."
+    weekly = _weekly_complete()
+    if weekly is not None:
+        st.subheader("Weekly comment volume, 2026")
+        st.caption(
+            "Canonical corpus, complete weeks only (the partial week starting 2026-12-07 is "
+            "excluded). Not volume-representative: April and June collection caps were not "
+            "recorded, and since April only five YouTube trailers are covered."
         )
-        return
+        recent = weekly[weekly["period_start"] >= pd.Timestamp("2026-01-01", tz="UTC")]
+        st.bar_chart(recent.set_index("period_start")[["youtube_comments", "reddit_comments"]])
 
-    st.subheader("Sentiment vs days since event")
-    windows = sorted_unique_values(signals, "event_window")
-    selected = st.multiselect("Event windows", options=windows, default=windows)
-    subset = signals[signals["event_window"].astype(str).isin(selected)]
-    subset = subset.dropna(subset=["days_since_event"])
-    if subset.empty:
-        st.info("No rows with event-relative timestamps for the selected windows.")
+    if not events_outputs_available():
+        st.info("Event-study tables are not present in this checkout.")
         return
-    st.scatter_chart(subset, x="days_since_event", y="vader_compound", color="event_window")
+    metrics = load_csv(EVENT_STUDY_DIR / "event_window_metrics.csv")
+    videos = load_csv(EVENT_STUDY_DIR / "video_window_metrics.csv")
+    metrics["event"] = metrics["event_name"].map(EVENT_SHORT)
+    videos["event"] = videos["event_name"].map(EVENT_SHORT)
+
+    st.subheader("Matched windows by video (primary comparison)")
+    st.caption(
+        "Each window starts at that video's own publication time. Rule-derived actionable "
+        "rate uses regex intent labels whose precision on these comments is unvalidated."
+    )
+    metric = st.selectbox(
+        "Metric", ["actionable_rate", "mean_compound", "comments"], key="event_metric"
+    )
+    videos["hours_since_publication"] = videos["window"].map(WINDOW_HOURS)
+    videos["window"] = pd.Categorical(videos["window"], WINDOW_ORDER, ordered=True)
+    metrics["window"] = pd.Categorical(metrics["window"], WINDOW_ORDER, ordered=True)
+    pivot = videos.pivot_table(
+        index="hours_since_publication", columns="video_label", values=metric, observed=True
+    )
+    st.caption("x-axis: window length in hours (2 h, 24 h, 7 days = 168 h, 28 days = 672 h).")
+    st.line_chart(pivot.sort_index())
+    st.dataframe(
+        videos[["event", "video_label", "window", "comments", "mean_compound",
+                "actionable_rate"]].sort_values(["event", "video_label", "window"]),
+        hide_index=True, width="stretch",
+    )
+
+    st.subheader("Pooled by event")
+    st.dataframe(
+        metrics[["event", "window", "videos", "comments", "comments_per_video_mean",
+                 "mean_compound", "actionable_rate"]].sort_values(["event", "window"]),
+        hide_index=True, width="stretch",
+    )
+    diffs_path = EVENT_STUDY_DIR / "differences.csv"
+    if diffs_path.exists():
+        st.caption(
+            "D23 minus June with comment-level 95% intervals. These understate uncertainty: "
+            "comments cluster within five videos."
+        )
+        st.dataframe(load_csv(diffs_path), hide_index=True, width="stretch")
+
+    persistence_path = EVENT_STUDY_DIR / "persistence.csv"
+    if persistence_path.exists():
+        st.subheader("Attention persistence (first 28 days)")
+        st.dataframe(load_csv(persistence_path), hide_index=True, width="stretch")
+
+    trends_path = EVENT_STUDY_DIR / "google_trends_daily.csv"
+    if trends_path.exists():
+        st.subheader('Google Trends: "Kingdom Hearts 4", worldwide, daily')
+        st.caption(
+            "One shared 0-100 series for both events; integer-rounded with small baselines."
+        )
+        trends = load_csv(trends_path)
+        trends["date"] = pd.to_datetime(trends["date"])
+        st.line_chart(trends.set_index("date")["index"])
+        summary_path = EVENT_STUDY_DIR / "google_trends_summary.csv"
+        if summary_path.exists():
+            st.dataframe(load_csv(summary_path), hide_index=True, width="stretch")
+    st.markdown("[Event-study memo](docs/EVENT_STUDY_MEMO.md)")
 
 
 def inference_method(model_dir, model_info: dict) -> tuple[str, str]:
@@ -1252,8 +1337,7 @@ def main() -> None:
         ("Live Inference", render_live_inference_tab),
     ]
     if not events_outputs_available():
-        # Its inputs come from the local full pipeline and are not committed, so
-        # in a deployed checkout the tab could only say "nothing here yet".
+        # Hidden only when the committed event-study aggregates are absent.
         pages = [page for page in pages if page[0] != "Events"]
     tabs = st.tabs([name for name, _ in pages])
     renderers = [renderer for _, renderer in pages]

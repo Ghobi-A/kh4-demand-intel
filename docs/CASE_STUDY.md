@@ -17,7 +17,7 @@ comparisons apply to the observed development sample. [Original evaluation](../r
 
 | | Status | Detail |
 |---|---|---|
-| Public comments (YouTube, Reddit) | Observed; full set **not in repo** | ~4,831 processed rows when last built locally; regenerating needs a YouTube API key |
+| Public comments (YouTube, Reddit) | Observed; full set **not in repo** | 22,159 processed rows in the canonical local build (2021-09-13 to 2026-12-07); regenerating needs a YouTube API key |
 | Human-labelled corpus | Observed, private snapshot | 200 rows, 23 discussion groups, 1 annotator, 197 YouTube / 3 Reddit |
 | Weekly demand proxy | Derived | Sum of calibrated P(actionable) per week. A discussion proxy, **not** sales |
 | Forecasts | Model output | On a 304-row demo extract only (`evaluation_status = demo_only`) |

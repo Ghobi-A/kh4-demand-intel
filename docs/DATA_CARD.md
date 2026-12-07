@@ -14,7 +14,14 @@ project, not affiliated with Square Enix or Disney.
 
 ## Volumes
 
-- Full processed signal set: ~4,831 rows (local; not required in the repo).
+- Canonical processed signal set: **22,159 rows** (YouTube 21,796, Reddit 363), with
+  creation times from 2021-09-13 to 2026-12-07 (local and private, not in the repo). It
+  combines three collections: April 2026 (4,831 rows kept), the 9 June 2026 trailer
+  backups (6,033 kept) and a re-scrape of the June and D23 trailers on 2026-12-07
+  (11,299 new rows kept), after platform+ID deduplication.
+- Committed derivative: `data/processed/weekly_demand_signals.csv` (274 weekly periods)
+  and its `.meta.json`, stamped `volume_representative = false` because the April and
+  June collection caps were not recorded. The final week (from 2026-12-07) is incomplete.
 - Manually reviewed labelled corpus: **200 rows**
   (private snapshot), sampled half for
   precision slices and half for recall slices of the rule classifier.
@@ -89,8 +96,8 @@ Rows are matched to the labelled corpus by record id, falling back to normalised
 text when a private extract lacks record IDs. The rule
 baseline's fixed 0.7/0.3 confidence indicator is never used as a probability.
 
-The committed weekly table under `data/demo/` is built from the class-stratified
-304-row portfolio extract. That extract samples up to 60 rows per intent class,
+The canonical weekly table is described above. Separately, the demo weekly table under
+`data/demo/` is built from the class-stratified 304-row portfolio extract. That extract samples up to 60 rows per intent class,
 so its weekly volumes are **not volume-representative** and it is stamped
 `sample_only = true`, `volume_representative = false`,
 `evaluation_status = demo_only`.
@@ -105,8 +112,8 @@ above: see `docs/MMM_LAB.md`.
 
 The review tree ships aggregate research outputs and independently authored
 software fixtures. Original comments, source identifiers, timestamps at the
-comment level and permalinks are withheld. The empirical audit and the
-304-row forecasting input are private. The scoring dashboard uses a separate
+comment level and permalinks are withheld. The empirical audit, the canonical 22,159-row signal set and the
+304-row demo forecasting input are private; only aggregates are committed. The scoring dashboard uses a separate
 synthetic fixture. Earlier public commits pre-date this work and may still
 contain restricted material. See [release review notes](RELEASE_REVIEW.md).
 
