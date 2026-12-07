@@ -119,9 +119,16 @@ def _youtube_collection_meta(
         capped = caps.notna() & (fetched >= caps)
         meta["max_results_per_video"] = int(caps.dropna().max()) if caps.notna().any() else None
         meta["cap_hit_videos"] = int(capped.sum())
+        # A blank cap means the collection limit was never recorded (e.g. an
+        # older scrape reconstructed from files); censoring cannot be ruled out.
+        meta["cap_unknown_videos"] = int(caps.isna().sum())
         meta["seed_capped"] = bool(capped.any())
     else:
         meta["seed_capped"] = None
+    if "fetched_at" in manifest.columns:
+        fetched_at = pd.to_datetime(manifest["fetched_at"], utc=True, errors="coerce")
+        if fetched_at.notna().any():
+            meta["collection_cutoff"] = fetched_at.max().isoformat()
 
     return meta
 
@@ -338,7 +345,14 @@ def build_temporal_dataset(
         else {"manifest_found": False}
     )
     seed_capped = youtube_collection.get("seed_capped") is True
-    volume_representative = bool(not demo and not seed_capped)
+    cap_unknown = (youtube_collection.get("cap_unknown_videos") or 0) > 0
+    volume_representative = bool(not demo and not seed_capped and not cap_unknown)
+
+    final_period_complete = None
+    cutoff = youtube_collection.get("collection_cutoff")
+    if cutoff and not weekly.empty:
+        last_end = pd.Timestamp(weekly["period_start"].max()) + pd.tseries.frequencies.to_offset(freq)
+        final_period_complete = bool(last_end <= pd.Timestamp(cutoff))
 
     meta = {
         "source_dataset": str(input_path),
@@ -355,6 +369,7 @@ def build_temporal_dataset(
             else EVALUATION_STATUS_FULL
         ),
         "youtube_collection": youtube_collection,
+        "final_period_complete": final_period_complete,
         "primary_target": "actionable_probability_mass",
         "primary_target_available": bool(
             primary_target_available and "actionable_probability_mass" in weekly.columns
