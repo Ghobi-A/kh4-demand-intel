@@ -25,7 +25,9 @@ from src.temporal import ACTIONABLE_INTENTS
 LOGGER = logging.getLogger(__name__)
 
 DEFAULT_SIGNALS_PATH = Path("data/processed/signals_scored.csv")
-DEFAULT_VIDEOS_PATH = Path("data/reference/event_videos.csv")
+#: Full video list with IDs (private). The committed
+#: ``data/reference/event_videos.csv`` withholds IDs of non-official uploads.
+DEFAULT_VIDEOS_PATH = Path("data/private/event_videos_full.csv")
 DEFAULT_OUTPUT_DIR = Path("reports/event_study")
 
 WINDOWS: dict[str, pd.Timedelta] = {
@@ -259,7 +261,8 @@ def plot_charts(
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
     for event in EVENT_ORDER:
         vm = video_metrics[video_metrics["event_name"].eq(event)]
-        for vid, g in vm.groupby("video_id"):
+        key = "video_label" if "video_label" in vm.columns else "video_id"
+        for vid, g in vm.groupby(key):
             g = g.set_index("window").reindex(order)
             axes[0].plot(order, g["comments"], marker="o", color=colours[event], alpha=0.8)
         em = event_metrics[event_metrics["event_name"].eq(event)].set_index("window").reindex(order)
@@ -280,7 +283,8 @@ def plot_charts(
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
-    for (event, vid), g in curve.groupby(["event_name", "video_id"]):
+    key = "video_label" if "video_label" in curve.columns else "video_id"
+    for (event, vid), g in curve.groupby(["event_name", key]):
         ax.step(g["day"] + 1, g["cumulative_share"], where="post", color=colours[event], alpha=0.8)
     ax.set_xlabel("Days since publication")
     ax.set_ylabel("Cumulative share of 28-day comments")
@@ -390,6 +394,20 @@ def plot_trends(series: pd.Series, event_days: dict[str, str], path: Path) -> Pa
     return path
 
 
+def label_videos(frame: pd.DataFrame, videos: pd.DataFrame) -> pd.DataFrame:
+    """Replace video IDs with descriptive labels in an output table."""
+    if "video_label" not in videos.columns:
+        return frame
+    mapping = dict(zip(videos["video_id"], videos["video_label"]))
+    out = frame.copy()
+    for column in ("video_id", "dropped_video"):
+        if column in out.columns:
+            target = "video_label" if column == "video_id" else "dropped_video_label"
+            out.insert(out.columns.get_loc(column), target, out[column].map(mapping))
+            out = out.drop(columns=column)
+    return out
+
+
 def run_event_study(
     signals_path: Path = DEFAULT_SIGNALS_PATH,
     videos_path: Path = DEFAULT_VIDEOS_PATH,
@@ -435,6 +453,7 @@ def run_event_study(
         results["google_trends_summary"] = trends_summary(series, days)
         if charts:
             plot_trends(series, days, output_dir / "google_trends.png")
+    results = {name: label_videos(frame, videos) for name, frame in results.items()}
     for name, frame in results.items():
         frame.to_csv(output_dir / f"{name}.csv", index=False)
     if charts:

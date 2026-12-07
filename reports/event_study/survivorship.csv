@@ -1,6 +1,6 @@
-event_name,video_id,measurable,snapshot_comments,snapshot_max_age_hours,missing_later,missing_share,missing_share_first_2h
-KH4 Nintendo Direct trailer,kIpQz_9zQS0,True,1126.0,2.5516666666666667,31.0,0.027531083481349913,0.027410207939508508
-KH4 Nintendo Direct trailer,j151ek2rYs0,True,4631.0,2.5475,119.0,0.025696393867415245,0.025800286669851888
-D23 2026 Showcase KH4 trailer,54eFEhlnIjg,False,,,,,
-D23 2026 Showcase KH4 trailer,5qm6_DoM1Pc,False,,,,,
-D23 2026 Showcase KH4 trailer,lybMpYeO9L8,False,,,,,
+event_name,video_label,measurable,snapshot_comments,snapshot_max_age_hours,missing_later,missing_share,missing_share_first_2h
+KH4 Nintendo Direct trailer,June Direct: Nintendo of America upload,True,1126.0,2.5516666666666667,31.0,0.027531083481349913,0.027410207939508508
+KH4 Nintendo Direct trailer,June Direct: KINGDOM HEARTS official teaser,True,4631.0,2.5475,119.0,0.025696393867415245,0.025800286669851888
+D23 2026 Showcase KH4 trailer,D23: Pixar showcase upload,False,,,,,
+D23 2026 Showcase KH4 trailer,D23: third-party media upload of the extended trailer,False,,,,,
+D23 2026 Showcase KH4 trailer,D23: KINGDOM HEARTS official extended trailer,False,,,,,
