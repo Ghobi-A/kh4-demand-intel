@@ -1,0 +1,3 @@
+event_name,event_day,pre28_median,day0_index,peak_index,peak_day_offset,mean_index_d0_6,mean_index_d7_27,d7_27_over_pre28,days_above_2x_pre28,excess_index_points_d0_27_vs_first_baseline
+KH4 Nintendo Direct trailer,2026-06-09,3.0,100.0,100.0,0,29.857142857142858,4.238095238095238,1.4126984126984128,6,214.0
+D23 2026 Showcase KH4 trailer,2026-08-15,2.0,62.0,62.0,0,23.428571428571427,6.142857142857143,3.0714285714285716,19,209.0
