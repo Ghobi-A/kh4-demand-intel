@@ -1,0 +1,17 @@
+event_name,intent_label,comments,share,window
+D23 2026 Showcase KH4 trailer,confusion_barrier,22,0.003123668891097544,7d
+D23 2026 Showcase KH4 trailer,content_drought_fatigue,11,0.001561834445548772,7d
+D23 2026 Showcase KH4 trailer,expectation_decay,7,0.0009938946471674003,7d
+D23 2026 Showcase KH4 trailer,frustrated_demand,113,0.016044299304273747,7d
+D23 2026 Showcase KH4 trailer,general_discussion,6792,0.9643617776515689,7d
+D23 2026 Showcase KH4 trailer,high_intent,68,0.009654976572483317,7d
+D23 2026 Showcase KH4 trailer,new_customer_interest,22,0.003123668891097544,7d
+D23 2026 Showcase KH4 trailer,nostalgia_reactivation,8,0.0011358795967627432,7d
+KH4 Nintendo Direct trailer,confusion_barrier,18,0.002021790407727732,7d
+KH4 Nintendo Direct trailer,content_drought_fatigue,59,0.006626979669774233,7d
+KH4 Nintendo Direct trailer,expectation_decay,5,0.0005616084465910367,7d
+KH4 Nintendo Direct trailer,frustrated_demand,522,0.05863192182410423,7d
+KH4 Nintendo Direct trailer,general_discussion,8222,0.9235089295743008,7d
+KH4 Nintendo Direct trailer,high_intent,66,0.007413231495001685,7d
+KH4 Nintendo Direct trailer,new_customer_interest,7,0.0007862518252274514,7d
+KH4 Nintendo Direct trailer,nostalgia_reactivation,4,0.00044928675727282937,7d

@@ -1,32 +1,44 @@
 {
-  "status": "blocked_missing_input",
+  "status": "ready_to_run",
   "signals": {
-    "present": false,
-    "path": "data/processed/signals_scored.csv"
+    "present": true,
+    "path": "data//processed//signals_scored.csv",
+    "rows": 22159,
+    "missing_columns": [],
+    "is_demo_extract": false,
+    "source_distribution": {
+      "youtube": 21796,
+      "reddit": 363
+    },
+    "timestamps": {
+      "valid": 22159,
+      "missing": 0,
+      "invalid": 0
+    }
   },
   "weekly_table": {
-    "present": false,
-    "evaluation_status": null,
-    "volume_representative": null
+    "present": true,
+    "evaluation_status": "full_dataset",
+    "volume_representative": false
   },
   "full_forecast_results": {
     "present": false,
     "evaluation_status": null
   },
   "youtube_collection": {
-    "manifest_path": "reports/tables/youtube_fetch_manifest.csv",
-    "manifest_found": false
+    "manifest_path": "reports//tables//youtube_fetch_manifest.csv",
+    "manifest_found": true,
+    "videos": 27,
+    "rows_fetched": 27410,
+    "failed_videos": 0,
+    "max_results_per_video": 20000,
+    "cap_hit_videos": 0,
+    "cap_unknown_videos": 22,
+    "seed_capped": false,
+    "collection_cutoff": "2026-12-07T15:46:25.343954+00:00"
   },
-  "problems": [
-    "data/processed/signals_scored.csv does not exist in this checkout.",
-    "No YouTube fetch manifest, so volume representativeness cannot be verified; a full run would be stamped full_dataset on trust."
-  ],
-  "missing_input_requirements": [
-    "`data/processed/signals_scored.csv`: the full scored signal set produced by `scripts/run_pipeline.py` (~4,831 rows when last built locally). Required columns: `text`, `timestamp`, `source`, `intent_label`.",
-    "Creation timestamps from the source API (YouTube `publishedAt`, Reddit `created_utc`) in `timestamp`; rows without one are excluded, never imputed.",
-    "`YOUTUBE_API_KEY` in `.env` to regenerate YouTube comments (`data/raw/` is git-ignored).",
-    "`reports/tables/youtube_fetch_manifest.csv` from the scraper, so the build can tell whether any video hit the `--max-results` cap (seed-capped collections are stamped `volume_representative = false`)."
-  ],
+  "problems": [],
+  "missing_input_requirements": [],
   "commands": [
     "cp data/raw/youtube/video_seed_list.example.csv data/raw/youtube/video_seed_list.csv",
     "python -m src.scraper_youtube --seed-list --max-results 100 --fetch-metadata",

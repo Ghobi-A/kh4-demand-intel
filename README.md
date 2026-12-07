@@ -40,6 +40,12 @@ Publishers increasingly run first-party customer data platforms that combine gam
 
 The [applied case study](docs/APPLIED_DECISION_SCIENCE.md) describes the baseline, feature cutoff and evaluation for each hypothesis. This is independent research with no affiliation with Square Enix or Disney. Its industry context comes from public sources.
 
+## 5. June Direct versus D23 2026: a two-event comparison
+
+This is a descriptive comparison of YouTube comments on five selected trailer videos, two from the June 2026 Nintendo Direct and three from D23 2026. Each window is anchored at its own video's verified publication time. In matched 2-hour, 24-hour, 7-day and 28-day windows, D23 comments were more positive than June's. Mean VADER compound was 0.219 for D23 against 0.119 for June over the first 7 days. D23 comments were also about half as often actionable under the regex rules: 3.6% against 7.6%. That 4.1-point gap is mostly June's higher share of `frustrated_demand`. The pattern holds for every video and survives dropping any single one. June drew more comments per video, while D23's pooled total is closer because it has an extra video. Comment persistence did not differ consistently between events. In Google Trends, June peaked higher (100 against 62) and D23 held a longer tail, with similar total excess search over 28 days.
+
+These are differences between two events across five chosen videos. They do not generalise to overall KH4 demand. The comparison is limited by different channels, staggered D23 uploads, top-level comments only, rule-derived labels, and survivorship. About 2.7% of June's first-hours comments were deleted later, and D23's deletion rate is unknown. The weekly forecasting table is not volume-representative, and no forecast was fitted. [Event-study memo](docs/EVENT_STUDY_MEMO.md) · [Matched-window chart](reports/event_study/matched_windows.png) · [Tables](reports/event_study/)
+
 ## Supporting demonstrations
 
 | Demonstration | What the checkout contains |
