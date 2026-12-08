@@ -1,0 +1,42 @@
+# Recommendation Intelligence experiment: Steam review benchmark (McAuley Lab, UCSD).
+# Every value that affects a reported number lives here. Run:
+#   python -m src.recsys.experiment --config configs/recsys/steam.yaml
+seed: 42
+data:
+  reviews: data/private/recsys/raw/steam_reviews.json.gz
+  games: data/private/recsys/raw/steam_games.json.gz
+  processed_dir: data/private/recsys/processed
+splits:
+  # Global chronological cutoffs. Validation: history < val_cutoff, targets in
+  # [val_cutoff, test_cutoff). Test: history < test_cutoff (refit), targets in
+  # [test_cutoff, test_end). January 2018 is excluded because the crawl ends on 5 Jan.
+  val_cutoff: "2017-07-01"
+  test_cutoff: "2017-10-01"
+  test_end: "2018-01-01"
+evaluation:
+  ks: [5, 10, 20]
+  selection_metric: ndcg@10        # validation only; test is never used for selection
+  val_users: 20000                 # seeded sample of eligible warm users
+  test_users: 50000
+  cold_users: 20000                # users with no history (popularity-only comparison)
+  bootstrap: 1000
+content_fields: [genres, specs, developer, publisher]
+tags_sensitivity_fields: [genres, specs, developer, publisher, tags]
+search:
+  recency_popularity:
+    half_life_days: [7, 14, 30, 60, 120, 365]
+  item_knn:
+    k: [20, 100, 400]
+    shrink: [0, 10, 100]
+  als:
+    trials: 14                     # seeded random search over the grid below
+    iterations: 15
+    min_user_interactions: 2
+    cg_steps: 3
+    factors: [32, 64, 128]
+    reg: [0.1, 1.0, 10.0, 100.0]
+    alpha: [1.0, 5.0, 20.0, 50.0]
+  blend_weights: [0.3, 0.5, 0.7, 0.8, 0.9, 0.95]
+output:
+  report_dir: reports/recsys
+  artifact_dir: artifacts/recsys   # git-ignored model persistence

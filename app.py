@@ -1312,6 +1312,12 @@ def _render_demand_intelligence() -> None:
             render_demand_tab(signals_df, video_scores_df)
 
 
+def render_recommendation_tab() -> None:
+    from src.recsys import dashboard
+
+    dashboard.render(st)
+
+
 def main() -> None:
     """Run the Streamlit dashboard."""
     st.set_page_config(
@@ -1335,6 +1341,7 @@ def main() -> None:
         ("Marketing Science Lab", render_marketing_lab_tab),
         ("Scenario Planner", render_scenario_planner_tab),
         ("Live Inference", render_live_inference_tab),
+        ("Recommendation Intelligence", render_recommendation_tab),
     ]
     if not events_outputs_available():
         # Hidden only when the committed event-study aggregates are absent.
