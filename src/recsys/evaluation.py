@@ -186,22 +186,30 @@ def cold_item_eval(es: EvalSet, als, seed: int, strict: bool, k: int = 20) -> di
         return {"strict": strict, "cold_candidates": len(cold_ids), "status": "no_targets"}
     users = groups.index.to_numpy()
     rel = list(groups.values)
-    rows = es.ctx.X[users]
     from sklearn.preprocessing import normalize
-    profile = normalize(normalize(rows.astype(np.float32), norm="l1") @ Fw)
-    scores = {"content": np.asarray((profile @ Fc.T).todense())}
-    rng = np.random.default_rng(seed)
-    scores["random"] = rng.random((len(users), len(cold_ids)))
+
     # Attribute-to-factor hybrid: ridge maps metadata -> ALS item factors (fit on warm items).
     ridge = Ridge(alpha=1.0).fit(Fw, als.item_factors)
     Yc = ridge.predict(Fc).astype(np.float32)
-    U = als.user_factors_for(rows, es.ctx.confidence[users])
-    scores["als_attribute_mapping"] = U @ Yc.T
-    out = {"strict": strict, "cold_candidates": len(cold_ids), "users": len(users),
+    FcT = Fc.T.tocsc()
+    rng = np.random.default_rng(seed)
+    tops = {"content": [], "random": [], "als_attribute_mapping": []}
+    for s in range(0, len(users), 2000):   # batched: dense users x cold-items blocks only
+        u = users[s: s + 2000]
+        rows = es.ctx.X[u]
+        profile = normalize(normalize(rows.astype(np.float32), norm="l1") @ Fw)
+        U = als.user_factors_for(rows, es.ctx.confidence[u])
+        block = {"content": np.asarray((profile @ FcT).todense(), dtype=np.float32),
+                 "random": rng.random((len(u), len(cold_ids)), dtype=np.float32),
+                 "als_attribute_mapping": U @ Yc.T}
+        for name, sc in block.items():
+            top = np.argpartition(-sc, k, axis=1)[:, :k]
+            order = np.argsort(-np.take_along_axis(sc, top, 1), 1, kind="stable")
+            tops[name].append(np.take_along_axis(top, order, 1))
+    out = {"strict": strict, "cold_candidates": int(len(cold_ids)), "users": int(len(users)),
            "targets": int(sum(len(r) for r in rel)), "models": {}}
-    for name, sc in scores.items():
-        top = np.argsort(-sc, 1)[:, :k]
-        pu = M.per_user_metrics(top, rel, (10, k))
+    for name, parts in tops.items():
+        pu = M.per_user_metrics(np.vstack(parts), rel, (10, k))
         out["models"][name] = {key: float(v.mean()) for key, v in pu.items()}
         out["models"][name]["per_user"] = pu
     return out
