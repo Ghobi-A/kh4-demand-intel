@@ -83,18 +83,22 @@ class ItemKNN(Recommender):
     def __init__(self, k: int = 100, shrink: float = 10.0):
         self.k, self.shrink = k, shrink
 
-    def fit(self, ctx):
+    def fit(self, ctx, block: int = 1024):
         X = ctx.X.tocsc().astype(np.float32)
         X.data[:] = 1.0
-        co = (X.T @ X).tocsr()
-        co.setdiag(0)
-        co.eliminate_zeros()
-        n = np.asarray(X.sum(0)).ravel()
-        norms = np.sqrt(n)
-        co = co.tocoo()
-        vals = co.data / (norms[co.row] * norms[co.col] + self.shrink)
-        sim = sparse.csr_matrix((vals.astype(np.float32), (co.row, co.col)), shape=co.shape)
-        self.sim = _topk_rows(sim, self.k)
+        Xt = X.T.tocsr()
+        norms = np.sqrt(np.asarray(X.sum(0)).ravel())
+        parts = []
+        # Block-wise co-occurrence keeps peak memory at block x n_items instead of n_items^2.
+        for s in range(0, X.shape[1], block):
+            co = (Xt[s: s + block] @ X).tocoo()
+            rows = co.row + s
+            keep = rows != co.col
+            r, c = rows[keep], co.col[keep]
+            v = co.data[keep] / (norms[r] * norms[c] + self.shrink)
+            m = sparse.csr_matrix((v.astype(np.float32), (r, c)), shape=(X.shape[1],) * 2)
+            parts.append(_topk_rows(m, self.k))
+        self.sim = sum(parts[1:], parts[0]).tocsr() if parts else None
         return self
 
     def score(self, user_rows, conf_rows=None):

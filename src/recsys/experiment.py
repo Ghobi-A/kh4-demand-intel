@@ -346,7 +346,19 @@ def main(argv=None):
     t0 = time.perf_counter()
     df, meta, prov = prepare(cfg)
     eda = run_eda(df, meta, cfg)
-    tune_out, tuning = tune(cfg, df, meta)
+    cache = Path(cfg["data"]["processed_dir"]) / "validation_cache.json"
+    key = json.dumps({k: cfg[k] for k in ("seed", "splits", "evaluation", "search",
+                                          "content_fields")}, sort_keys=True)
+    if cache.exists() and json.loads(cache.read_text()).get("key") == key:
+        c = json.loads(cache.read_text())
+        tune_out, tuning = {"best": c["best"], "diag": c["diag"]}, pd.DataFrame(c["tuning"])
+        print("reusing cached validation selection (same config)")
+    else:
+        tune_out, tuning = tune(cfg, df, meta)
+        cache.write_text(json.dumps({"key": key, "best": tune_out["best"],
+                                     "diag": tune_out["diag"],
+                                     "tuning": tuning.to_dict(orient="records")},
+                                    default=_json_default))
     print("validation selection:", {k: v for k, v in tune_out["best"].items()})
     fin = final(cfg, df, meta, tune_out["best"])
     demo = build_demo(fin, meta)
