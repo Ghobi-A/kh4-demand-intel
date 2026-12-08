@@ -102,3 +102,15 @@ flowchart TB
 | Batch scoring | `python -m src.ml.batch_inference --input X.csv --output Y.csv` | persisted or trained-on-demand logistic | writes `Y.monitoring.json` |
 | Weekly proxy | `python scripts/build_temporal_dataset.py` | same, out of fold for labelled rows | provenance per row |
 | Interactive | dashboard *Live Inference*, `src.ml.inference.predict_text` | same; trained once per process if no artefact | rule fallback only if training is impossible |
+
+## Recommendation Intelligence (separate lane)
+
+`src/recsys/` is a self-contained lane fed only by the public Steam review benchmark
+(`docs/RECSYS_DATA_CARD.md`). It shares no inputs with the discussion, forecasting or MMM
+lanes. `data.py` handles parsing, pseudonymisation and chronological splits; `models.py` holds
+the popularity, recency, item-item, content, ALS and blend models; `evaluation.py` and
+`metrics.py` implement full-catalogue metrics, segments, cold start and bootstrap;
+`experiment.py` runs the config-driven pipeline; and `dashboard.py` renders the Recommendation
+Intelligence tab. Raw and row-level data stay in git-ignored `data/private/recsys/`. The
+persisted ALS factors live in git-ignored `artifacts/recsys/`. Only aggregates go to
+`reports/recsys/`.

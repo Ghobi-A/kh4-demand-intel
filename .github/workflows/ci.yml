@@ -121,6 +121,20 @@ jobs:
           test -f /tmp/ci-forecasting/forecast_report.md
           test -f /tmp/ci-forecasting/bias_flags.json
 
+      - name: Recommender pipeline smoke test (synthetic fixture)
+        run: |
+          python -m src.recsys.fixture --out /tmp/recsys-fixture-check
+          python -m src.recsys.experiment --config configs/recsys/ci_fixture.yaml
+          test -f /tmp/recsys-ci/reports/results.json
+          test -f /tmp/recsys-ci/reports/paired_vs_strongest_baseline.csv
+          python - <<'PY'
+          import json
+          r = json.load(open("/tmp/recsys-ci/reports/results.json"))
+          assert r["data_type"] == "public_benchmark_aggregate", r["data_type"]
+          assert r["test"]["diagnostics"]["evaluated_users"] > 0
+          print("recsys smoke OK")
+          PY
+
       - name: Synthetic MMM generation check
         run: |
           python -m src.mmm.synthetic

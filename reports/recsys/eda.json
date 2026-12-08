@@ -1,0 +1,926 @@
+{
+  "interactions": 4831506,
+  "users": 2504678,
+  "items": 15207,
+  "density": 0.0001268490082556967,
+  "date_min": "2010-10-15",
+  "date_max": "2018-01-05",
+  "identity_source_share": {
+    "steam_id": 0.5862598535529088,
+    "display_name": 0.41374014644709123
+  },
+  "user_activity_quantiles": {
+    "0.5": 1.0,
+    "0.75": 2.0,
+    "0.9": 3.0,
+    "0.99": 12.0
+  },
+  "share_users_single_interaction": 0.6727343794292121,
+  "share_users_5plus": 0.06625402546754514,
+  "item_popularity_quantiles": {
+    "0.5": 23.0,
+    "0.75": 113.0,
+    "0.9": 522.0,
+    "0.99": 5769.880000000001
+  },
+  "items_for_50pct_interactions": 309,
+  "items_for_80pct_interactions": 1293,
+  "item_gini": 0.8795393415574635,
+  "share_hours_missing": 0.0033757590283443714,
+  "share_compensated_reviews": 0.018277944806443375,
+  "share_recommended": 1.0,
+  "metadata_completeness_weighted_by_item": {
+    "genres": 0.9703426053791018,
+    "tags": 0.9995396856710725,
+    "specs": 0.969685013480634,
+    "developer": 0.9675807194055369,
+    "publisher": 0.9620569474584073,
+    "release_date": 0.9997369632406129,
+    "title": 1.0
+  },
+  "share_interactions_with_metadata": 1.0,
+  "monthly": [
+    {
+      "timestamp": "2010-10-01",
+      "interactions": 63,
+      "users": 48
+    },
+    {
+      "timestamp": "2010-11-01",
+      "interactions": 1783,
+      "users": 1382
+    },
+    {
+      "timestamp": "2010-12-01",
+      "interactions": 3632,
+      "users": 3049
+    },
+    {
+      "timestamp": "2011-01-01",
+      "interactions": 1453,
+      "users": 1201
+    },
+    {
+      "timestamp": "2011-02-01",
+      "interactions": 949,
+      "users": 783
+    },
+    {
+      "timestamp": "2011-03-01",
+      "interactions": 1158,
+      "users": 958
+    },
+    {
+      "timestamp": "2011-04-01",
+      "interactions": 1371,
+      "users": 1151
+    },
+    {
+      "timestamp": "2011-05-01",
+      "interactions": 1324,
+      "users": 1145
+    },
+    {
+      "timestamp": "2011-06-01",
+      "interactions": 1482,
+      "users": 1239
+    },
+    {
+      "timestamp": "2011-07-01",
+      "interactions": 7343,
+      "users": 6385
+    },
+    {
+      "timestamp": "2011-08-01",
+      "interactions": 2055,
+      "users": 1738
+    },
+    {
+      "timestamp": "2011-09-01",
+      "interactions": 1926,
+      "users": 1638
+    },
+    {
+      "timestamp": "2011-10-01",
+      "interactions": 1886,
+      "users": 1581
+    },
+    {
+      "timestamp": "2011-11-01",
+      "interactions": 2145,
+      "users": 1660
+    },
+    {
+      "timestamp": "2011-12-01",
+      "interactions": 12629,
+      "users": 11358
+    },
+    {
+      "timestamp": "2012-01-01",
+      "interactions": 3141,
+      "users": 2648
+    },
+    {
+      "timestamp": "2012-02-01",
+      "interactions": 2057,
+      "users": 1742
+    },
+    {
+      "timestamp": "2012-03-01",
+      "interactions": 1871,
+      "users": 1557
+    },
+    {
+      "timestamp": "2012-04-01",
+      "interactions": 2042,
+      "users": 1738
+    },
+    {
+      "timestamp": "2012-05-01",
+      "interactions": 2177,
+      "users": 1841
+    },
+    {
+      "timestamp": "2012-06-01",
+      "interactions": 2395,
+      "users": 2030
+    },
+    {
+      "timestamp": "2012-07-01",
+      "interactions": 12830,
+      "users": 11280
+    },
+    {
+      "timestamp": "2012-08-01",
+      "interactions": 4406,
+      "users": 3745
+    },
+    {
+      "timestamp": "2012-09-01",
+      "interactions": 4293,
+      "users": 3756
+    },
+    {
+      "timestamp": "2012-10-01",
+      "interactions": 3687,
+      "users": 3330
+    },
+    {
+      "timestamp": "2012-11-01",
+      "interactions": 4473,
+      "users": 3887
+    },
+    {
+      "timestamp": "2012-12-01",
+      "interactions": 7876,
+      "users": 6793
+    },
+    {
+      "timestamp": "2013-01-01",
+      "interactions": 6588,
+      "users": 5684
+    },
+    {
+      "timestamp": "2013-02-01",
+      "interactions": 4228,
+      "users": 3649
+    },
+    {
+      "timestamp": "2013-03-01",
+      "interactions": 5814,
+      "users": 5030
+    },
+    {
+      "timestamp": "2013-04-01",
+      "interactions": 5040,
+      "users": 4386
+    },
+    {
+      "timestamp": "2013-05-01",
+      "interactions": 6043,
+      "users": 5201
+    },
+    {
+      "timestamp": "2013-06-01",
+      "interactions": 7089,
+      "users": 6133
+    },
+    {
+      "timestamp": "2013-07-01",
+      "interactions": 13290,
+      "users": 11071
+    },
+    {
+      "timestamp": "2013-08-01",
+      "interactions": 8137,
+      "users": 6693
+    },
+    {
+      "timestamp": "2013-09-01",
+      "interactions": 7141,
+      "users": 5986
+    },
+    {
+      "timestamp": "2013-10-01",
+      "interactions": 8186,
+      "users": 6815
+    },
+    {
+      "timestamp": "2013-11-01",
+      "interactions": 25877,
+      "users": 21360
+    },
+    {
+      "timestamp": "2013-12-01",
+      "interactions": 88434,
+      "users": 76674
+    },
+    {
+      "timestamp": "2014-01-01",
+      "interactions": 66057,
+      "users": 57171
+    },
+    {
+      "timestamp": "2014-02-01",
+      "interactions": 54398,
+      "users": 47253
+    },
+    {
+      "timestamp": "2014-03-01",
+      "interactions": 46210,
+      "users": 40644
+    },
+    {
+      "timestamp": "2014-04-01",
+      "interactions": 38427,
+      "users": 34074
+    },
+    {
+      "timestamp": "2014-05-01",
+      "interactions": 42342,
+      "users": 37137
+    },
+    {
+      "timestamp": "2014-06-01",
+      "interactions": 104461,
+      "users": 91839
+    },
+    {
+      "timestamp": "2014-07-01",
+      "interactions": 65154,
+      "users": 56755
+    },
+    {
+      "timestamp": "2014-08-01",
+      "interactions": 56251,
+      "users": 49499
+    },
+    {
+      "timestamp": "2014-09-01",
+      "interactions": 55646,
+      "users": 48398
+    },
+    {
+      "timestamp": "2014-10-01",
+      "interactions": 55775,
+      "users": 48240
+    },
+    {
+      "timestamp": "2014-11-01",
+      "interactions": 68106,
+      "users": 58634
+    },
+    {
+      "timestamp": "2014-12-01",
+      "interactions": 91907,
+      "users": 78060
+    },
+    {
+      "timestamp": "2015-01-01",
+      "interactions": 81178,
+      "users": 68604
+    },
+    {
+      "timestamp": "2015-02-01",
+      "interactions": 69573,
+      "users": 59639
+    },
+    {
+      "timestamp": "2015-03-01",
+      "interactions": 66854,
+      "users": 57712
+    },
+    {
+      "timestamp": "2015-04-01",
+      "interactions": 66142,
+      "users": 57382
+    },
+    {
+      "timestamp": "2015-05-01",
+      "interactions": 71973,
+      "users": 62018
+    },
+    {
+      "timestamp": "2015-06-01",
+      "interactions": 101806,
+      "users": 86095
+    },
+    {
+      "timestamp": "2015-07-01",
+      "interactions": 80277,
+      "users": 68457
+    },
+    {
+      "timestamp": "2015-08-01",
+      "interactions": 77795,
+      "users": 65927
+    },
+    {
+      "timestamp": "2015-09-01",
+      "interactions": 67718,
+      "users": 57461
+    },
+    {
+      "timestamp": "2015-10-01",
+      "interactions": 78039,
+      "users": 66691
+    },
+    {
+      "timestamp": "2015-11-01",
+      "interactions": 86808,
+      "users": 73847
+    },
+    {
+      "timestamp": "2015-12-01",
+      "interactions": 112198,
+      "users": 95418
+    },
+    {
+      "timestamp": "2016-01-01",
+      "interactions": 107276,
+      "users": 90528
+    },
+    {
+      "timestamp": "2016-02-01",
+      "interactions": 96003,
+      "users": 82271
+    },
+    {
+      "timestamp": "2016-03-01",
+      "interactions": 89180,
+      "users": 76690
+    },
+    {
+      "timestamp": "2016-04-01",
+      "interactions": 80447,
+      "users": 69531
+    },
+    {
+      "timestamp": "2016-05-01",
+      "interactions": 87167,
+      "users": 74886
+    },
+    {
+      "timestamp": "2016-06-01",
+      "interactions": 100510,
+      "users": 85362
+    },
+    {
+      "timestamp": "2016-07-01",
+      "interactions": 103839,
+      "users": 88418
+    },
+    {
+      "timestamp": "2016-08-01",
+      "interactions": 88849,
+      "users": 75859
+    },
+    {
+      "timestamp": "2016-09-01",
+      "interactions": 76202,
+      "users": 65233
+    },
+    {
+      "timestamp": "2016-10-01",
+      "interactions": 83819,
+      "users": 71968
+    },
+    {
+      "timestamp": "2016-11-01",
+      "interactions": 212637,
+      "users": 192743
+    },
+    {
+      "timestamp": "2016-12-01",
+      "interactions": 112093,
+      "users": 94994
+    },
+    {
+      "timestamp": "2017-01-01",
+      "interactions": 107904,
+      "users": 90208
+    },
+    {
+      "timestamp": "2017-02-01",
+      "interactions": 90321,
+      "users": 77144
+    },
+    {
+      "timestamp": "2017-03-01",
+      "interactions": 89108,
+      "users": 76328
+    },
+    {
+      "timestamp": "2017-04-01",
+      "interactions": 87641,
+      "users": 74099
+    },
+    {
+      "timestamp": "2017-05-01",
+      "interactions": 88862,
+      "users": 75764
+    },
+    {
+      "timestamp": "2017-06-01",
+      "interactions": 147455,
+      "users": 126654
+    },
+    {
+      "timestamp": "2017-07-01",
+      "interactions": 140139,
+      "users": 117533
+    },
+    {
+      "timestamp": "2017-08-01",
+      "interactions": 111253,
+      "users": 94321
+    },
+    {
+      "timestamp": "2017-09-01",
+      "interactions": 105625,
+      "users": 89866
+    },
+    {
+      "timestamp": "2017-10-01",
+      "interactions": 113030,
+      "users": 95332
+    },
+    {
+      "timestamp": "2017-11-01",
+      "interactions": 280669,
+      "users": 248321
+    },
+    {
+      "timestamp": "2017-12-01",
+      "interactions": 206764,
+      "users": 165349
+    },
+    {
+      "timestamp": "2018-01-01",
+      "interactions": 41304,
+      "users": 35284
+    }
+  ],
+  "monthly_cold_start_share": [
+    {
+      "period": "2010-10",
+      "new_user": 1.0,
+      "new_item": 1.0
+    },
+    {
+      "period": "2010-11",
+      "new_user": 0.9921480650588895,
+      "new_item": 0.7212563095905776
+    },
+    {
+      "period": "2010-12",
+      "new_user": 0.9151982378854625,
+      "new_item": 0.09443832599118943
+    },
+    {
+      "period": "2011-01",
+      "new_user": 0.7673778389538886,
+      "new_item": 0.040605643496214726
+    },
+    {
+      "period": "2011-02",
+      "new_user": 0.7997892518440464,
+      "new_item": 0.08008429926238145
+    },
+    {
+      "period": "2011-03",
+      "new_user": 0.7366148531951641,
+      "new_item": 0.15630397236614854
+    },
+    {
+      "period": "2011-04",
+      "new_user": 0.7534646243617797,
+      "new_item": 0.20350109409190373
+    },
+    {
+      "period": "2011-05",
+      "new_user": 0.709214501510574,
+      "new_item": 0.14123867069486404
+    },
+    {
+      "period": "2011-06",
+      "new_user": 0.7348178137651822,
+      "new_item": 0.19770580296896087
+    },
+    {
+      "period": "2011-07",
+      "new_user": 0.7341685959417132,
+      "new_item": 0.03690589677243633
+    },
+    {
+      "period": "2011-08",
+      "new_user": 0.697323600973236,
+      "new_item": 0.12700729927007298
+    },
+    {
+      "period": "2011-09",
+      "new_user": 0.6666666666666666,
+      "new_item": 0.17289719626168223
+    },
+    {
+      "period": "2011-10",
+      "new_user": 0.6558854718981972,
+      "new_item": 0.17762460233297986
+    },
+    {
+      "period": "2011-11",
+      "new_user": 0.607925407925408,
+      "new_item": 0.07272727272727272
+    },
+    {
+      "period": "2011-12",
+      "new_user": 0.7076569799667433,
+      "new_item": 0.02367566711536939
+    },
+    {
+      "period": "2012-01",
+      "new_user": 0.6453358802929003,
+      "new_item": 0.04202483285577841
+    },
+    {
+      "period": "2012-02",
+      "new_user": 0.63441905687895,
+      "new_item": 0.1759844433641225
+    },
+    {
+      "period": "2012-03",
+      "new_user": 0.6205237840726884,
+      "new_item": 0.04756814537680385
+    },
+    {
+      "period": "2012-04",
+      "new_user": 0.604309500489716,
+      "new_item": 0.17042115572967678
+    },
+    {
+      "period": "2012-05",
+      "new_user": 0.5925585668350941,
+      "new_item": 0.11621497473587505
+    },
+    {
+      "period": "2012-06",
+      "new_user": 0.5979123173277662,
+      "new_item": 0.15741127348643005
+    },
+    {
+      "period": "2012-07",
+      "new_user": 0.6136399064692127,
+      "new_item": 0.011067809820732659
+    },
+    {
+      "period": "2012-08",
+      "new_user": 0.643213799364503,
+      "new_item": 0.1230140717203813
+    },
+    {
+      "period": "2012-09",
+      "new_user": 0.6477987421383647,
+      "new_item": 0.2744001863498719
+    },
+    {
+      "period": "2012-10",
+      "new_user": 0.6680227827502034,
+      "new_item": 0.18199077841063194
+    },
+    {
+      "period": "2012-11",
+      "new_user": 0.6601833221551532,
+      "new_item": 0.09188464118041582
+    },
+    {
+      "period": "2012-12",
+      "new_user": 0.6575672930421533,
+      "new_item": 0.04685119349923819
+    },
+    {
+      "period": "2013-01",
+      "new_user": 0.6733454766241651,
+      "new_item": 0.044778384942319366
+    },
+    {
+      "period": "2013-02",
+      "new_user": 0.6501892147587511,
+      "new_item": 0.04612109744560076
+    },
+    {
+      "period": "2013-03",
+      "new_user": 0.6604747162022704,
+      "new_item": 0.07911936704506364
+    },
+    {
+      "period": "2013-04",
+      "new_user": 0.6720238095238096,
+      "new_item": 0.08392857142857142
+    },
+    {
+      "period": "2013-05",
+      "new_user": 0.6466986596061559,
+      "new_item": 0.13619063379116333
+    },
+    {
+      "period": "2013-06",
+      "new_user": 0.6639864578925095,
+      "new_item": 0.1026943151361264
+    },
+    {
+      "period": "2013-07",
+      "new_user": 0.6527464258841233,
+      "new_item": 0.06914973664409331
+    },
+    {
+      "period": "2013-08",
+      "new_user": 0.5847363893326779,
+      "new_item": 0.153250583753226
+    },
+    {
+      "period": "2013-09",
+      "new_user": 0.6063576529897774,
+      "new_item": 0.13723568127713207
+    },
+    {
+      "period": "2013-10",
+      "new_user": 0.6094551673589055,
+      "new_item": 0.12533593940874663
+    },
+    {
+      "period": "2013-11",
+      "new_user": 0.7619894114464583,
+      "new_item": 0.11902461645476678
+    },
+    {
+      "period": "2013-12",
+      "new_user": 0.866578465296153,
+      "new_item": 0.1075152090824796
+    },
+    {
+      "period": "2014-01",
+      "new_user": 0.8014442072755348,
+      "new_item": 0.06535264998410464
+    },
+    {
+      "period": "2014-02",
+      "new_user": 0.7699731607779697,
+      "new_item": 0.1649325342843487
+    },
+    {
+      "period": "2014-03",
+      "new_user": 0.7316381735555074,
+      "new_item": 0.14557455096299501
+    },
+    {
+      "period": "2014-04",
+      "new_user": 0.7143154552788404,
+      "new_item": 0.1268118770656049
+    },
+    {
+      "period": "2014-05",
+      "new_user": 0.700840772755184,
+      "new_item": 0.11064663927070048
+    },
+    {
+      "period": "2014-06",
+      "new_user": 0.7787978288547879,
+      "new_item": 0.038492834646423064
+    },
+    {
+      "period": "2014-07",
+      "new_user": 0.6791140989041348,
+      "new_item": 0.1302759615679774
+    },
+    {
+      "period": "2014-08",
+      "new_user": 0.6741035714920623,
+      "new_item": 0.12589998400028443
+    },
+    {
+      "period": "2014-09",
+      "new_user": 0.6557883765230206,
+      "new_item": 0.11436581245731949
+    },
+    {
+      "period": "2014-10",
+      "new_user": 0.6448767368892873,
+      "new_item": 0.125342895562528
+    },
+    {
+      "period": "2014-11",
+      "new_user": 0.6486506328370482,
+      "new_item": 0.15308489707221096
+    },
+    {
+      "period": "2014-12",
+      "new_user": 0.6439008998226468,
+      "new_item": 0.08269228676814606
+    },
+    {
+      "period": "2015-01",
+      "new_user": 0.6138485796644411,
+      "new_item": 0.12022961886225332
+    },
+    {
+      "period": "2015-02",
+      "new_user": 0.6004484498296753,
+      "new_item": 0.1038621304241588
+    },
+    {
+      "period": "2015-03",
+      "new_user": 0.6034044335417477,
+      "new_item": 0.14150237831692944
+    },
+    {
+      "period": "2015-04",
+      "new_user": 0.5955368752078861,
+      "new_item": 0.13040125789967041
+    },
+    {
+      "period": "2015-05",
+      "new_user": 0.5853167159907188,
+      "new_item": 0.17191168910563684
+    },
+    {
+      "period": "2015-06",
+      "new_user": 0.5954167730782076,
+      "new_item": 0.10368740545743865
+    },
+    {
+      "period": "2015-07",
+      "new_user": 0.5765287691368636,
+      "new_item": 0.16690957559450403
+    },
+    {
+      "period": "2015-08",
+      "new_user": 0.5625682884504145,
+      "new_item": 0.13440452471238512
+    },
+    {
+      "period": "2015-09",
+      "new_user": 0.5449658879470747,
+      "new_item": 0.11754629492897015
+    },
+    {
+      "period": "2015-10",
+      "new_user": 0.5455349248452697,
+      "new_item": 0.14496597854918694
+    },
+    {
+      "period": "2015-11",
+      "new_user": 0.5543728688600129,
+      "new_item": 0.1847410376923786
+    },
+    {
+      "period": "2015-12",
+      "new_user": 0.5684504180110163,
+      "new_item": 0.10454731813401308
+    },
+    {
+      "period": "2016-01",
+      "new_user": 0.5560796450277788,
+      "new_item": 0.0853592602259592
+    },
+    {
+      "period": "2016-02",
+      "new_user": 0.54881618282762,
+      "new_item": 0.16954678499630219
+    },
+    {
+      "period": "2016-03",
+      "new_user": 0.5484862076698811,
+      "new_item": 0.10470957613814756
+    },
+    {
+      "period": "2016-04",
+      "new_user": 0.5424813852598606,
+      "new_item": 0.1176551021169217
+    },
+    {
+      "period": "2016-05",
+      "new_user": 0.5348124863767252,
+      "new_item": 0.13780444434246905
+    },
+    {
+      "period": "2016-06",
+      "new_user": 0.5350213909063775,
+      "new_item": 0.07791264550790966
+    },
+    {
+      "period": "2016-07",
+      "new_user": 0.5312647463862326,
+      "new_item": 0.07159159853234334
+    },
+    {
+      "period": "2016-08",
+      "new_user": 0.5126563045166519,
+      "new_item": 0.15649022498846357
+    },
+    {
+      "period": "2016-09",
+      "new_user": 0.4987664365764678,
+      "new_item": 0.13045589354610115
+    },
+    {
+      "period": "2016-10",
+      "new_user": 0.5082379890001074,
+      "new_item": 0.18137892363306649
+    },
+    {
+      "period": "2016-11",
+      "new_user": 0.5645489731326157,
+      "new_item": 0.04948809473421841
+    },
+    {
+      "period": "2016-12",
+      "new_user": 0.5272764579411738,
+      "new_item": 0.06826474445326648
+    },
+    {
+      "period": "2017-01",
+      "new_user": 0.5096752669039146,
+      "new_item": 0.05113804863582443
+    },
+    {
+      "period": "2017-02",
+      "new_user": 0.5001937533906844,
+      "new_item": 0.11776884666910242
+    },
+    {
+      "period": "2017-03",
+      "new_user": 0.5073618530322754,
+      "new_item": 0.0686470350585806
+    },
+    {
+      "period": "2017-04",
+      "new_user": 0.4930340822217912,
+      "new_item": 0.09194326856151801
+    },
+    {
+      "period": "2017-05",
+      "new_user": 0.49358555963178863,
+      "new_item": 0.1067835520244874
+    },
+    {
+      "period": "2017-06",
+      "new_user": 0.5086772235597301,
+      "new_item": 0.16358889152622835
+    },
+    {
+      "period": "2017-07",
+      "new_user": 0.4921898971735206,
+      "new_item": 0.10511706234524294
+    },
+    {
+      "period": "2017-08",
+      "new_user": 0.48125443808256857,
+      "new_item": 0.12635164894429812
+    },
+    {
+      "period": "2017-09",
+      "new_user": 0.47000236686390534,
+      "new_item": 0.12003786982248521
+    },
+    {
+      "period": "2017-10",
+      "new_user": 0.46996372644430684,
+      "new_item": 0.13028399539945149
+    },
+    {
+      "period": "2017-11",
+      "new_user": 0.48435701840958567,
+      "new_item": 0.05894844104621458
+    },
+    {
+      "period": "2017-12",
+      "new_user": 0.49910042367143215,
+      "new_item": 0.1466889787390455
+    },
+    {
+      "period": "2018-01",
+      "new_user": 0.48670830912260316,
+      "new_item": 0.007360061979469301
+    }
+  ]
+}

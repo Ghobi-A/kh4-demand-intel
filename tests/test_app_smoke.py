@@ -19,7 +19,8 @@ def test_dashboard_renders_every_tab_without_exceptions() -> None:
     assert not [e.value for e in app.error if "could not be rendered" in str(e.value)]
     labels = [tab.label for tab in app.tabs]
     # Events reads the committed event-study aggregates, so it is always present.
-    assert len(labels) == 12 and "Events" in labels, labels
+    assert len(labels) == 13 and "Events" in labels, labels
+    assert "Recommendation Intelligence" in labels
     assert app.tabs[0].label == "Overview"
     notice = app.info[0].value
     assert "authored synthetic fixtures and retained aggregate statistics" in notice

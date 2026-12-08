@@ -46,6 +46,30 @@ This is a descriptive comparison of YouTube comments on five selected trailer vi
 
 These are differences between two events across five chosen videos. They do not generalise to overall KH4 demand. The comparison is limited by different channels, staggered D23 uploads, top-level comments only, rule-derived labels, and survivorship. About 2.7% of June's first-hours comments were deleted later, and D23's deletion rate is unknown. The forecasting gate is blocked for substantive use: the weekly table is not volume-representative, the primary target needs an authorised labelled corpus, and coverage since April is five YouTube videos with a six-week gap. No forecast was fitted. [Event-study memo](docs/EVENT_STUDY_MEMO.md) · [Matched-window chart](reports/event_study/matched_windows.png) · [Tables](reports/event_study/)
 
+## 6. Recommendation Intelligence: a baseline-to-ALS benchmark on public Steam data
+
+This section uses a **separate public dataset**: 4.83M dated Steam reviews by 2.5M pseudonymous accounts on 15k games (McAuley Lab, UCSD). A review is a weak engagement proxy. It is not a purchase, and none of this data touches the KH4 discussion corpus. The task is to predict which games an account reviews in the next quarter, using global chronological splits, full-catalogue ranking, history-only preprocessing, validation-only model selection and user-level paired bootstrap intervals.
+
+| Test quarter (Q4 2017, 50k accounts) | NDCG@10 [95% CI] | Recall@20 | Catalogue coverage@20 |
+| --- | --- | ---: | ---: |
+| Global popularity | 0.0388 [0.0375, 0.0400] | 0.135 | 0.2% |
+| **Recency-weighted popularity** (strongest baseline) | 0.0511 [0.0497, 0.0524] | 0.159 | 0.2% |
+| Item-item CF | 0.0355 [0.0343, 0.0367] | 0.097 | 82.9% |
+| Content (genres, specs, developer, publisher) | 0.0099 [0.0092, 0.0106] | 0.023 | 82.0% |
+| Implicit ALS (own CG implementation) | 0.0398 [0.0385, 0.0411] | 0.104 | 6.6% |
+| Hybrid ALS + content | 0.0401 [0.0388, 0.0414] | 0.106 | 11.1% |
+| **Blend ALS + recency popularity** | **0.0560** [0.0547, 0.0574] | 0.177 | 4.9% |
+
+**ALS alone scored 22% below time-decayed popularity.** Only the ALS + recency blend beat the strongest baseline: +9.6% NDCG@10, paired CI +0.0041 to +0.0058, within this one quarter. ALS outperforms popularity for accounts with 20+ prior reviews. Long-tail targets were reached only by item-item CF and content models. For games with no prior reviews, metadata similarity scored about 50× random. These are offline results on review data and carry no claim about revenue or retention. H3 above (community features for cold-start ranking) remains untested: this benchmark contains no community-discussion features. [Case study and A/B design](docs/RECOMMENDER_CASE_STUDY.md) · [Data card](docs/RECSYS_DATA_CARD.md) · [Results](reports/recsys/)
+
+```bash
+pip install -e '.[ml]'
+# download steam_reviews.json.gz and steam_games.json.gz from mcauleylab.ucsd.edu/public_datasets/data/steam/
+# into data/private/recsys/raw/ (git-ignored), then:
+python -m src.recsys.experiment --config configs/recsys/steam.yaml        # ~40 min on 4 cores; ran within a 16 GB container
+python -m src.recsys.experiment --config configs/recsys/ci_fixture.yaml   # synthetic fixture, seconds
+```
+
 ## Supporting demonstrations
 
 | Demonstration | What the checkout contains |
@@ -65,6 +89,7 @@ Each item can be reproduced from this checkout unless it is marked otherwise.
 - Bayesian forecasting in PyMC, with bias, interval-calibration and reliability monitoring (CI runs a PyMC smoke test).
 - Event features gated on what was knowable at each forecast origin (`src/events.py`).
 - Synthetic Bayesian marketing mix model with adstock, saturation, ground-truth recovery checks and posterior scenarios (`src/mmm/`).
+- Implicit ALS (conjugate-gradient, confidence-weighted), item-item CF, content and hybrid recommenders with leakage-controlled chronological evaluation and paired user bootstrap (`src/recsys/`).
 - Streamlit dashboard and an optional thin FastAPI service, both reading generated aggregates.
 - CI-tested modular Python on Python 3.10–3.12.
 - Supervised behavioural-intent NLP with group-aware cross-validation and calibrated actionable probabilities (`src/ml/`). The code is here, but retraining or re-evaluating **requires the private labelled corpus**. The stored reports are aggregates.
