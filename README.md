@@ -1,5 +1,7 @@
 # Beyond Search Volume: Evaluating the Incremental Predictive Value of Community Behavioural Signals in Gaming Demand Intelligence
 
+> **Game recommendation systems.** This repository documents community sentiment and behavioural intent in Kingdom Hearts IV. The companion project benchmarks game recommenders on public Steam reviews, including popularity, collaborative filtering and adaptive blends. [Demand Intelligence](https://github.com/Ghobi-A/Demand-Intelligence) · [Recommender case study](https://github.com/Ghobi-A/Demand-Intelligence/blob/0180d6f5505a97bba89e1927e20ad54cec45a00f/docs/RECOMMENDER_CASE_STUDY.md)
+
 **The strongest result is that model rankings are unstable at this sample size.** On a development sample of 200 labelled Kingdom Hearts IV comments, the word-and-character SVM had higher average precision than regex rules for ranking actionable comments on the original discussion-group splits. Regrouping a single near-duplicate pair of discussions (23 → 22 splitting units) before splitting flipped that ordering. [Original evaluation](reports/ml/evaluation_report.md) · [Linked-group evaluation](reports/ml/leakage_sensitivity/report.md)
 
 | Stage 1 average precision | Original discussion groups | Near-duplicate-linked groups |
