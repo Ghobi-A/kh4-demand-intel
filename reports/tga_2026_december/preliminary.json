@@ -1,0 +1,153 @@
+{
+  "event_id": "tga_2026_december",
+  "snapshot": "earliest",
+  "started_at": "2026-12-11T02:11:59.415400+00:00",
+  "ended_at": "2026-12-11T02:12:49.128812+00:00",
+  "nlp_baseline_commit": "a6848ebacb276ecf11e72457f94d4afd2a401d50",
+  "vader_version": "3.3.2",
+  "method": "Deduplicated top-level rows, grouped by upload and elapsed time; English heuristics",
+  "videos": [
+    {
+      "video_id": "l_HJrT2ZUMM",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:51:39Z",
+      "statistics_observed_at": "2026-12-11T02:12:06.193328+00:00",
+      "statistics": {
+        "viewCount": 3245,
+        "likeCount": 223,
+        "commentCount": 30
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T02:12:06.194088+00:00",
+      "comments_finished_at": "2026-12-11T02:12:09.737417+00:00",
+      "top_level_rows_collected": 27,
+      "rows_excluded_from_scoring": 0,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 27,
+        "positive_rows": 13,
+        "positive_share": 0.481481,
+        "mean_vader_compound": 0.236567,
+        "rule_actionable_rows": 2,
+        "rule_actionable_share": 0.074074
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 12,
+          "positive_rows": 7,
+          "positive_share": 0.583333,
+          "mean_vader_compound": 0.275317,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.083333
+        },
+        {
+          "window": "15m",
+          "scored_rows": 24,
+          "positive_rows": 12,
+          "positive_share": 0.5,
+          "mean_vader_compound": 0.241163,
+          "rule_actionable_rows": 2,
+          "rule_actionable_share": 0.083333
+        },
+        {
+          "window": "20m",
+          "scored_rows": 26,
+          "positive_rows": 13,
+          "positive_share": 0.5,
+          "mean_vader_compound": 0.245665,
+          "rule_actionable_rows": 2,
+          "rule_actionable_share": 0.076923
+        },
+        {
+          "window": "120m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    },
+    {
+      "video_id": "FBlKkt0Vj3Y",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:44:23Z",
+      "statistics_observed_at": "2026-12-11T02:12:12.904970+00:00",
+      "statistics": {
+        "viewCount": 5599,
+        "likeCount": 5791,
+        "commentCount": 879
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T02:12:12.905315+00:00",
+      "comments_finished_at": "2026-12-11T02:12:40.541960+00:00",
+      "top_level_rows_collected": 732,
+      "rows_excluded_from_scoring": 10,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 722,
+        "positive_rows": 287,
+        "positive_share": 0.397507,
+        "mean_vader_compound": 0.131827,
+        "rule_actionable_rows": 10,
+        "rule_actionable_share": 0.01385
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 297,
+          "positive_rows": 113,
+          "positive_share": 0.380471,
+          "mean_vader_compound": 0.155508,
+          "rule_actionable_rows": 5,
+          "rule_actionable_share": 0.016835
+        },
+        {
+          "window": "15m",
+          "scored_rows": 542,
+          "positive_rows": 212,
+          "positive_share": 0.391144,
+          "mean_vader_compound": 0.134133,
+          "rule_actionable_rows": 7,
+          "rule_actionable_share": 0.012915
+        },
+        {
+          "window": "20m",
+          "scored_rows": 623,
+          "positive_rows": 245,
+          "positive_share": 0.393258,
+          "mean_vader_compound": 0.132812,
+          "rule_actionable_rows": 10,
+          "rule_actionable_share": 0.016051
+        },
+        {
+          "window": "120m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    },
+    {
+      "video_id": "IJo8cwH2hYA",
+      "upload_language": "ja",
+      "published_at": "2026-12-11T01:43:13Z",
+      "statistics_observed_at": "2026-12-11T02:12:43.784537+00:00",
+      "statistics": {
+        "viewCount": 3388
+      },
+      "comments_status": "comments_disabled"
+    }
+  ]
+}
