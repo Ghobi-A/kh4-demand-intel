@@ -12,3 +12,7 @@ The publisher upload accounted for 96% of eligible comments in the matched slice
 The Japanese publisher upload had comments disabled, so Japanese evaluation is blocked. The first capture predates the shared two-hour window in the June Direct and D23 study, so the TGA comparison is pending. The EIDR leak is documented as a possible anticipation effect. A later reply collection is kept separate from the historical top-level comment series.
 
 This is a companion readout. The machine-readable totals below are a mirror of the canonical analysis from Demand Intelligence, including API observation times and withheld windows. Raw comments and account information are kept private. [Aggregate results](../reports/tga_2026_december/preliminary.json) · [Demand Intelligence](https://github.com/Ghobi-A/Demand-Intelligence)
+
+## Supplementary IGN media upload
+
+[IGN’s upload](https://www.youtube.com/watch?v=4_6pQY1diaw) was published at 01:49:00 UTC. At 02:25:01 UTC, the API returned 14,240 views, 868 likes and 118 video comments. The collector saved 100 top-level comments, all timestamped. The first 20 minutes contained 66 eligible comments, with 34 VADER-positive (51.5%), mean compound +0.187, and one actionable regex hit (1.5%). The source is a third-party media upload with its own audience and collection time. The original two-upload comparison retains its original denominator. [IGN aggregate results](../reports/tga_2026_december/ign_earliest.json)

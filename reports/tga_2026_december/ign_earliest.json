@@ -1,0 +1,77 @@
+{
+  "event_id": "tga_2026_december",
+  "snapshot": "earliest",
+  "started_at": "2026-12-11T02:24:55.870440+00:00",
+  "ended_at": "2026-12-11T02:25:05.447257+00:00",
+  "nlp_baseline_commit": "a6848ebacb276ecf11e72457f94d4afd2a401d50",
+  "vader_version": "3.3.2",
+  "method": "Deduplicated top-level rows, grouped by upload and elapsed time; English heuristics",
+  "videos": [
+    {
+      "video_id": "4_6pQY1diaw",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:49:00Z",
+      "statistics_observed_at": "2026-12-11T02:25:01.964803+00:00",
+      "statistics": {
+        "viewCount": 14240,
+        "likeCount": 868,
+        "commentCount": 118
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T02:25:01.965393+00:00",
+      "comments_finished_at": "2026-12-11T02:25:05.447127+00:00",
+      "top_level_rows_collected": 100,
+      "rows_excluded_from_scoring": 0,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 100,
+        "positive_rows": 46,
+        "positive_share": 0.46,
+        "mean_vader_compound": 0.154609,
+        "rule_actionable_rows": 1,
+        "rule_actionable_share": 0.01
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 17,
+          "positive_rows": 9,
+          "positive_share": 0.529412,
+          "mean_vader_compound": 0.203606,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.058824
+        },
+        {
+          "window": "15m",
+          "scored_rows": 46,
+          "positive_rows": 21,
+          "positive_share": 0.456522,
+          "mean_vader_compound": 0.149943,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.021739
+        },
+        {
+          "window": "20m",
+          "scored_rows": 66,
+          "positive_rows": 34,
+          "positive_share": 0.515152,
+          "mean_vader_compound": 0.186789,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.015152
+        },
+        {
+          "window": "120m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    }
+  ]
+}
