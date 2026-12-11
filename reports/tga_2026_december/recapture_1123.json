@@ -1,0 +1,234 @@
+{
+  "event_id": "tga_2026_december",
+  "snapshot": "6h",
+  "started_at": "2026-12-11T11:23:10.784027+00:00",
+  "ended_at": "2026-12-11T11:25:16.760966+00:00",
+  "nlp_baseline_commit": "a6848ebacb276ecf11e72457f94d4afd2a401d50",
+  "vader_version": "3.3.2",
+  "method": "Deduplicated top-level rows, grouped by upload and elapsed time; English heuristics",
+  "videos": [
+    {
+      "video_id": "l_HJrT2ZUMM",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:51:39Z",
+      "statistics_observed_at": "2026-12-11T11:23:16.848354+00:00",
+      "statistics": {
+        "viewCount": 94328,
+        "likeCount": 1937,
+        "commentCount": 170
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T11:23:16.848712+00:00",
+      "comments_finished_at": "2026-12-11T11:23:24.661026+00:00",
+      "top_level_rows_collected": 121,
+      "rows_excluded_from_scoring": 2,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 119,
+        "positive_rows": 61,
+        "positive_share": 0.512605,
+        "mean_vader_compound": 0.197984,
+        "rule_actionable_rows": 4,
+        "rule_actionable_share": 0.033613
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 11,
+          "positive_rows": 6,
+          "positive_share": 0.545455,
+          "mean_vader_compound": 0.241127,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.090909
+        },
+        {
+          "window": "15m",
+          "scored_rows": 23,
+          "positive_rows": 11,
+          "positive_share": 0.478261,
+          "mean_vader_compound": 0.223326,
+          "rule_actionable_rows": 2,
+          "rule_actionable_share": 0.086957
+        },
+        {
+          "window": "20m",
+          "scored_rows": 25,
+          "positive_rows": 12,
+          "positive_share": 0.48,
+          "mean_vader_compound": 0.229436,
+          "rule_actionable_rows": 2,
+          "rule_actionable_share": 0.08
+        },
+        {
+          "window": "120m",
+          "scored_rows": 53,
+          "positive_rows": 27,
+          "positive_share": 0.509434,
+          "mean_vader_compound": 0.195334,
+          "rule_actionable_rows": 2,
+          "rule_actionable_share": 0.037736
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    },
+    {
+      "video_id": "FBlKkt0Vj3Y",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:44:23Z",
+      "statistics_observed_at": "2026-12-11T11:23:28.114820+00:00",
+      "statistics": {
+        "viewCount": 600621,
+        "likeCount": 25601,
+        "commentCount": 3011
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T11:23:28.115219+00:00",
+      "comments_finished_at": "2026-12-11T11:24:50.667679+00:00",
+      "top_level_rows_collected": 2203,
+      "rows_excluded_from_scoring": 24,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 2179,
+        "positive_rows": 1003,
+        "positive_share": 0.460303,
+        "mean_vader_compound": 0.17669,
+        "rule_actionable_rows": 29,
+        "rule_actionable_share": 0.013309
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 295,
+          "positive_rows": 112,
+          "positive_share": 0.379661,
+          "mean_vader_compound": 0.153483,
+          "rule_actionable_rows": 5,
+          "rule_actionable_share": 0.016949
+        },
+        {
+          "window": "15m",
+          "scored_rows": 539,
+          "positive_rows": 211,
+          "positive_share": 0.391466,
+          "mean_vader_compound": 0.134012,
+          "rule_actionable_rows": 7,
+          "rule_actionable_share": 0.012987
+        },
+        {
+          "window": "20m",
+          "scored_rows": 619,
+          "positive_rows": 244,
+          "positive_share": 0.394184,
+          "mean_vader_compound": 0.133686,
+          "rule_actionable_rows": 10,
+          "rule_actionable_share": 0.016155
+        },
+        {
+          "window": "120m",
+          "scored_rows": 1569,
+          "positive_rows": 692,
+          "positive_share": 0.441045,
+          "mean_vader_compound": 0.170187,
+          "rule_actionable_rows": 17,
+          "rule_actionable_share": 0.010835
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    },
+    {
+      "video_id": "IJo8cwH2hYA",
+      "upload_language": "ja",
+      "published_at": "2026-12-11T01:43:13Z",
+      "statistics_observed_at": "2026-12-11T11:24:53.661841+00:00",
+      "statistics": {
+        "viewCount": 319383
+      },
+      "comments_status": "comments_disabled"
+    },
+    {
+      "video_id": "4_6pQY1diaw",
+      "upload_language": "en",
+      "published_at": "2026-12-11T01:49:00Z",
+      "statistics_observed_at": "2026-12-11T11:25:00.767208+00:00",
+      "statistics": {
+        "viewCount": 299718,
+        "likeCount": 4887,
+        "commentCount": 455
+      },
+      "comments_status": "ok",
+      "comments_started_at": "2026-12-11T11:25:00.767575+00:00",
+      "comments_finished_at": "2026-12-11T11:25:16.760695+00:00",
+      "top_level_rows_collected": 335,
+      "rows_excluded_from_scoring": 3,
+      "first_capture": {
+        "window": "all_eligible_snapshot_rows",
+        "scored_rows": 332,
+        "positive_rows": 145,
+        "positive_share": 0.436747,
+        "mean_vader_compound": 0.147351,
+        "rule_actionable_rows": 4,
+        "rule_actionable_share": 0.012048
+      },
+      "windows": [
+        {
+          "window": "5m",
+          "scored_rows": 17,
+          "positive_rows": 9,
+          "positive_share": 0.529412,
+          "mean_vader_compound": 0.203606,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.058824
+        },
+        {
+          "window": "15m",
+          "scored_rows": 46,
+          "positive_rows": 21,
+          "positive_share": 0.456522,
+          "mean_vader_compound": 0.149943,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.021739
+        },
+        {
+          "window": "20m",
+          "scored_rows": 65,
+          "positive_rows": 33,
+          "positive_share": 0.507692,
+          "mean_vader_compound": 0.180545,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.015385
+        },
+        {
+          "window": "120m",
+          "scored_rows": 176,
+          "positive_rows": 80,
+          "positive_share": 0.454545,
+          "mean_vader_compound": 0.15948,
+          "rule_actionable_rows": 1,
+          "rule_actionable_share": 0.005682
+        },
+        {
+          "window": "1440m",
+          "status": "window_open_at_fetch"
+        },
+        {
+          "window": "10080m",
+          "status": "window_open_at_fetch"
+        }
+      ]
+    }
+  ]
+}
