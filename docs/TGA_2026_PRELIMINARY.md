@@ -30,3 +30,15 @@ The API recapture ran from 11:23 to 11:25 UTC, roughly 9½ hours after publicati
 On the same KINGDOM HEARTS channel, the June Direct teaser had 4,195 eligible comments, mean compound +0.098 and 7.32% actionable. The D23 extended trailer had 559, +0.241 and 3.40% actionable. TGA fell between them on comment volume and average sentiment, and had the lowest regex actionable share of the three. The releases differ in format, timing and audience, and the EIDR leak may have influenced anticipation. These are descriptive differences in available comments. The English rules are unvalidated on these cohorts, and the data contain no purchase or wishlist outcomes. [Historical two-hour benchmarks](https://github.com/Ghobi-A/Demand-Intelligence/blob/main/reports/event_study/video_window_metrics.csv)
 
 The Japanese upload still had comments disabled. Its recapture returned 319,383 views.
+
+## Disney and PlayStation uploads and character mentions
+
+The 12 December recapture, from 08:40 to 08:42 UTC, retrieved 3,290 top-level comments across the three uploads below. The keyword analysis uses comments still retrievable from the first two hours after each upload's own publication time. The Disney and PlayStation uploads went live more than two hours after the KINGDOM HEARTS upload.
+
+| Upload | Published 11 Dec UTC | Top-level comments captured | First two hours | Vincent or Valentine | Final Fantasy or FF | Zootopia | Haunted Mansion |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [KINGDOM HEARTS](https://www.youtube.com/watch?v=FBlKkt0Vj3Y) | 01:44:23 | 2,516 | 1,584 | 266 (16.8%) | 152 (9.6%) | 221 | 205 |
+| [Disney](https://www.youtube.com/watch?v=sOqoTo8o9NQ) | 04:00:22 | 561 | 185 | 19 (10.3%) | 14 (7.6%) | 30 | 26 |
+| [PlayStation](https://www.youtube.com/watch?v=8GQrxFL3PQ8) | 04:18:06 | 213 | 29 | 4 (13.8%) | 1 (3.4%) | 3 | 1 |
+
+On the KINGDOM HEARTS upload, Vincent or Valentine was the most frequent of these four keyword groups. The case-insensitive scan counted each comment once per group and allowed overlap across groups. The Final Fantasy group included variants such as FF7 and FFVII. The counts use retrievable comments before sentiment preprocessing. They measure explicit mentions. Excitement, speculation, implicit references and desire for the wider cast to return need separate annotation. The small PlayStation sample and staggered release times limit comparisons across channels.
