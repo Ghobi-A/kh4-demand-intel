@@ -1,0 +1,38 @@
+# CI-sized run on the committed *synthetic* fixture (tests/fixtures/recsys). Results are
+# meaningless as evidence; the run only proves the pipeline executes end to end.
+seed: 42
+data:
+  reviews: tests/fixtures/recsys/reviews.json.gz
+  games: tests/fixtures/recsys/games.json.gz
+  processed_dir: /tmp/recsys-ci/processed
+splits:
+  val_cutoff: "2017-03-01"
+  test_cutoff: "2017-06-01"
+  test_end: "2018-01-01"
+evaluation:
+  ks: [5, 10, 20]
+  selection_metric: ndcg@10
+  val_users: 500
+  test_users: 500
+  cold_users: 500
+  bootstrap: 50
+content_fields: [genres, specs, developer, publisher]
+tags_sensitivity_fields: [genres, specs, developer, publisher, tags]
+search:
+  recency_popularity:
+    half_life_days: [30, 365]
+  item_knn:
+    k: [20]
+    shrink: [0, 10]
+  als:
+    trials: 2
+    iterations: 5
+    min_user_interactions: 2
+    cg_steps: 3
+    factors: [8]
+    reg: [0.1, 1.0]
+    alpha: [5.0]
+  blend_weights: [0.5, 0.9]
+output:
+  report_dir: /tmp/recsys-ci/reports
+  artifact_dir: /tmp/recsys-ci/artifacts
