@@ -109,3 +109,15 @@ def test_creator_praise_is_general_discussion() -> None:
 def test_priority_expectation_decay_over_high_intent() -> None:
     label, _ = classify_intent("I was buying day one but now I don't care anymore")
     assert label == "expectation_decay"
+
+
+def test_local_csv_cli(tmp_path, monkeypatch):
+    from src.intent import main
+
+    source = tmp_path / "input.csv"
+    target = tmp_path / "output.csv"
+    source.write_text("id,comment\n1,hello\n")
+    monkeypatch.setattr("sys.argv", ["kh4-intent", str(source), str(target),
+                                     "--text-column", "comment"])
+    main()
+    assert "1,hello,general_discussion,0.3" in target.read_text()

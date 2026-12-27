@@ -55,3 +55,6 @@ testpaths = ["tests"]
 markers = [
     "pymc_smoke: integration smoke test that samples a tiny PyMC model (CI runs these on one Python version only)",
 ]
+
+[project.scripts]
+kh4-intent = "src.intent:main"

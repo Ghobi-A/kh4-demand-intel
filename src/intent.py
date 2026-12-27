@@ -153,10 +153,11 @@ def add_intent_columns(df: pd.DataFrame, text_column: str = "text") -> pd.DataFr
 def run_intent_pipeline(
     input_path: Path = INPUT_PATH,
     output_path: Path = OUTPUT_PATH,
+    text_column: str = "text",
 ) -> pd.DataFrame:
     """Load sentiment signals, classify intent, and save enriched output."""
     df = pd.read_csv(input_path)
-    enriched = add_intent_columns(df)
+    enriched = add_intent_columns(df, text_column=text_column)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     enriched.to_csv(output_path, index=False)
@@ -166,6 +167,20 @@ def run_intent_pipeline(
     print(enriched["intent_label"].value_counts())
 
     return enriched
+
+
+def main() -> None:
+    """Classify a local CSV without running the collection pipeline."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--text-column", default="text")
+    args = parser.parse_args()
+    if args.input.resolve() == args.output.resolve():
+        parser.error("choose a separate output file")
+    run_intent_pipeline(args.input, args.output, args.text_column)
 
 
 if __name__ == "__main__":

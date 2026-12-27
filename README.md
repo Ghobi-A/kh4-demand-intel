@@ -115,3 +115,12 @@ streamlit run app.py
 ```
 
 The [hosted dashboard](https://kh4-demand-intel.streamlit.app/) is public; free Streamlit apps sleep when idle, so the first load can take about 30 seconds. The local dashboard displays the retained aggregate reports and labels its authored synthetic fixtures. Live Inference discloses its rule fallback when a compatible local model and authorised corpus are both unavailable. The [architecture diagram](docs/ARCHITECTURE.md) explains the components. The [release review notes](docs/RELEASE_REVIEW.md) cover private inputs, software checks, the API, and historical repository exposure.
+
+## Classify an existing CSV locally
+
+After installing with `python -m pip install .`, run
+`kh4-intent comments.csv classified.csv --text-column comment`.
+The command keeps the input columns and adds `intent_label` and
+`intent_confidence`. The default text column is `text`. Confidence values
+are rule weights. They have no probabilistic calibration. Review examples
+from your domain before interpreting results.
