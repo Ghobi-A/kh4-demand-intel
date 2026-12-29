@@ -91,22 +91,26 @@ Posterior predictive check: observed mean 7,874.75 against predicted 7,874.59; o
 
 ## Scenario example
 
+This replay uses the 100-draw setting of `mmm_scenario` with the saved
+thinned posterior for this run. Sampling differences affect comparisons
+with the original full-fit example.
+
 Plan: `move_20pct_social_spend_to_video_spend` (multipliers {}; budget-neutral transfers [('social_spend', 'video_spend', 0.2)]).
 
 | Quantity | Value |
 |---|---|
-| Baseline expected simulated sales | 822,486 |
-| Scenario expected simulated sales | 821,893 |
-| Difference (mean) | -593 |
-| Difference (90% interval) | -5,733 to 3,592 |
-| Probability of an increase | 46% |
+| Baseline expected simulated sales | 819,100 |
+| Scenario expected simulated sales | 818,282 |
+| Difference (mean) | -818 |
+| Difference (90% interval) | -6,794 to 4,076 |
+| Probability of an increase | 41% |
 | Total spend change | 0 |
 
 | Channel | Contribution change |
 |---|---|
-| `video_spend` | 5,591 |
+| `video_spend` | 5,983 |
 | `paid_search_spend` | 0 |
-| `social_spend` | -6,657 |
+| `social_spend` | -6,801 |
 
 ## What this does and does not show
 

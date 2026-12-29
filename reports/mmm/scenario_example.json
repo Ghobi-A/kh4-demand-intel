@@ -19,27 +19,27 @@
   "baseline_total_spend": 4270440.083588984,
   "scenario_total_spend": 4270440.083588984,
   "spend_change": 0.0,
-  "baseline_expected_sales": 822485.5276826859,
-  "scenario_expected_sales": 821892.5256440857,
-  "difference_mean": -593.0020386001561,
-  "difference_lower": -5732.569507428556,
-  "difference_upper": 3592.2145617901056,
-  "difference_percent": -0.07209878090753905,
-  "probability_of_increase": 0.465,
+  "baseline_expected_sales": 819100.2020408693,
+  "scenario_expected_sales": 818282.4497614241,
+  "difference_mean": -817.7522794452682,
+  "difference_lower": -6793.530645007978,
+  "difference_upper": 4075.6747055121996,
+  "difference_percent": -0.09983543862005617,
+  "probability_of_increase": 0.41,
   "channel_contributions_baseline": {
-    "video_spend": 56668.70541517663,
-    "paid_search_spend": 67465.56486619005,
-    "social_spend": 34425.330238158254
+    "video_spend": 61114.097533028595,
+    "paid_search_spend": 64339.1771721119,
+    "social_spend": 33831.022090353
   },
   "channel_contributions_scenario": {
-    "video_spend": 62260.036377145734,
-    "paid_search_spend": 67465.56486619005,
-    "social_spend": 27768.481620924096
+    "video_spend": 67097.07487942826,
+    "paid_search_spend": 64339.1771721119,
+    "social_spend": 27030.292464508064
   },
   "channel_contribution_change": {
-    "video_spend": 5591.330961969106,
+    "video_spend": 5982.977346399661,
     "paid_search_spend": 0.0,
-    "social_spend": -6656.848617234158
+    "social_spend": -6800.729625844935
   },
   "warnings": [],
   "interpretation": "Change in expected simulated sales under the stated plan, in a simulated market. Not a forecast of real commercial performance."
