@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from src.mmm.evaluation import evaluate_recovery, identifiability_notes
-from src.mmm.model import MMMSamplerConfig, fit_mmm, predict_sales
+from src.mmm.model import MMMFit, MMMSamplerConfig, fit_mmm, predict_sales
 from src.mmm.synthetic import SyntheticMMMConfig, generate_synthetic_mmm
 
 pytest.importorskip("pymc", reason="The MMM needs the forecast extra")
@@ -135,6 +135,23 @@ def test_correlated_channels_widen_contribution_intervals() -> None:
         return float(widths.sum() / max(total, 1.0))
 
     assert _mean_width(correlated) > _mean_width(independent) * 0.9
+
+
+def test_predict_sales_keeps_the_yearly_season_it_was_fitted_with() -> None:
+    """The season runs on week numbers; only the trend uses centred weeks."""
+    one, zero = np.ones(1), np.zeros(1)
+    coefficients = ["baseline", "trend", "price_coefficient", "promotion_coefficient",
+                    "event_coefficient", "season_cos"]
+    fit = MMMFit(
+        channels=[], diagnostics={}, contributions=pd.DataFrame(), response_curves=pd.DataFrame(),
+        posterior={**dict.fromkeys(coefficients, zero), "season_sin": one, "spend_scale": one,
+                   "price_mean": 0.0, "week_mean": 25.5, "week_scale": 26.0},
+    )
+    plan = pd.DataFrame({"price": 0.0, "promotion": 0.0, "event": 0.0}, index=range(52))
+
+    np.testing.assert_allclose(
+        predict_sales(fit, plan)[0], np.sin(2 * np.pi * np.arange(52) / 52), atol=1e-12
+    )
 
 
 @pytest.mark.pymc_smoke

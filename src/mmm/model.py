@@ -372,7 +372,8 @@ def predict_sales(fit: MMMFit, data: pd.DataFrame, n_draws: int | None = None) -
     week_mean = float(np.asarray(posterior.get("week_mean", 0.0)))
     week_scale = float(np.asarray(posterior.get("week_scale", 1.0))) or 1.0
     sales_mean = float(np.asarray(posterior.get("sales_mean", 0.0)))
-    weeks = (np.arange(len(data)) - week_mean) / week_scale
+    weeks = np.arange(len(data))
+    weeks_centred = (weeks - week_mean) / week_scale
     scale = posterior["spend_scale"]
 
     total_draws = posterior["baseline"].shape[0]
@@ -403,7 +404,7 @@ def predict_sales(fit: MMMFit, data: pd.DataFrame, n_draws: int | None = None) -
         predictions[position] = (
             sales_mean
             + posterior["baseline"][draw]
-            + posterior["trend"][draw] * weeks
+            + posterior["trend"][draw] * weeks_centred
             + media
             + posterior["price_coefficient"][draw] * price_centred
             + posterior["promotion_coefficient"][draw] * promotion
