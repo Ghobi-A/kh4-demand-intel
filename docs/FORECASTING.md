@@ -124,7 +124,7 @@ The likelihood follows the target rather than the reverse:
 | Continuous, non-negative, contains zeros | **Hurdle**: Bernoulli for non-zero, Gamma for level | The proxy is continuous and legitimately zero in quiet weeks. It is never rounded, and no epsilon is added to force a Gamma to accept a zero |
 | Continuous, no zeros | Gamma | The hurdle component is unnecessary; the reason is recorded |
 | Integer counts | Negative Binomial | Admits the overdispersion these series show |
-| Rates | Binomial on the counts | A Binomial fitted to a float rate discards the sample size; weeks with no comments carry no rate information and are dropped rather than read as 0% |
+| Rates | Binomial on the counts | A Binomial fitted to a float rate discards the sample size; weeks with no comments carry no rate information and are dropped rather than read as 0%. A future week's comment count is unknown, so the forecast is the share expected in a week of median size |
 
 Linear predictor (on the log or logit scale as appropriate):
 

@@ -487,6 +487,11 @@ def _fit_binomial(
             "Fitting a Binomial to a precomputed float rate discards the sample size."
         )
     successes = np.rint(np.asarray(values, dtype=float)).astype(int)
+    if not np.allclose(successes, values):
+        raise ValueError(
+            f"Target {target!r} has a Binomial likelihood, which is fitted to counts. Pass the "
+            "rate's numerator (e.g. actionable_count) as the values, not the rate itself."
+        )
     trials = np.rint(np.asarray(exposure, dtype=float)).astype(int)
     if successes.size != trials.size:
         raise ValueError("Rate numerator and denominator must align")
@@ -528,13 +533,17 @@ def _fit_binomial(
     logit_future = _add_events(trace, logit_future, exog_future)
     probability_future = 1.0 / (1.0 + np.exp(-logit_future))
 
+    rng = np.random.default_rng(config.seed)
     if exposure_future is None:
+        # Like the other likelihoods, forecast what a week would show rather than
+        # the underlying rate, whose interval is far narrower than a week's spread.
+        typical = int(np.median(trials[informative]))
         notes.append(
-            "No future denominator supplied; the forecast is reported as a probability."
+            "No future denominator supplied; the forecast is the share expected in a "
+            f"typical week of {typical}, the median of the periods observed."
         )
-        forecast_draws = probability_future
+        forecast_draws = rng.binomial(typical, probability_future) / typical
     else:
-        rng = np.random.default_rng(config.seed)
         trials_future = np.rint(np.asarray(exposure_future, dtype=float)).astype(int)[:horizon]
         forecast_draws = rng.binomial(trials_future, probability_future)
 

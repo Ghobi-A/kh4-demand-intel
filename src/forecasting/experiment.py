@@ -167,6 +167,12 @@ def select_best_model(comparison: pd.DataFrame, bias_flags: dict) -> tuple[str, 
     return str(best_evaluated["model"]), reasoning
 
 
+def _rate_counts(rates: np.ndarray, frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """The weekly counts behind a rate: the Binomial is fitted to these, not to the rate."""
+    trials = frame["total_comments"].to_numpy(dtype=float)
+    return np.rint(rates * trials), trials
+
+
 def _run_bayesian(
     values: np.ndarray,
     target: str,
@@ -194,9 +200,9 @@ def _run_bayesian(
         seed=config.seed,
     )
     kind = target_kind(target)
-    exposure = exposure_future = None
+    exposure = None
     if kind == "rate":
-        exposure = frame["total_comments"].to_numpy(dtype=float)
+        values, exposure = _rate_counts(values, frame)
 
     try:
         result = fit_bayesian_forecast(
@@ -208,7 +214,6 @@ def _run_bayesian(
             exog=exog,
             exog_future=exog_future,
             exposure=exposure,
-            exposure_future=exposure_future,
             config=sampler,
             interval_level=config.interval_level,
         )
@@ -271,17 +276,17 @@ def _backtest_bayesian(
         target_accept=config.bayesian_target_accept,
         seed=config.seed,
     )
+    counts, trials = _rate_counts(values, frame) if kind == "rate" else (values, None)
     rows: list[dict] = []
     for split in chosen:
-        train_values = values[split.train_index]
+        train_values = counts[split.train_index]
         horizon = len(split.test_index)
         exog = exog_future = None
         if exog_builder is not None:
             exog, exog_future = exog_builder(int(split.origin), horizon)
-        exposure = exposure_future = None
-        if kind == "rate":
-            exposure = frame["total_comments"].to_numpy(dtype=float)[split.train_index]
-            exposure_future = frame["total_comments"].to_numpy(dtype=float)[split.test_index]
+        # How many comments the predicted weeks will have is not known at the
+        # origin, so only the training weeks' denominators are passed.
+        exposure = None if trials is None else trials[split.train_index]
         try:
             result = fit_bayesian_forecast(
                 train_values,
@@ -292,7 +297,6 @@ def _backtest_bayesian(
                 exog=exog,
                 exog_future=exog_future,
                 exposure=exposure,
-                exposure_future=exposure_future,
                 config=sampler,
                 interval_level=config.interval_level,
             )

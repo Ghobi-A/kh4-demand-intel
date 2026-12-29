@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from src.forecasting.experiment import ForecastConfig, run_experiment, select_best_model
+from src.forecasting.data import WeeklyDataset
+from src.forecasting.experiment import (
+    ForecastConfig,
+    run_experiment,
+    run_target,
+    select_best_model,
+)
 
 
 def _comparison(rows) -> pd.DataFrame:
@@ -262,6 +269,39 @@ def test_bayesian_model_is_scored_on_matched_origins(tmp_path, monkeypatch) -> N
     report = (tmp_path / "reports" / "forecast_report.md").read_text()
     assert "Matched-origin comparison" in report
     assert np.isfinite(matched["wape"]).all()
+
+
+def test_a_rate_is_fitted_to_its_counts_and_only_to_weeks_already_seen(monkeypatch) -> None:
+    """The model needs whole comments, and a predicted week's comment count is unknown."""
+    calls = []
+
+    def _fake_fit(values, horizon, exposure, exposure_future=None, **options):
+        calls.append((values.tolist(), exposure.tolist(), exposure_future))
+        share = np.full(horizon, 0.35)
+        return SimpleNamespace(
+            mean=share, lower=share, upper=share, likelihood="binomial", tier="minimal",
+            diagnostics={}, posterior_predictive={}, effects={}, notes=[], draws=None,
+        )
+
+    monkeypatch.setattr("src.forecasting.bayesian.fit_bayesian_forecast", _fake_fit)
+    actionable, comments = np.arange(14, 34), np.arange(40, 60)
+    weekly = pd.DataFrame(
+        {
+            "period_start": pd.date_range("2026-01-05", periods=20, freq="7D", tz="UTC"),
+            "total_comments": comments,
+            "actionable_rate": actionable / comments,
+        }
+    )
+
+    run_target(
+        WeeklyDataset(weekly, {}), "actionable_rate", ForecastConfig(bayesian_backtest_origins=1),
+        exog_builder=None,
+    )
+
+    assert calls == [
+        (actionable[:18].tolist(), comments[:18].tolist(), None),
+        (actionable.tolist(), comments.tolist(), None),
+    ]
 
 
 def test_committed_forecasting_run_reports_its_diagnostics_and_honest_ordering() -> None:

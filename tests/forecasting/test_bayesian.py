@@ -81,6 +81,15 @@ def test_rate_target_requires_its_denominator() -> None:
         )
 
 
+def test_a_precomputed_rate_is_refused_even_with_its_denominator() -> None:
+    """A weekly rate of 0.35 would otherwise be rounded to 0 successes out of 40."""
+    with pytest.raises(ValueError, match="numerator"):
+        fit_bayesian_forecast(
+            np.full(20, 0.35), horizon=2, target_kind=KIND_RATE,
+            exposure=np.full(20, 40.0), config=SMOKE,
+        )
+
+
 def test_rate_numerator_cannot_exceed_its_denominator() -> None:
     with pytest.raises(ValueError, match="exceeds"):
         fit_bayesian_forecast(
@@ -312,3 +321,15 @@ def test_a_count_target_must_be_integer_valued() -> None:
         fit_bayesian_forecast(
             np.full(20, 2.5), horizon=2, target_kind=KIND_COUNT, config=SMOKE
         )
+
+
+@pytest.mark.pymc_smoke
+def test_a_rate_forecast_without_a_future_denominator_is_a_share_of_a_typical_week() -> None:
+    """A forecast week shows whole comments, so its share moves in steps of 1/40."""
+    result = fit_bayesian_forecast(
+        np.full(20, 14.0), horizon=2, target_kind=KIND_RATE, exposure=np.full(20, 40.0),
+        config=SMOKE,
+    )
+
+    assert result.mean == pytest.approx([0.35, 0.35], abs=0.1)
+    np.testing.assert_allclose(result.draws * 40, np.rint(result.draws * 40))
