@@ -30,6 +30,8 @@ forecast = [
     "statsmodels>=0.14",
     "pymc>=5.10",
     "arviz>=0.17",
+    # PyMC needs numba, whose stable releases do not support NumPy 2.6 yet.
+    "numpy<2.6",
 ]
 api = [
     "fastapi>=0.110",
