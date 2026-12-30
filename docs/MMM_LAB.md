@@ -146,7 +146,7 @@ An earlier version built "move 20% of social into video" as 0.8x social and 1.2x
 video multipliers. Video's budget is almost three times social's, so that plan
 added about 267k of spend, and its "96% probability of an increase" mostly
 measured the extra money. As a genuine reallocation the committed scenario changes
-simulated sales by −593 (90% interval −5,733 to +3,592), which is no detectable effect.
+simulated sales by −818 (90% interval −6,794 to +4,076), which is no detectable effect.
 Every scenario now reports its total spend change.
 
 A plan that pushes spend or price beyond the range in the training data raises a
