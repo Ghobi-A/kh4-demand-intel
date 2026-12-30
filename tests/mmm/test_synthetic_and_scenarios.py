@@ -269,3 +269,16 @@ def test_scenario_result_is_labelled_synthetic_and_reports_uncertainty(monkeypat
     assert result["difference_lower"] <= result["difference_mean"] <= result["difference_upper"]
     assert result["channel_contribution_change"]["video_spend"] > 0
     assert result["channel_contribution_change"]["social_spend"] == pytest.approx(0.0)
+
+
+def test_mmm_guide_quotes_the_committed_scenario() -> None:
+    """Replaying the example scenario must also update the figures quoted in the guide."""
+    root = Path(__file__).resolve().parents[2]
+    result = json.loads((root / "reports/mmm/scenario_example.json").read_text(encoding="utf-8"))
+    guide = " ".join((root / "docs/MMM_LAB.md").read_text(encoding="utf-8").split())
+    mean, low, high = (
+        f"{result[key]:+,.0f}".replace("-", "\N{MINUS SIGN}")
+        for key in ("difference_mean", "difference_lower", "difference_upper")
+    )
+
+    assert f"{mean} (90% interval {low} to {high})" in guide
